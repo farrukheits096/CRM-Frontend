@@ -1,0 +1,307 @@
+{{#> layout title="Dashboard" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Good Morning , Fazal Manan!</h3>
+    <p class="text-body-secondary mb-0">Here’s what’s happening with your business today</p>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <button
+    type="button"
+    class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle">
+      <img src="/src/assets/images/icons/calendar.svg" alt="Calendar" class="img-fluid">
+      <div class="topbar-date-picker">
+          <input
+              type="text"
+              id="dashboardDateRange"
+              class="date-range-input"
+              placeholder="Select date range"
+              readonly
+          >
+      </div>
+      <i class="bi bi-chevron-down small"></i>
+    </button>
+    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 ">
+      <img src="/src/assets/images/icons/export-report-icon.svg" alt="Export Icon" class="img-fluid"> Export Report
+    </button>
+  </div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<!-- Stat cards -->
+<section class="stat-cards-wrap row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+  {{> stat-card color="blue" icon="/src/assets/images/icons/total-revenue-icon.svg" label="Total Revenue" value="PKR 12M" trend="3.05" vsprev="+2,550" }}
+  {{> stat-card color="red" icon="/src/assets/images/icons/total-opportunities-icon.svg" label="Total Opportunities" value="428" trend="1.05" vsprev="-50" }}
+  {{> stat-card color="blue" icon="/src/assets/images/icons/total-leads-icon.svg" label="Total Leads" value="843" trend="2.05" vsprev="+61" }}
+  {{> stat-card color="blue" icon="/src/assets/images/icons/total-inquiries-icon.svg" label="Total Inquiries" value="1,200" trend="3.05" vsprev="+43" }}
+</section>
+
+<!-- Row 1: Revenue and Booking summary -->
+<section class="row g-3 mb-3">
+  <div class="col-12 col-md-8">
+    <div class="card dash-card h-100">
+      <div class="card-body">
+        <div class="dash-card__header">
+          <h2 class="dash-card__title">Revenue Analytics</h2>
+          <div class="d-flex align-items-center gap-2">
+            <select class="form-select form-select-sm dash-select bg-white" aria-label="Revenue period" id="revenuePeriod">
+            <option value="thisMonth">This Month</option>
+            <option value="lastMonth">Last Month</option>
+            <option value="last7Days">Last 7 Days</option>
+            </select>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm chart-download-btn"
+              id="downloadRevenueChart"
+              aria-label="Download revenue chart"
+              title="Download chart"
+            >
+              <!-- <img src="/src/assets/images/icons/chart-download.svg" alt="Chart Download Icon" class="img-fluid"> -->
+              <i class="bi bi-download text-secondary"></i>
+            </button>
+          </div>
+        </div>
+        <div class="chart-box chart-box--line">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card dash-card h-100">
+      <div class="card-body">
+        <div class="dash-card__header">
+          <h2 class="dash-card__title_booking">Booking Summary</h2>
+        </div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-4 px-0 px-md-4">
+          <div class="chart-box chart-box--donut"><canvas id="planChart"></canvas></div>
+          <ul class="legend-list align-items-start align-items-2xl-end">
+            <li><span class="legend-dot" style="--dot:#A5F3FC"></span>In Progress<strong>34 (13.3%)</strong></li>
+            <li><span class="legend-dot" style="--dot:#D8B4FE"></span>Pending<strong>78 (30.5%)</strong></li>
+            <li><span class="legend-dot" style="--dot:#2563EB"></span>Completed<strong>34 (13.3%)</strong></li>
+          </ul>
+        </div>
+        <div class="dash-card__footer">
+          <h3 class="fw-bold">Total Projects 345</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+ </section>
+
+<!-- Row 2: Recent Companies and Recent Activities -->
+<section class="row g-3 mb-4">
+  <div class="col-12 col-md-8">
+    <div class="card dash-card h-100 border">
+      <div class="card-body p-0">
+        <div class="dash-card__header p-4 m-0">
+          <h2 class="dash-card__title">Recent Inquiries</h2>
+          <div class="d-flex align-items-center gap-2 justify-content-between">
+            <form class="topbar-search w-100 d-none d-md-block" role="search">
+              <img src="/src/assets/images/icons/search-icon.svg" alt="earch Icon" class="img-fluid">
+              <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
+            </form>
+            <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
+              <img src="/src/assets/images/icons/filters-icon.svg" alt="Export Icon" class="img-fluid"> Filters
+          </button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover dash-table users-table list-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Inquiry #</th>
+                <th>Customer</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Travel Date</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>#1440</td>
+              <td>Awais Khan</td>
+              <td>Website</td>
+              <td>Umrah</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--new">New</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1480</td>
+              <td>Fatima Noor</td>
+              <td>Walk-in</td>
+              <td>Turkey</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--contacted">Contacted</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1240</td>
+              <td>Hssan Mehmood</td>
+              <td>Referral</td>
+              <td>Malaysia</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--follow-up">Follow Up</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1430</td>
+              <td>Zainab Tariq</td>
+              <td>Social Medi</td>
+              <td>Dubai</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--new">New</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1640</td>
+              <td>Usman Butt</td>
+              <td>Travel Agent</td>
+              <td>Europe</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--canceled">Canceled</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1640</td>
+              <td>Usman Butt</td>
+              <td>Travel Agent</td>
+              <td>Europe</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--canceled">Canceled</span></td>
+              <td>Ali Raza</td>
+          </tr>
+
+          <tr>
+              <td>#1240</td>
+              <td>Hssan Mehmood</td>
+              <td>Walk-in</td>
+              <td>Dubai</td>
+              <td>20 Jun 2026</td>
+              <td><span class="status status--follow-up">Follow Up</span></td>
+              <td>Ali Raza</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
+          <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+            <li class="page-item">
+              <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">4</a></li>
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+            <li class="page-item"><a class="page-link" href="#">8</a></li>
+            <li class="page-item"><a class="page-link" href="#">9</a></li>
+            <li class="page-item"><a class="page-link" href="#">10</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4 gap-4 d-flex flex-column">
+    <div class="card dash-card">
+      <div class="card-body">
+        <div class="dash-card__header">
+          <h2 class="dash-card__title">My Activities</h2>
+          <a href="activity-logs.html" class="small fw-medium text-decoration-none">View All</a>
+        </div>
+        <ul class="list-unstyled mb-0 gap-4 d-flex flex-column">
+          <li class="activity-item">
+            <span class="activity-icon activity-icon--green"><img src="/src/assets/images/icons/call-icon.svg" alt="call Icon" class="img-fluid"></span>
+            <div class="activity-detail-right d-flex flex-column">
+              <h3 class="m-0">Call with Mr. Ahmed Khan</h3>
+              <small class="text-body-secondary">Lead #LD-1256</small>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon activity-icon--green"><img src="/src/assets/images/icons/email-icon.svg" alt="call Icon" class="img-fluid"></span>
+            <div class="activity-detail-right d-flex flex-column">
+              <h3 class="m-0">Follow up Email</h3>
+              <small class="text-body-secondary">Inquiry #INQ-4587</small>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon activity-icon--green"><img src="/src/assets/images/icons/calendar-icon.svg" alt="call Icon" class="img-fluid"></span>
+            <div class="activity-detail-right d-flex flex-column">
+              <h3 class="m-0">Meeting with Al-Haram Travels</h3>
+              <small class="text-body-secondary">Opportunity #OPP-124</small>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon activity-icon--green"><img src="/src/assets/images/icons/whatsapp-icon.svg" alt="call Icon" class="img-fluid"></span>
+            <div class="activity-detail-right d-flex flex-column">
+              <h3 class="m-0">WhatsApp Follow up</h3>
+              <small class="text-body-secondary">Lead #LD-1298</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="card dash-card">
+      <div class="card-body">
+        <div class="dash-card__header">
+          <h2 class="dash-card__title">Top Performing Sales</h2>
+          <a href="activity-logs.html" class="small fw-medium text-decoration-none">View All</a>
+        </div>
+        <div class="d-flex flex-column">
+          <div class="top-performer d-flex align-items-center justify-content-between py-4">
+            <div class="d-flex align-items-center gap-2">
+              <div class="top-performer-image">
+                <img src="/src/assets/images/icons/top-sale-1.png" alt="Top Performer Image" class="img-fluid">
+              </div>
+              <p>Ali Raza</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span></span>
+              <p>PKR 28.6M</p>
+            </div>
+          </div>
+          <div class="top-performer d-flex align-items-center justify-content-between py-4">
+            <div class="d-flex align-items-center gap-2">
+              <div class="top-performer-image">
+                <img src="/src/assets/images/icons/top-sale-2.png" alt="Top Performer Image" class="img-fluid">
+              </div>
+              <p>Sara Ali</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span></span>
+              <p>PKR 28.6M</p>
+            </div>
+          </div>
+          <div class="top-performer d-flex align-items-center justify-content-between py-4">
+            <div class="d-flex align-items-center gap-2">
+              <div class="top-performer-image">
+                <img src="/src/assets/images/icons/top-sale-3.png" alt="Top Performer Image" class="img-fluid">
+              </div>
+              <p>Saad Javed</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span></span>
+              <p>PKR 28.6M</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/layout}}

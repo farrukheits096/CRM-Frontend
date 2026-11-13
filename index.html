@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRM Dashboard | XT Books</title>
+</head>
+
+<body>
+  <div class="app-wrapper">
+    {{> sidebar }}
+    <div class="app-main">
+      {{> topbar }}
+      
+      <main class="app-content">
+        <!-- page title, stat cards, charts, tables go here -->
+      </main>
+      {{> footer }}
+    </div>
+  </div>
+  <script type="module" src="/src/js/main.js"></script>
+  <script>
+      window.location.href = "/pages/dashboard.html";
+  </script>
+</body>
+
+</html>

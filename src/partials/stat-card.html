@@ -1,0 +1,13 @@
+<div class="col">
+  <div class="card stat-card stat-card--{{color}} h-100">
+    <div class="card-body">
+      <span class="stat-icon"><img src="{{icon}}" alt="Total revenue"></span>
+      <div class="stat-label">{{label}}</div>
+      <div class="stat-meta">
+        <span class="stat-value"{{#if valueId}} id="{{valueId}}"{{/if}}>{{value}}</span>
+        {{#if trend}}<span class="stat-badge">{{trend}} <i class="bi bi-arrow-up"></i></span>{{/if}}
+      </div>
+      {{#if trend}}<div class="stat-period d-flex align-items-center gap-1"><p class="m-0">{{vsprev}}</p><p class="m-0">vs prev 60 days</p></div>{{/if}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+.topbar-date-picker {
+    .date-range-input {
+        all: unset;
+        width: auto;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--bs-body-color);
+        text-align: left;
+        &::placeholder {
+            color: inherit;
+            opacity: 1;
+        }
+    }
+}

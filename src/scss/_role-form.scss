@@ -1,0 +1,78 @@
+/* ---------- Create role wizard ---------- */
+.role-wizard-form { max-width: 920px; }
+
+.role-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+
+.role-color-option {
+  cursor: pointer;
+
+  &__swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    color: #fff;
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    i { visibility: hidden; }
+  }
+
+  input:checked + .role-color-option__swatch {
+    border-color: var(--bs-body-bg);
+    box-shadow: 0 0 0 2px currentColor;
+    transform: scale(1.05);
+
+    i { visibility: visible; }
+  }
+
+  input:focus-visible + .role-color-option__swatch {
+    outline: 3px solid rgba(var(--bs-info-rgb), .35);
+    outline-offset: 3px;
+  }
+
+  &--blue .role-color-option__swatch { background: #4c6ef5; color: #4c6ef5; }
+  &--green .role-color-option__swatch { background: #12b886; color: #12b886; }
+  &--orange .role-color-option__swatch { background: #fd9a14; color: #fd9a14; }
+  &--purple .role-color-option__swatch { background: #8b5cf6; color: #8b5cf6; }
+  &--cyan .role-color-option__swatch { background: #15aabf; color: #15aabf; }
+  &--pink .role-color-option__swatch { background: #f06595; color: #f06595; }
+
+  &--blue input:checked + .role-color-option__swatch,
+  &--green input:checked + .role-color-option__swatch,
+  &--orange input:checked + .role-color-option__swatch,
+  &--purple input:checked + .role-color-option__swatch,
+  &--cyan input:checked + .role-color-option__swatch,
+  &--pink input:checked + .role-color-option__swatch {
+    color: #fff;
+  }
+}
+
+.role-module-option {
+  @include selectable-option-card(.75rem);
+}
+
+.role-review-color {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+
+  &__swatch {
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+  }
+
+  &[data-color="blue"] &__swatch { background: #4c6ef5; }
+  &[data-color="green"] &__swatch { background: #12b886; }
+  &[data-color="orange"] &__swatch { background: #fd9a14; }
+  &[data-color="purple"] &__swatch { background: #8b5cf6; }
+  &[data-color="cyan"] &__swatch { background: #15aabf; }
+  &[data-color="pink"] &__swatch { background: #f06595; }
+}

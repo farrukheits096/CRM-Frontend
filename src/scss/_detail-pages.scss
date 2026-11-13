@@ -1,0 +1,117 @@
+/* ---------- Shared detail-page components ---------- */
+$detail-summary-tones: (
+  'green': #16a34a,
+  'red':   #ef4444,
+  'blue':  #2563eb
+);
+
+.detail-tabs {
+  flex-wrap: nowrap;
+  gap: .25rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--bs-border-color);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    position: relative;
+    padding: .9rem 1.35rem;
+    border: 0;
+    border-radius: .6rem .6rem 0 0;
+    background: transparent;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    transition: color .2s ease, background-color .2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--bs-info);
+      transform: scaleX(0);
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    &:hover {
+      background: rgba(var(--bs-info-rgb), .06);
+      color: var(--bs-emphasis-color);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      background: rgba(var(--bs-info-rgb), .1);
+      box-shadow: inset 0 0 0 2px rgba(var(--bs-info-rgb), .35);
+    }
+
+    &.active {
+      border-color: transparent;
+      background: rgba(var(--bs-info-rgb), .08);
+      color: $sidebar-bg; //improved readability on active tab
+
+      :root[data-bs-theme="dark"] & { color: #fff; }
+
+      &::after { transform: scaleX(1); }
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .nav-link { padding: .8rem 1rem; }
+  }
+}
+
+.detail-title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.detail-list {
+  font-size: .875rem;
+  gap: .9rem 1rem;
+}
+
+.info-box {
+  padding: 1.25rem;
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: 1rem;
+}
+
+.perm-tile {
+  height: 100%;
+  padding: 1rem;
+  border-radius: .85rem;
+
+  &__label {
+    margin-bottom: .5rem;
+    font-size: .8rem;
+  }
+
+  &__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &--plain {
+    border: 1px solid var(--bs-border-color);
+
+    .perm-tile__value { color: var(--bs-emphasis-color); }
+  }
+}
+
+@each $name, $color in $detail-summary-tones {
+  .perm-tile--#{$name} {
+    background: rgba($color, .08);
+
+    .perm-tile__label,
+    .perm-tile__value { color: $color; }
+  }
+}

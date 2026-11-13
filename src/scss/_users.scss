@@ -1,0 +1,27 @@
+/* ---------- Users page ---------- */
+$role-tones: (
+  'cyan':   #0ea5e9,
+  'purple': #7c5cfc,
+  'orange': #f59e0b,
+  'pink':   #ec4899
+);
+
+// avatar + name
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+
+  .avatar-initials {
+    width: 34px;
+    height: 34px;
+    font-size: .72rem;
+  }
+}
+
+@each $name, $color in $role-tones {
+  .role-badge--#{$name} {
+    background: rgba($color, .12);
+    color: $color;
+  }
+}

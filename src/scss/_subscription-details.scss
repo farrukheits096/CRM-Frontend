@@ -1,0 +1,131 @@
+/* ---------- Subscription details page ---------- */
+.subscription-profile {
+  &__top {
+    margin-bottom: 1.75rem;
+    text-align: center;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: rgba(var(--bs-primary-rgb), .12);
+    color: var(--bs-primary);
+    font-size: 1.8rem;
+  }
+
+  &__name {
+    margin: 0 0 .75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: .85rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      overflow-wrap: anywhere;
+    }
+
+    i {
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: var(--bs-secondary-color);
+    }
+  }
+
+  &__block { margin-top: 1.25rem; }
+
+  &__label {
+    margin-bottom: .35rem;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--bs-emphasis-color);
+  }
+
+  &__value { font-size: .85rem; }
+}
+
+.usage-tile {
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .85rem;
+
+  .progress {
+    height: .5rem;
+    margin: .9rem 0 .5rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  &__label {
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  &__value {
+    font-size: .9rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    small {
+      color: var(--bs-secondary-color);
+      font-size: .75rem;
+      font-weight: 400;
+    }
+  }
+}
+
+.btn-link{
+  font-size: 12px;
+}
+
+.subscription-detail-table {
+  min-width: 560px;
+  @include list-table-base;
+}
+
+.subscription-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+
+  &:first-child { padding-top: 0; }
+  &:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  &__icon {
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    &--green { background: rgba(#16a34a, .12); color: #16a34a; }
+    &--blue { background: rgba(#2563eb, .12); color: #2563eb; }
+    &--purple { background: rgba(#7c5cfc, .12); color: #7c5cfc; }
+    &--amber { background: rgba(#f59e0b, .12); color: #b77900; }
+  }
+}

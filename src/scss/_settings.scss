@@ -1,0 +1,85 @@
+/* ---------- System settings page ---------- */
+
+// Toggle rows
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: .75rem;
+
+  &:nth-child(odd) { background: var(--bs-tertiary-bg); }
+
+  // keyboard focus ring on the whole row
+  &:has(.form-check-input:focus-visible) {
+    box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .25);
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  &__title {
+    display: block;
+    margin-bottom: .15rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--bs-emphasis-color);
+  }
+
+  &__desc {
+    display: block;
+    font-size: .78rem;
+    color: var(--bs-secondary-color);
+  }
+
+}
+
+// Organization form: soft fields
+.settings-form {
+  .form-label {
+    margin-bottom: .35rem;
+    font-size: .78rem;
+    font-weight: 600;
+  }
+
+  @include soft-form-controls;
+}
+
+.settings-danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--bs-danger-border-subtle);
+  border-radius: .75rem;
+  background: rgba(var(--bs-danger-rgb), .04);
+
+  &__title {
+    margin: 0 0 .25rem;
+    color: var(--bs-danger-text-emphasis);
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--bs-secondary-color);
+    font-size: .78rem;
+  }
+
+  .btn { flex-shrink: 0; }
+
+  @include media-breakpoint-down(sm) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.danger-card-p{
+  font-size: 0.78rem;
+}

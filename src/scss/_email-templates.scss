@@ -1,0 +1,146 @@
+/* ---------- Email templates page ---------- */
+.email-template-list-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-template-list {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-height: 260px;
+}
+
+.email-template-item {
+  display: block;
+  width: 100%;
+  padding: .8rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: transparent;
+  color: var(--bs-body-color);
+  text-align: left;
+  transition: background .15s, border-color .15s;
+
+  &:hover { background: var(--bs-tertiary-bg); }
+
+  &.is-active {
+    border-color: rgba(var(--bs-info-rgb), .25);
+    background: rgba(var(--bs-info-rgb), .08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(var(--bs-info-rgb), .6);
+    outline-offset: 2px;
+  }
+
+  &__name {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    color: var(--bs-secondary-color);
+    font-size: .75rem;
+  }
+
+  &__status {
+    padding: .1rem .45rem;
+    border-radius: 50rem;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .7rem;
+
+    &.is-active {
+      background: rgba(22, 163, 74, .1);
+      color: #16a34a;
+    }
+  }
+}
+
+.email-template-empty {
+  padding: 1rem 0;
+  color: var(--bs-secondary-color);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.email-template-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.email-template-workspace {
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+}
+
+.email-template-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.email-template-category {
+  display: inline-flex;
+  align-items: center;
+  padding: .25rem .65rem;
+  border-radius: 50rem;
+  background: rgba(var(--bs-info-rgb), .1);
+  color: var(--bs-info-text-emphasis);
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+.email-template-content {
+  min-height: 260px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.email-template-variables {
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+
+  &__title {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 700;
+  }
+}
+
+.email-template-variable {
+  padding: .3rem .6rem;
+  border: 1px solid rgba(var(--bs-info-rgb), .25);
+  border-radius: .45rem;
+  background: rgba(var(--bs-info-rgb), .07);
+  color: var(--bs-info-text-emphasis);
+  font-family: var(--bs-font-monospace);
+  font-size: .75rem;
+
+  &:hover { background: rgba(var(--bs-info-rgb), .14); }
+  &:focus-visible { outline: 2px solid rgba(var(--bs-info-rgb), .6); outline-offset: 2px; }
+}

@@ -1,0 +1,103 @@
+/* ---------- Reports page ---------- */
+
+// Larger donut for report cards
+.chart-box--donut-lg {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+// Cards with a "View All" button pinned to the bottom
+.report-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.report-card__footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.btn-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  width: 100%;
+  padding: .65rem 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .6rem;
+  background: transparent;
+  color: var(--bs-primary);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s;
+
+  &:hover {
+    background: rgba(var(--bs-primary-rgb), .06);
+    color: var(--bs-primary);
+  }
+}
+
+// Top companies table (header and striping come from .role-table)
+.role-table.report-table {
+  min-width: 480px;
+
+  td { white-space: nowrap; }
+}
+
+.growth-up {
+  font-weight: 600;
+  color: #16a34a;
+}
+
+// Recent activities: date and time on the right
+.activity-icon--red { background: #ef4444; }
+
+.activity-item__time {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: .75rem;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--bs-secondary-color);
+}
+
+// "Coming soon" placeholder
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  padding: 3rem 1rem;
+  text-align: center;
+
+  i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: rgba(var(--bs-primary-rgb), .1);
+    color: var(--bs-primary);
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+
+  p {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--bs-secondary-color);
+  }
+}

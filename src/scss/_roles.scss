@@ -1,0 +1,157 @@
+/* ---------- Role management page ---------- */
+$role-card-tones: (
+  'blue':   #4c6ef5,
+  'green':  #12b886,
+  'orange': #fd9a14,
+  'purple': #8b5cf6,
+  'cyan':   #15aabf,
+  'pink':   #f06595
+);
+
+// Tinted role card
+.role-card {
+  --role-tone: #{map-get($role-card-tones, blue)};
+  border: 0;
+  border-radius: 1rem;
+  background: rgba(var(--role-tone-rgb, 76, 110, 245), .1);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(16, 24, 40, .08);
+  }
+
+  &:focus-within {
+    position: relative;
+    z-index: 1050 !important;
+  }
+
+  .card-body {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: 1.25rem;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: .15rem;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--role-tone);
+  }
+
+  &__info { flex: 1; min-width: 0; }
+
+  &__title {
+    margin: 0 0 .25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  &__meta,
+  &__desc {
+    font-size: .85rem;
+    color: var(--bs-secondary-color);
+  }
+
+  &__meta { margin-bottom: .6rem; }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    flex-shrink: 0;
+
+    > a {
+      font-size: .8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--bs-info);
+
+      &:hover { text-decoration: underline; }
+    }
+
+    .icon-btn { width: 28px; height: 28px; color: var(--bs-body-color); }
+    .icon-btn::after { display: none; }
+  }
+}
+
+@each $name, $color in $role-card-tones {
+  .role-card--#{$name} {
+    --role-tone: #{$color};
+    background: rgba($color, .1);
+  }
+}
+
+/* ---------- Access permissions (role-manager.html) ---------- */
+
+// Left roles list
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+
+  // phones/tablets: roles become one scrollable row above the grid
+  @include media-breakpoint-down(lg) {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    padding: .75rem 1rem;
+    border: 0;
+    border-radius: .6rem;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-size: .9rem;
+    text-align: left;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+
+    @include media-breakpoint-down(lg) { width: auto; }
+
+    i { font-size: .5rem; opacity: .6; }
+
+    &:hover { background: var(--bs-tertiary-bg); }
+
+    &.active {
+      background: rgba(var(--bs-primary-rgb), .1);
+      color: var(--bs-info);
+      font-weight: 600;
+
+      i { opacity: 1; }
+    }
+  }
+}
+
+// Permissions grid (extends .role-table)
+.perm-grid {
+  min-width: 680px;
+
+  th:not(:first-child),
+  td:not(:first-child) { text-align: center; }
+
+  td { padding: .85rem 1rem; }
+
+  .form-check-input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    cursor: pointer;
+    border-color: transparent;
+    background-color: var(--bs-secondary-bg);
+
+    &:checked {
+      border-color: var(--bs-info);
+      background-color: var(--bs-info);
+    }
+
+    &:focus { box-shadow: 0 0 0 .2rem rgba(var(--bs-info-rgb), .15); }
+  }
+}

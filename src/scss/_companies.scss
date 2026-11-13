@@ -1,0 +1,21 @@
+/* ---------- Companies page ---------- */
+.companies-table {
+  min-width: 680px;
+  @include list-table-base;
+}
+
+.company-cell {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.company-domain {
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--bs-primary);
+    text-decoration: underline;
+  }
+}
