@@ -12,6 +12,8 @@ import './ticket-add.js';
 import './reports.js';
 import './services-dropdown.js';
 import './star-rating.js';
+import './action-button-dropdown.js';
+import './create-inquiry-popup.js';
 import flatpickr from "flatpickr";
 import "flatpickr/dist/flatpickr.min.css";
 

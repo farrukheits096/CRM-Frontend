@@ -6,18 +6,16 @@
     <h3 class="page-title mb-1">Inquires</h3>
     <p class="text-body-secondary mb-0">Add & See details of Inquiry</p>
   </div>
-  <div class="inquiry-buttons d-flex align-items-center gap-1 flex-wrap">
-    <button class="btn ps-2 pe-3 rounded-3 border fs-6 d-flex align-items-center gap-1"><div class="inquiry-button-icon"><i class="bi bi-person fs-5"></i></div>Assign</button>
-    <button class="btn ps-2 pe-3 rounded-3 border fs-6 d-flex align-items-center gap-1"><div class="inquiry-button-icon"><i class="bi bi-pencil fs-6"></i></div>Edit</button>
-    <button class="btn ps-2 pe-3 rounded-3 border fs-6 d-flex align-items-center gap-1"><div class="inquiry-button-icon"><img src="/src/assets/images/icons/convert-lead-icon.svg" alt="Convert Icon"></div> Convert to Lead</button>
-    <button class="btn ps-2 pe-3 rounded-3 fs-6 d-flex align-items-center text-danger bg-danger-subtle gap-1"><div class="inquiry-button-icon"><img src="/src/assets/images/icons/close-icon.svg" alt="Close Icon"></div>Mark Lost</button>
-  </div>
+  <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2" data-bs-toggle="modal"
+    data-bs-target="#createInquiryModal">
+    <i class="bi bi-plus"></i> Export Report
+  </button>
 </div>
 
 <hr class="opacity-25 bg-secondary" />
 
 <!-- Inquiry Form -->
- <div class="inquiry-tabs-wrapper p-4 rounded-2 border">
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border">
     <ul class="nav nav-tabs inquiry-tabs d-flex d-lg-inline-flex" id="inquiryTabs" role="tablist">
         <!-- Inquiry Add & Detail -->
         <li class="nav-item" role="presentation">
@@ -248,9 +246,45 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <button type="button" aria-label="Edit service">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
                                     <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
                                 </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
+                                    </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                </div>
                             </td>
                         </tr>
                         <tr>
@@ -286,10 +320,44 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
                                     </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -326,10 +394,44 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
                                     </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -366,10 +468,44 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
                                     </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -406,10 +542,44 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
                                     </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -446,10 +616,44 @@
                                 <span class="fw-medium">EIS Admin</span>
                             </td>
                             <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                               <div class="table-actions inquiry-action-dropdown">
+                                <!-- Three dots button -->
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div class="inquiry-action-menu p-0">
+                                    <!-- Edit Detail -->
+                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Detail</span>
                                     </button>
+                                    <div class="dropdown-divider m-0"></div>
+                                    <!-- Pipeline Phase -->
+                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                            <span class="pipeline-heading">Mark as new</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                            <span class="pipeline-heading">Mark as Assigned</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                            <span class="pipeline-heading">Mark as Contacted</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                            <span class="pipeline-heading">Run Qualification</span>
+                                        </button>
+                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                            <span class="pipeline-heading">Mark as Lost</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -2705,6 +2909,258 @@
 
     </div>
 
+</div>
+
+<!-- Create New Inquiry Modal -->
+<div class="modal fade" id="createInquiryModal" tabindex="-1"
+    aria-labelledby="createInquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg inquiry-modal">
+        <div class="modal-content bg-white">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createInquiryModalLabel">
+                    Create New Inquiry
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-profile-selection d-flex flex-column gap-2 justify-content-between">
+                    <div class="d-flex flex-column flex-lg-row gap-2 justify-content-between w-100">
+                        <div class="customer-profile-selection__content">
+                            <h6>Customer Profile Selection</h6>
+                            <p>
+                                Choose to link an existing customer record or
+                                draft a new account details file.
+                            </p>
+                        </div>
+                        <!-- Customer Tabs -->
+                        <ul class="nav customer-type-tabs flex-column flex-sm-row" id="customerTypeTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link active"
+                                    id="new-customer-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#new-customer"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="new-customer"
+                                    aria-selected="true">
+
+                                    <i class="bi bi-person"></i>
+                                    New Customer
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link"
+                                    id="existing-customer-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#existing-customer"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="existing-customer"
+                                    aria-selected="false">
+
+                                    <i class="bi bi-person"></i>
+                                    Existing Customer
+                                </button>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <!-- Existing Customer Search -->
+                    <div class="existing-customer-search w-100" id="existingCustomerSearch">
+
+                        <label for="existingCustomer" class="form-label">
+                            Search & Select Customer Record
+                        </label>
+
+                        <select class="form-select" id="existingCustomer" class="w-100" name="customer_id">
+                            <option value="" selected disabled>Select Account Profile...</option>
+                            <option value="1">Adnan Sami</option>
+                            <option value="2">Ali Khan</option>
+                            <option value="3">Ahmed Khan</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="tab-content customer-type-content" id="customerTypeContent">
+                    <div
+                        class="tab-pane fade show active"
+                        id="new-customer"
+                        role="tabpanel"
+                        aria-labelledby="new-customer-tab">
+                        
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="inquiryDate2" class="form-label text-body-secondary">Inquiry Date</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="inquiryDate2">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="channel" class="form-label text-body-secondary">Channel</label>
+                                    <select class="form-select text-body-secondary" id="channel">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Facebook</option>
+                                        <option value="lahore">Tiktok</option>
+                                        <option value="karachi">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city_popup" class="form-label text-body-secondary">City</label>
+                                    <select class="form-select text-body-secondary" id="city_popup">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Islamabad</option>
+                                        <option value="lahore">Lahore</option>
+                                        <option value="karachi">Karachi</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="first_name_popup" class="form-label text-body-secondary">First name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" placeholder="Enter Here" id="first_name_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="last_name_popup" class="form-label text-body-secondary">Last name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" id="last_name_popup" placeholder="Enter Here">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="mobileNumberpopup" class="form-label text-body-secondary">Phone Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="mobileNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="whatsappNumberpopup" class="form-label text-body-secondary">Whatsapp Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="whatsappNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email_popup" class="form-label text-body-secondary">Email Address</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="email_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="services_required" class="form-label text-body-secondary">Services Required</label>
+                                    <select class="form-select text-body-secondary" id="services_required">
+                                        <option value="" selected="">Select travel services</option>
+                                        <option value="pakistan">Umrah</option>
+                                        <option value="turkey">Tour</option>
+                                        <option value="uae">Hajj</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="sales_notes" class="form-label text-body-secondary">Sales Note</label>
+                                    <textarea class="form-control text-body-secondary resize-none" id="sales_notes" placeholder="Enter notes from WhatsApp call, specific requirements..." style="height: 150px;"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                                        <button type="button" class="btn btn-outline-secondary text-dark">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-primary text-white">
+                                            Save Inquiry Form
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div
+                        class="tab-pane fade"
+                        id="existing-customer"
+                        role="tabpanel"
+                        aria-labelledby="existing-customer-tab">
+                        
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="inquiryDate2" class="form-label text-body-secondary">Inquiry Date</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="inquiryDate2">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="channel" class="form-label text-body-secondary">Channel</label>
+                                    <select class="form-select text-body-secondary" id="channel">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Facebook</option>
+                                        <option value="lahore">Tiktok</option>
+                                        <option value="karachi">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city_popup" class="form-label text-body-secondary">City</label>
+                                    <select class="form-select text-body-secondary" id="city_popup">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Islamabad</option>
+                                        <option value="lahore">Lahore</option>
+                                        <option value="karachi">Karachi</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="first_name_popup" class="form-label text-body-secondary">First name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" placeholder="Enter Here" id="first_name_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="last_name_popup" class="form-label text-body-secondary">Last name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" id="last_name_popup" placeholder="Enter Here">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="mobileNumberpopup" class="form-label text-body-secondary">Phone Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="mobileNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="whatsappNumberpopup" class="form-label text-body-secondary">Whatsapp Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="whatsappNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email_popup" class="form-label text-body-secondary">Email Address</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="email_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="services_required" class="form-label text-body-secondary">Services Required</label>
+                                    <select class="form-select text-body-secondary" id="services_required">
+                                        <option value="" selected="">Select travel services</option>
+                                        <option value="pakistan">Umrah</option>
+                                        <option value="turkey">Tour</option>
+                                        <option value="uae">Hajj</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="sales_notes" class="form-label text-body-secondary">Sales Note</label>
+                                    <textarea class="form-control text-body-secondary resize-none" id="sales_notes" placeholder="Enter notes from WhatsApp call, specific requirements..." style="height: 150px;"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                                        <button type="button" class="btn btn-outline-secondary text-dark">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-primary text-white">
+                                            Save Inquiry Form
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
 </div>
 
 {{/layout}}
