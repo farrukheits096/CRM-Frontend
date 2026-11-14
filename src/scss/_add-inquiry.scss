@@ -470,3 +470,293 @@
         padding-top: 20px;
     }
 }
+.followup-stats {
+    .followup-card {
+        position: relative;
+        min-height: 140px;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 13px;
+        padding: 12px 11px;
+        background: var(--card-bg);
+        isolation: isolate;
+
+        &__content {
+            position: relative;
+            z-index: 2;
+        }
+
+        &__heading {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #334155;
+            font-size: 16px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        &__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        &__stats {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-left: 45px;
+            margin-top: -1px;
+
+            h3 {
+                margin: 0;
+                color: #172238;
+                font-size: 24px;
+                line-height: 1.2;
+                font-weight: 600;
+            }
+
+            span {
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                color: #00B84A;
+                font-size: 12px;
+                font-weight: 400;
+
+                i {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        &__chart {
+            position: absolute;
+            z-index: 1;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 57px;
+
+            canvas {
+                display: block;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+
+        // Blue
+        &--blue {
+            --card-bg: #F5F9FF;
+            --chart-color: #0043C8;
+            --icon-bg: #DBEAFE;
+            --icon-color: #0043C8;
+        }
+
+        // Green
+        &--green {
+            --card-bg: #EFFFF2;
+            --chart-color: #2DC252;
+            --icon-bg: #2DC25233;
+            --icon-color: #2DC252;
+        }
+
+        // Orange
+        &--orange {
+            --card-bg: #FFF7F3;
+            --chart-color: #CF8150;
+            --icon-bg: #CF815033;
+            --icon-color: #E98248;
+        }
+
+        // Red
+        &--red {
+            --card-bg: #FFF7F3;
+            --chart-color: #D92D20;
+            --icon-bg: #D92D2033;
+            --icon-color: #D92D20;
+        }
+
+        // Purple
+        &--purple {
+            --card-bg: #F2F1FF;
+            --chart-color: #6155F54D;
+            --icon-bg: #6155F533;
+            --icon-color: #6155F5;
+        }
+
+        // Apply theme colors
+        &__icon {
+            background: var(--icon-bg);
+            color: var(--icon-color);
+        }
+    }
+}
+.status-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 4px 11px;
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor !important;
+    }
+
+    // Overdue
+    &--overdue {
+        color: #EF2929 !important;
+        background: #FFF0EF !important;
+    }
+
+    // New
+    &--new {
+        color: #3B82F6 !important;
+        background: #3B82F61A !important;
+    }
+
+    // Contacted
+    &--contacted {
+        color: #EAB308 !important;
+        background: #FEFCE8 !important;
+    }
+
+    // Upcoming
+    &--upcoming {
+        color: #E98248 !important;
+        background: #FFF3ED !important;
+    }
+
+    // Follow-up
+    &--followup {
+        color: #1557D9 !important;
+        background: #E9F0FF !important;
+    }
+
+    // Complete
+    &--complete {
+        color: #00A844 !important;
+        background: #EDFBF2 !important;
+    }
+
+    // Cancelled
+    &--cancelled {
+        color: #6855FF !important;
+        background: #F0EEFF !important;
+    }
+}
+.drag-and-drop{
+    background-color: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    height: 100%;
+    border-radius: 8px;
+    .drag-and-drop-icon{
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #DBEAFE;
+    }
+}
+.activity-timeline {
+    .activity-item {
+        position: relative;
+        display: flex;
+        gap: 15px;
+        padding-bottom: 20px;
+        padding-left: 15px;
+        max-width: 400px;
+        align-items: flex-start;
+        &::before {
+            content: "";
+            position: absolute;
+            top: 17px;
+            bottom: 0;
+            left: 2px;
+            width: 2px;
+            background: #D5DFEB;
+        }
+        &:last-child {
+            padding-bottom: 0;
+        }
+        &__icon {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            background: #fff;
+            color: #172238;
+            font-size: 15px;
+            i{
+                font-size: 18px;
+            }
+        }
+        &__content {
+            width: 100%;
+            padding-left: 15px;
+        }
+        &__header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 2px;
+
+            h6 {
+                margin: 0;
+                color: #172238;
+                font-size: .875rem;
+                font-weight: 500;
+            }
+        }
+        span {
+            font-size: .875rem;
+        }
+        p {
+            margin: 0;
+            color: #52647E;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        &__author {
+            color: #172238;
+            font-size: 14px;
+            a {
+                color: #009FE3;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

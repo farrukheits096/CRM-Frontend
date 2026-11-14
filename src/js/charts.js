@@ -277,3 +277,136 @@ donut('statusChart',
   ['Active', 'Trial', 'Expired', 'Cancelled'],
   [220, 18, 10, 8],
   ['#4cc97f', '#0d6efd', '#ffa500', '#ef4444']);
+
+  
+  
+/* ---- followupCharts ---- */
+const followupCharts = [
+    {
+        id: "totalFollowupChart",
+        color: "#1557E8",
+        data: [10, 8, 16, 14, 30, 21, 25, 32, 36, 31, 35, 38, 34, 40]
+    },
+    {
+        id: "completeChart",
+        color: "#00BD45",
+        data: [5, 10, 8, 20, 13, 18, 25, 29, 25, 31, 30, 35, 33, 38]
+    },
+    {
+        id: "upcomingChart",
+        color: "#E98248",
+        data: [8, 12, 10, 23, 15, 19, 26, 30, 26, 31, 28, 34, 32, 38]
+    },
+    {
+        id: "overdueChart",
+        color: "#F02E1D",
+        data: [7, 12, 9, 24, 16, 21, 28, 32, 28, 33, 29, 35, 33, 38]
+    },
+    {
+        id: "cancelledChart",
+        color: "#6855FF",
+        data: [8, 12, 10, 23, 15, 19, 25, 29, 25, 30, 27, 33, 31, 37]
+    }
+];
+
+followupCharts.forEach(({ id, color, data }) => {
+    const canvas = document.getElementById(id);
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+        type: "line",
+
+        data: {
+            labels: data.map((_, index) => `Day ${index + 1}`),
+
+            datasets: [{
+                data: data,
+                borderColor: color,
+                borderWidth: 1.5,
+                fill: true,
+                tension: 0.15,
+
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                pointHitRadius: 10,
+
+                pointHoverBackgroundColor: color,
+                pointHoverBorderColor: "#FFFFFF",
+                pointHoverBorderWidth: 2,
+
+                backgroundColor: (context) => {
+                    const chart = context.chart;
+                    const { chartArea } = chart;
+
+                    if (!chartArea) return;
+
+                    const gradient = ctx.createLinearGradient(
+                        0,
+                        chartArea.top,
+                        0,
+                        chartArea.bottom
+                    );
+
+                    gradient.addColorStop(0, `${color}40`);
+                    gradient.addColorStop(1, `${color}00`);
+
+                    return gradient;
+                }
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: "nearest",
+                intersect: false
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    enabled: true,
+                    displayColors: false,
+                    backgroundColor: "#172238",
+                    titleColor: "#FFFFFF",
+                    bodyColor: "#FFFFFF",
+                    padding: 10,
+                    cornerRadius: 6,
+
+                    callbacks: {
+                        title: (items) => items[0].label,
+                        label: (context) => `Follow-ups: ${context.parsed.y}`
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    display: false
+                },
+
+                y: {
+                    display: false,
+                    beginAtZero: true
+                }
+            },
+
+            layout: {
+                padding: {
+                    top: 5,
+                    bottom: 0,
+                    left: 0,
+                    right: 0
+                }
+            }
+        }
+    });
+});

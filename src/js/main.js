@@ -27,21 +27,21 @@ document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
 });
 
 // Theme toggle (Bootstrap 5.3 color modes)
-const root = document.documentElement;
-const themeBtn = document.getElementById('themeToggle');
-const whiteBackgroundElements = document.querySelectorAll(
-  '.form-control.bg-white, .form-select.bg-white, .app-topbar .topbar-actions .bg-white, .reminder-message-preview__header.bg-white, .reminder-message-preview__body.bg-white'
-);
-const applyTheme = (t) => {
-  root.setAttribute('data-bs-theme', t);
-  themeBtn.querySelector('i').className = t === 'dark' ? 'bi bi-moon-stars fs-5' : 'bi bi-sun fs-5';
-  whiteBackgroundElements.forEach((element) => element.classList.toggle('bg-white', t !== 'dark'));
-  localStorage.setItem('theme', t);
-};
-applyTheme(localStorage.getItem('theme') || 'light');
-themeBtn?.addEventListener('click', () =>
-  applyTheme(root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark')
-);
+// const root = document.documentElement;
+// const themeBtn = document.getElementById('themeToggle');
+// const whiteBackgroundElements = document.querySelectorAll(
+//   '.form-control.bg-white, .form-select.bg-white, .app-topbar .topbar-actions .bg-white, .reminder-message-preview__header.bg-white, .reminder-message-preview__body.bg-white'
+// );
+// const applyTheme = (t) => {
+//   root.setAttribute('data-bs-theme', t);
+//   themeBtn.querySelector('i').className = t === 'dark' ? 'bi bi-moon-stars fs-5' : 'bi bi-sun fs-5';
+//   whiteBackgroundElements.forEach((element) => element.classList.toggle('bg-white', t !== 'dark'));
+//   localStorage.setItem('theme', t);
+// };
+// applyTheme(localStorage.getItem('theme') || 'light');
+// themeBtn?.addEventListener('click', () =>
+//   applyTheme(root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark')
+// );
 
 // Highlight the current page in the sidebar (and open its submenu)
 const currentPage = location.pathname.split('/').pop() || 'dashboard.html';

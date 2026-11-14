@@ -95,6 +95,7 @@
       width: 1px;
       background: rgba(255, 255, 255, .18);
       pointer-events: none;
+      z-index: -1;
     }
 
     // horizontal tick pointing at the item
@@ -134,6 +135,7 @@
       -webkit-font-smoothing: antialiased !important;
       -moz-osx-font-smoothing: grayscale !important;
       text-rendering: optimizeLegibility !important;
+      margin-left: 43px;
     }
   }
 }
