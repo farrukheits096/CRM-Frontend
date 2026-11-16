@@ -1,9 +1,12 @@
 .lead-source-tabs {
     display: inline-flex;
     flex-wrap: nowrap;
+    max-width: 100%;
     border: 1px solid #D5DFEB;
     border-radius: 8px;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
 
     .nav-item {
         flex: 0 0 auto;
@@ -37,7 +40,17 @@
             box-shadow: none;
         }
     }
+
+    @media (max-width: 575.98px) {
+        width: 100%;
+
+        .nav-link {
+            padding: 10px 13px;
+            font-size: 13px;
+        }
+    }
 }
+
 .leads-filters{
     .form-select{
         height: 44px;
