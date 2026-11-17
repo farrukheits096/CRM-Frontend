@@ -1,3 +1,5 @@
+import flatpickr from "flatpickr";
+import "flatpickr/dist/flatpickr.min.css";
 import '../scss/main.scss';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -14,8 +16,7 @@ import './services-dropdown.js';
 import './star-rating.js';
 import './action-button-dropdown.js';
 import './create-inquiry-popup.js';
-import flatpickr from "flatpickr";
-import "flatpickr/dist/flatpickr.min.css";
+import './quotation-followup.js';
 
 const body = document.body;
 const isDesktop = () => window.matchMedia('(min-width: 62rem)').matches;
