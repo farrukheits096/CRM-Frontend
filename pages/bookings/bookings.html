@@ -1,0 +1,554 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="booking-heading-card d-flex align-items-center justify-content-between">
+    <div class="booking-heading-content">
+        <div class="booking-heading-icon">
+            <i class="bi bi-speedometer2"></i>
+        </div>
+        <div class="booking-heading-text d-flex flex-column gap-2">
+            <div class="booking-heading-title d-flex flex-column gap-2 align-items-start">
+                <span class="booking-live-status">
+                    <span class="booking-live-status-dot"></span>
+                    Live Operations
+                </span>
+                <h4 class="fw-bold">Booking Compliance &amp; Voucher Board</h4>
+            </div>
+            <p>Verified Travel Manifest Management</p>
+        </div>
+    </div>
+    <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
+</div>
+
+<div class="booking-table-card mt-3">
+    <div class="table-responsive service-table-wrapper">
+        <table class="table service-table booking-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking Ref</th>
+                    <th>Traveler & Compliance Specs</th>
+                    <th>Financial Value</th>
+                    <th>Status</th>
+                    <th class="text-end">Operational Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status">Approved</span>
+                        </div>
+                    </td>        
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+
+                                <button type="button" class="booking-action-btn booking-action-voucher">
+                                    <i class="bi bi-ticket-perforated"></i>
+                                    Voucher
+                                </button>
+                            </div>
+
+                            <!-- WhatsApp and Email -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send WhatsApp"
+                                    aria-label="Send WhatsApp"
+                                >
+                                    <i class="bi bi-whatsapp"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-email"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send Email"
+                                    aria-label="Send Email"
+                                >
+                                    <i class="bi bi-envelope-fill"></i>
+                                </button>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status menifest-status-draft">Draft</span>
+                        </div>
+                    </td>       
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+                            </div>
+
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <!-- Pending approval -->
+                                <button type="button" class="booking-approval-btn booking-approval-pending">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    Approve
+                                    <span class="approval-dot"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status menifest-status-draft">1 Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status menifest-status-draft">Draft</span>
+                        </div>
+                    </td>       
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+                            </div>
+
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <!-- Pending approval -->
+                                <button type="button" class="booking-approval-btn booking-approval-pending">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    Approve
+                                    <span class="approval-dot"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">U</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">UDDIN HAMZA SXNISAR</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Return Flight</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status">Approved</span>
+                        </div>
+                    </td>        
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+
+                                <button type="button" class="booking-action-btn booking-action-voucher">
+                                    <i class="bi bi-ticket-perforated"></i>
+                                    Voucher
+                                </button>
+                            </div>
+
+                            <!-- WhatsApp and Email -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send WhatsApp"
+                                    aria-label="Send WhatsApp"
+                                >
+                                    <i class="bi bi-whatsapp"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-email"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send Email"
+                                    aria-label="Send Email"
+                                >
+                                    <i class="bi bi-envelope-fill"></i>
+                                </button>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status">Approved</span>
+                        </div>
+                    </td>        
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+
+                                <button type="button" class="booking-action-btn booking-action-voucher">
+                                    <i class="bi bi-ticket-perforated"></i>
+                                    Voucher
+                                </button>
+                            </div>
+
+                            <!-- WhatsApp and Email -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send WhatsApp"
+                                    aria-label="Send WhatsApp"
+                                >
+                                    <i class="bi bi-whatsapp"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="booking-action-btn booking-action-icon booking-action-email"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Send Email"
+                                    aria-label="Send Email"
+                                >
+                                    <i class="bi bi-envelope-fill"></i>
+                                </button>
+
+                            </div>
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <!-- Ready to approve -->
+                                <button type="button" class="booking-approval-btn booking-approval-ready">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Approved
+                                </button>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status manifest-status-confirmed">Confirmed</span>
+                        </div>
+                    </td>        
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            <!-- Preview and Manifest -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-eye"></i>
+                                    Preview
+                                </button>
+
+                                <a href="#" class="booking-action-btn booking-action-light">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Manifest
+                                </a>
+                            </div>
+
+                            <!-- Specs and Voucher -->
+                            <div class="d-flex align-items-center gap-1 pe-3 me-3 border-end">
+                                <button type="button" class="booking-action-btn booking-action-dark">
+                                    <i class="bi bi-sliders"></i>
+                                    Specs
+                                    <span class="booking-action-count">1</span>
+                                </button>
+                            </div>
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1">
+
+                                <!-- Ready to approve -->
+                                <button type="button" class="booking-approval-btn booking-approval-ready">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Approved
+                                </button>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{/layout}}

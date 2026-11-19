@@ -1,0 +1,430 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+    <div>
+        <h3 class="page-title mb-1">Lead Workspace: LD- 20001</h3>
+        <p class="text-success mb-0">Connected to: INQ- 10001</p>
+    </div>
+    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2">
+        <i class="bi bi-plus"></i> Convert to Opportunity
+    </button>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="passport-upload-card form-section-card mb-4">
+            <!-- Card Header -->
+            <div class="passport-upload-header form-section-header">
+                Upload Passport & Scan
+            </div>
+            <!-- Card Body -->
+            <div class="passport-upload-body form-section-body">
+
+                <div class="row g-4">
+
+                    <!-- Document Upload -->
+                    <div class="col-12 col-md-6">
+                        <label for="passportFile" class="form-label">
+                            1. Select Document (PDF,PNG,JPEG)
+                        </label>
+
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="passportFile"
+                            accept=".pdf,.png,.jpg,.jpeg"
+                        >
+
+                        <div class="upload-help-text">
+                            <i class="bi bi-info-circle"></i>
+                            <span>
+                                Upload a passport scan (PDF or Image)<br class="d-none d-sm-block">
+                                to auto-populate the fields below.
+                            </span>
+                        </div>
+
+                        <button type="button" class="btn btn-info text-white passport-scan-btn">
+                            <img src="/src/assets/images/icons/scan-now.svg" alt="Scan">
+                            Scan Now
+                        </button>
+                    </div>
+
+                    <!-- Document Type -->
+                    <div class="col-12 col-md-6">
+                        <label for="documentType" class="form-label">
+                            2. Document Type
+                        </label>
+
+                        <select class="form-select" id="documentType">
+                            <option value="passport" selected>
+                                Passport (All Countries- MRZ)
+                            </option>
+                            <option value="national-id">National ID Card</option>
+                            <option value="other">Other Document</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <!-- Personal Information -->
+        <div class="form-section-card mb-4">
+
+            <div class="form-section-header">
+                1. Personal Information
+            </div>
+
+            <div class="form-section-body">
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6">
+                        <label for="customerName" class="form-label">Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="customerName"
+                            value="Fazal Manan"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="passportNumber" class="form-label">Passport No</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="passportNumber"
+                            placeholder="Passport Document Number"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="documentType" class="form-label">Document Type</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="documentType"
+                            placeholder="e.g (Passport)"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="passportId" class="form-label">Passport ID (CNIC)</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="passportId"
+                            placeholder="Identity Verification Number"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="nationality" class="form-label">Nationality</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nationality"
+                            placeholder="Nationality Code"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="country" class="form-label">Country</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="country"
+                            placeholder="Issuing Authority / Country"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="dateOfBirth"
+                        >
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="city" class="form-label">City</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="city"
+                            placeholder="e.g London"
+                        >
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Status -->
+        <div class="form-section-card mb-4">
+
+            <div class="form-section-header">
+                2. Status
+            </div>
+
+            <div class="form-section-body">
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6">
+                        <label for="customerStatus" class="form-label">Status</label>
+
+                        <select class="form-select" id="customerStatus">
+                            <option value="new" selected>New</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="priorityLevel" class="form-label">Priority Level</label>
+
+                        <select class="form-select" id="priorityLevel">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Final Travel / Services Parameters -->
+        <div class="form-section-card mb-4">
+
+            <div class="form-section-header">
+                c. Final Travel / Services Parameters
+            </div>
+
+            <div class="form-section-body">
+
+                <div class="row g-4">
+
+                    <!-- Destination -->
+                    <div class="col-12 col-md-6">
+                        <label for="destination" class="form-label">Destination</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="destination"
+                            placeholder="Voluptatem volutpat"
+                        >
+                    </div>
+
+                    <!-- Departure Date -->
+                    <div class="col-12 col-md-6">
+                        <label for="departureDate" class="form-label">Departure Date</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="departureDate"
+                        >
+                    </div>
+
+                    <!-- Return Date -->
+                    <div class="col-12 col-md-6">
+                        <label for="returnDate" class="form-label">Return Date</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="returnDate"
+                        >
+                    </div>
+
+                    <!-- Adults Count -->
+                    <div class="col-12 col-md-6">
+                        <label for="adultsCount" class="form-label">Adults Count</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="adultsCount"
+                            value="74"
+                        >
+                    </div>
+
+                    <!-- Children Count -->
+                    <div class="col-12 col-md-6">
+                        <label for="childrenCount" class="form-label">Children Count</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="childrenCount"
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Infants Count -->
+                    <div class="col-12 col-md-6">
+                        <label for="infantsCount" class="form-label">Infants Count</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="infantsCount"
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Additional Children Count -->
+                    <div class="col-12 col-md-6">
+                        <label for="additionalChildrenCount" class="form-label">Children Count</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="additionalChildrenCount"
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Additional Infants Count -->
+                    <div class="col-12 col-md-6">
+                        <label for="additionalInfantsCount" class="form-label">Infants Count</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="additionalInfantsCount"
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Preferred Hotel Rating -->
+                    <div class="col-12 col-md-6">
+                        <label for="hotelRating" class="form-label">Preferred Hotel Rating</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="hotelRating"
+                            placeholder="e.g. 5 Star / Star"
+                        >
+                    </div>
+
+                    <!-- Preferred Airline -->
+                    <div class="col-12 col-md-6">
+                        <label for="preferredAirline" class="form-label">Preferred Airline</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="preferredAirline"
+                            placeholder="Enter here"
+                        >
+                    </div>
+
+                    <!-- Meal Preference -->
+                    <div class="col-12">
+                        <label for="mealPreference" class="form-label">Meal Preference</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="mealPreference"
+                            placeholder="Enter here"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <!-- Revenue Projection -->
+<div class="form-section-card sidebar-form-card mb-4">
+
+    <div class="form-section-header">
+        Revenue Projection
+    </div>
+
+    <div class="form-section-body">
+
+        <div class="mb-4">
+            <label for="totalRevenue" class="form-label">
+                Total Revenue
+            </label>
+
+            <input
+                type="text"
+                class="form-control fw-semibold"
+                id="totalRevenue"
+                value="PKR 25,000.00"
+            >
+        </div>
+
+        <div class="mb-4">
+            <label for="dealProbability" class="form-label">
+                Deal Probability (%)
+            </label>
+
+            <input
+                type="number"
+                class="form-control"
+                id="dealProbability"
+                placeholder="Enter here"
+            >
+        </div>
+
+        <div>
+            <label for="expectedDate" class="form-label">
+                Expected Date
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="expectedDate"
+            >
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Verification Vault -->
+<div class="form-section-card sidebar-form-card mb-4">
+
+    <div class="form-section-header">
+        Verification Vault
+    </div>
+
+    <div class="form-section-body">
+
+        <label for="passportCopies" class="form-label">
+            Passport Copies Scan
+        </label>
+
+        <input
+            type="file"
+            class="form-control"
+            id="passportCopies"
+            accept=".pdf,.png,.jpg,.jpeg"
+        >
+
+    </div>
+</div>
+
+
+<!-- Workspace Actions -->
+<div class="form-section-card workspace-action-card">
+
+    <div class="form-section-body d-flex flex-column gap-4">
+
+        <button type="button" class="btn workspace-save-btn">
+            <img src="/src/assets/images/icons/save-workspace.svg" alt="Save Workspace">
+            Save Workspace Changes
+        </button>
+
+        <button type="button" class="btn workspace-discard-btn">
+            Discard Changes
+        </button>
+
+    </div>
+</div>
+    </div>
+</div>
+
+
+{{/layout}}

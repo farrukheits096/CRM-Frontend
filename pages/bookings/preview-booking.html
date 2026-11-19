@@ -1,0 +1,70 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Back to desk -->
+<div class="booking-dossier-header p-4 bg-white">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+
+        <!-- Back to Desk -->
+        <a href="bookings.html" class="booking-dossier-back d-inline-flex align-items-center justify-content-center gap-2 text-dark rounded-5 p-2 px-3">
+            <i class="bi bi-arrow-left"></i>
+            Back to Desk
+        </a>
+
+        <!-- Booking Information -->
+        <div class="booking-dossier-info flex-grow-1">
+            <div class="booking-dossier-meta d-flex align-items-center flex-wrap gap-2">
+                <span class="manifest-reference py-1 px-2 border rounded-1">MANIFEST #BK-50015</span>
+                <span class="meta-separator">•</span>
+                <span class="reservation-type">Individual Reservation</span>
+            </div>
+
+            <h4 class="booking-dossier-title m-0 fw-semibold fs-6">
+                Booking Dossier &amp; Operational Manifest
+            </h4>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="booking-dossier-actions d-flex align-items-center flex-wrap gap-2">
+
+            <button type="button" class="booking-dossier-action booking-dossier-action--primary">
+                <i class="bi bi-sliders"></i>
+                Operational Specs
+            </button>
+
+            <button type="button" class="booking-dossier-action booking-dossier-action--voucher">
+                <i class="bi bi-envelope"></i>
+                Send Voucher
+            </button>
+
+            <button type="button" class="booking-dossier-action booking-dossier-action--print">
+                <i class="bi bi-printer"></i>
+                Print Manifest
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<!-- Page header -->
+<div class="booking-heading-card d-flex align-items-center justify-content-between mt-3">
+    <div class="booking-heading-content">
+        <div class="booking-heading-icon">
+            <i class="bi bi-speedometer2"></i>
+        </div>
+        <div class="booking-heading-text d-flex flex-column gap-2">
+            <div class="booking-heading-title d-flex flex-column gap-2 align-items-start">
+                <span class="booking-live-status">
+                    <span class="booking-live-status-dot"></span>
+                    Live Operations
+                </span>
+                <h4 class="fw-bold">Booking Compliance &amp; Voucher Board</h4>
+            </div>
+            <p>Verified Travel Manifest Management</p>
+        </div>
+    </div>
+    <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
+</div>
+
+
+
+{{/layout}}

@@ -6,7 +6,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import 'bootstrap';
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
 import './charts.js';
 import './wizard.js';
 import './role-manager.js';
@@ -18,6 +19,9 @@ import './action-button-dropdown.js';
 import './create-inquiry-popup.js';
 import './quotation-followup.js';
 
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
+    new bootstrap.Tooltip(element);
+});
 const body = document.body;
 const isDesktop = () => window.matchMedia('(min-width: 62rem)').matches;
 
