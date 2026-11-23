@@ -46,25 +46,230 @@
     </div>
 </div>
 <!-- Page header -->
-<div class="booking-heading-card d-flex align-items-center justify-content-between mt-3">
+<div class="booking-heading-card d-flex flex-md-row flex-column justify-content-between mt-3">
     <div class="booking-heading-content">
         <div class="booking-heading-icon">
-            <i class="bi bi-speedometer2"></i>
+            <i class="bi bi-speedometer"></i>
         </div>
         <div class="booking-heading-text d-flex flex-column gap-2">
             <div class="booking-heading-title d-flex flex-column gap-2 align-items-start">
-                <span class="booking-live-status">
-                    <span class="booking-live-status-dot"></span>
-                    Live Operations
-                </span>
-                <h4 class="fw-bold">Booking Compliance &amp; Voucher Board</h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="booking-live-status">
+                        <span class="booking-live-status-dot"></span>
+                        Live Operations
+                    </span>
+                    <span class="manifest-meta-separator">•</span>
+
+                    <span class="manifest-type">
+                        Verified Travel Manifest
+                    </span>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <h4 class="fw-bold">BK-50015</h4>
+                    <button type="button" class="manifest-copy-btn d-flex align-items-center gap-2 py-1 px-2 border rounded-1 fw-semibold">
+                        <i class="bi bi-copy"></i>
+                        Copy Ref
+                    </button>
+                </div>
+                <p class="manifest-passenger-info mb-0">
+                Lead Passenger: <strong>Cleo Dotson</strong>
+                <span>•</span>
+                Account <strong>Cleo Dotson</strong>
+                </p>
             </div>
-            <p>Verified Travel Manifest Management</p>
         </div>
     </div>
-    <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
+        <span class="manifest-approval-status d-flex align-items-center gap-2 px-3 py-2">
+            <i class="bi bi-check-circle-fill"></i>
+            APPROVED
+        </span>
+    </div>
 </div>
+<div class="row mt-3">
+    <div class="col-md-8">
+        <div class="manifest-section-card bg-white rounded-2 border overflow-hidden">
+            <!-- Section Header -->
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
 
+                    <h5 class="manifest-section-title mb-0">
+                        Core Dossier Specifications
+                    </h5>
+                </div>
+
+                <span class="manifest-reference-badge">SYS #15</span>
+            </div>
+            <!-- Section Body -->
+            <div class="manifest-section-body">
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Booking Reference</span>
+                            <strong class="manifest-info-value text-primary">BK-50015</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Reservation Date</span>
+                            <strong class="manifest-info-value">22 Oct 2026</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Trip Classification</span>
+                            <strong class="manifest-info-value">Individual</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Destination Area</span>
+                            <strong class="manifest-info-value">Saudi Arabia</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Lead Passenger</span>
+                            <strong class="manifest-info-value">Cleo Dotson</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Emergency Phone</span>
+                            <strong class="manifest-info-value">Not Provided</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Desk Officer</span>
+                            <strong class="manifest-info-value">EIS Admin</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                            <span class="manifest-info-label text-uppercase fw-medium">Sales Channel</span>
+                            <strong class="manifest-info-value">Direct Portal</strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="manifest-section-card mt-4 bg-white rounded-2 border overflow-hidden">
+            <!-- Section Header -->
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <h5 class="manifest-section-title mb-0">
+                        Hotel Accommodations &amp; Voucher Allocations
+                    </h5>
+                </div>
+
+                <span class="hotel-property-count">1 Property</span>
+            </div>
+            <!-- Section Body -->
+            <div class="manifest-section-body">
+
+                <div class="hotel-property-card">
+
+                    <!-- Property Information -->
+                    <div class="hotel-property-header d-flex align-items-start justify-content-between flex-wrap gap-3">
+
+                        <div class="hotel-property-info">
+                            <h6 class="hotel-property-name">Makkah</h6>
+
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span class="hotel-property-location">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    Makkah
+                                </span>
+
+                                <span class="hotel-meta-separator">•</span>
+
+                                <span class="hotel-room-type">Double</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="hotel-rating-badge">4 Star</span>
+
+                            <span class="hotel-voucher-badge">
+                                <span>VCH:</span>
+                                20394834
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="hotel-stay-panel">
+
+                        <div class="hotel-travel-timeline d-flex align-items-center justify-content-between gap-3">
+
+                            <!-- Check-in -->
+                            <div class="hotel-timeline-date d-flex align-items-center flex-column gap-1">
+                                <span class="hotel-timeline-label hotel-timeline-checkin">Check-in</span>
+
+                                <strong class="hotel-timeline-main-date">21 Oct</strong>
+
+                                <span class="hotel-timeline-full-date">
+                                    Wednesday, 2026
+                                </span>
+                            </div>
+
+                            <!-- Timeline -->
+                            <div class="hotel-timeline-track d-flex align-items-center flex-grow-1">
+
+                                <span class="hotel-timeline-point hotel-timeline-point--start"></span>
+
+                                <div class="hotel-timeline-line flex-grow-1"></div>
+
+                                <span class="hotel-timeline-duration">
+                                    <i class="bi bi-moon-fill"></i>
+                                    10 Nights
+                                </span>
+
+                                <div class="hotel-timeline-line flex-grow-1"></div>
+
+                                <span class="hotel-timeline-point hotel-timeline-point--end"></span>
+
+                            </div>
+
+                            <!-- Check-out -->
+                            <div class="hotel-timeline-date d-flex align-items-center flex-column gap-1">
+                                <span class="hotel-timeline-label hotel-timeline-checkout">Check-out</span>
+
+                                <strong class="hotel-timeline-main-date">31 Oct</strong>
+
+                                <span class="hotel-timeline-full-date">
+                                    Saturday, 2026
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 {{/layout}}

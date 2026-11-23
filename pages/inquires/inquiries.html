@@ -6,10 +6,25 @@
     <h3 class="page-title mb-1">Inquires</h3>
     <p class="text-body-secondary mb-0">Add & See details of Inquiry</p>
   </div>
-  <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2" data-bs-toggle="modal"
-    data-bs-target="#createInquiryModal">
-    <i class="bi bi-plus"></i> Export Report
-  </button>
+  <div class="d-flex align-items-center gap-1">
+    <button type="button" class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle  dashboard-filter-button">
+        <img src="/src/assets/images/icons/calendar.svg" alt="Calendar" class="img-fluid">
+        <div class="topbar-date-picker">
+            <input type="hidden" id="dashboardDateRange" class="date-range-input flatpickr-input" placeholder="Select date range" readonly="">
+        </div>
+        <i class="bi bi-chevron-down small"></i>
+    </button>
+    <select name="Inquiry Agent" id="Inquiry_Agent" class="form-select bg-transparent">
+        <option value="Agent_1" selected="">Select Agent</option>
+        <option value="Agent_1">Hayes Powell</option>
+        <option value="Agent_2">Autumn Martin</option>
+        <option value="Agent_3">Ignatius Nieves</option>
+    </select>
+    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0" data-bs-toggle="modal"
+        data-bs-target="#createInquiryModal">
+        <i class="bi bi-plus"></i> Export Report
+    </button>
+  </div>
 </div>
 
 <hr class="opacity-25 bg-secondary" />
@@ -34,7 +49,7 @@
                     <path d="M11.8125 6.75H6.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M11.8125 11.25H6.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span>Inquiry Add & Detail</span>
+                <span>Inquiries</span>
             </button>
         </li>
         <!-- Service Detail -->
@@ -81,48 +96,6 @@
 
 
                 <span>Qualification</span>
-            </button>
-        </li>
-        <!-- Activities -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="activities-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#activities-content"
-                type="button"
-                role="tab"
-                aria-controls="activities-content"
-                aria-selected="false"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6.75 16.5H11.25C15 16.5 16.5 15 16.5 11.25V6.75C16.5 3 15 1.5 11.25 1.5H6.75C3 1.5 1.5 3 1.5 6.75V11.25C1.5 15 3 16.5 6.75 16.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M5.4975 10.8678L7.2825 8.55031C7.5375 8.22031 8.01 8.16031 8.34 8.41531L9.7125 9.49531C10.0425 9.75031 10.515 9.69031 10.77 9.36781L12.5025 7.13281" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-              </svg>
-
-                <span>Activities</span>
-            </button>
-        </li>
-        <!-- Follow-up -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="followup-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#followup-content"
-                type="button"
-                role="tab"
-                aria-controls="followup-content"
-                aria-selected="false"
-            >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M13.875 14.625H10.875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M12.375 16.125V13.125" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M9.11995 8.1525C9.04495 8.145 8.95495 8.145 8.87245 8.1525C7.08745 8.0925 5.66995 6.63 5.66995 4.83C5.66245 2.9925 7.15495 1.5 8.99245 1.5C10.83 1.5 12.3225 2.9925 12.3225 4.83C12.3225 6.63 10.8974 8.0925 9.11995 8.1525Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M8.99253 16.3573C7.62753 16.3573 6.27003 16.0123 5.23503 15.3223C3.42003 14.1073 3.42003 12.1273 5.23503 10.9198C7.29753 9.53977 10.68 9.53977 12.7425 10.9198" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            </svg>
-
-                <span>Follow-up</span>
             </button>
         </li>
         <!-- Documents -->
@@ -204,6 +177,7 @@
                             <th>S.NO</th>
                             <th>Date</th>
                             <th>Client Detail</th>
+                            <th>Agent</th>
                             <th>Type</th>
                             <th>Services</th>
                             <th>Status</th>
@@ -221,10 +195,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Hayes Powell</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -254,7 +231,7 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
                                     </button>
@@ -295,10 +272,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Autumn Martin</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -328,7 +308,7 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
                                     </button>
@@ -369,10 +349,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Ignatius Nieves</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -402,7 +385,7 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
                                     </button>
@@ -443,10 +426,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Ciara Wilkinson</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -476,7 +462,7 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
                                     </button>
@@ -517,10 +503,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Cleo Dotson</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -550,7 +539,7 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
                                     </button>
@@ -591,10 +580,13 @@
                                 <span class="fw-medium">19-03-2026</span>
                             </td>
                             <td>
-                                <div class="service-name d-flex flex-column gap-1">
+                                <div class="service-name cursor-pointer d-flex flex-column gap-1" data-bs-toggle="modal" data-bs-target="#followupInquiryModal">
                                     <span class="fw-medium">adnan sami</span>
                                     <div class="d-flex align-items-center gap-1"><small>03481920772</small><small>|</small><small>adnansamibtk@gmail.com</small></div>
                                 </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium">Cleo Dotson</span>
                             </td>
                             <td>
                                 <span class="fw-medium">B2C</span>
@@ -618,42 +610,42 @@
                             <td>
                                <div class="table-actions inquiry-action-dropdown">
                                 <!-- Three dots button -->
-                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
-                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
-                                </button>
-                                <!-- Dropdown menu -->
-                                <div class="inquiry-action-menu p-0">
-                                    <!-- Edit Detail -->
-                                    <button type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                        <span>Edit Detail</span>
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
                                     </button>
-                                    <div class="dropdown-divider m-0"></div>
-                                    <!-- Pipeline Phase -->
-                                    <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
-                                        <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
-                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
-                                            <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
-                                            <span class="pipeline-heading">Mark as new</span>
+                                    <!-- Dropdown menu -->
+                                    <div class="inquiry-action-menu p-0">
+                                        <!-- Edit Detail -->
+                                        <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                            <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                            <span>Edit Detail</span>
                                         </button>
-                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
-                                            <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
-                                            <span class="pipeline-heading">Mark as Assigned</span>
-                                        </button>
-                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
-                                            <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
-                                            <span class="pipeline-heading">Mark as Contacted</span>
-                                        </button>
-                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
-                                            <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
-                                            <span class="pipeline-heading">Run Qualification</span>
-                                        </button>
-                                        <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
-                                            <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
-                                            <span class="pipeline-heading">Mark as Lost</span>
-                                        </button>
+                                        <div class="dropdown-divider m-0"></div>
+                                        <!-- Pipeline Phase -->
+                                        <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
+                                            <p class="pipeline-heading mb-2">PIPELINE PHASE</p>
+                                            <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="new">
+                                                <img src="/src/assets/images/icons/mark-as-new.svg" alt="Mark Icon">
+                                                <span class="pipeline-heading">Mark as new</span>
+                                            </button>
+                                            <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="assigned">
+                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="User Icon">
+                                                <span class="pipeline-heading">Mark as Assigned</span>
+                                            </button>
+                                            <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="contacted">
+                                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call Icon">
+                                                <span class="pipeline-heading">Mark as Contacted</span>
+                                            </button>
+                                            <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="qualification">
+                                                <img src="/src/assets/images/icons/tick-circle.svg" alt="Check">
+                                                <span class="pipeline-heading">Run Qualification</span>
+                                            </button>
+                                            <button type="button" class="pipe-line-phase-items d-flex align-items-center gap-2" data-phase="lost">
+                                                <img src="/src/assets/images/icons/close-circle.svg" alt="Close">
+                                                <span class="pipeline-heading">Mark as Lost</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
                                 </div>
                             </td>
                         </tr>
@@ -1030,1690 +1022,6 @@
                         </div>
                     </form>
                 </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="activities-content"
-            role="tabpanel"
-            aria-labelledby="activities-tab"
-            tabindex="0"
-        >
-            <div class="row my-4">
-                <div class="col-12 col-lg-3">
-                    <div class="d-flex align-items-center gap-2 justify-content-between">
-                        <form class="topbar-search w-100" role="search">
-                            <img src="/src/assets/images/icons/search-icon.svg" alt="earch Icon" class="img-fluid">
-                            <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
-                        </form>
-                        <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
-                            <img src="/src/assets/images/icons/filters-icon.svg" alt="Export Icon" class="img-fluid"> Filters
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <!-- Nested Activity Tabs -->
-            <div class="activity-tabs-wrapper">
-                <ul class="nav activity-tabs inquiry-tabs d-flex d-md-inline-flex" id="activityTabs" role="tablist">
-
-                    <!-- All Activities -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link active"
-                            id="all-activities-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#all-activities"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.7496 2.595C12.7496 3.61397 11.9235 4.44 10.9046 4.44C9.8856 4.44 9.05957 3.61397 9.05957 2.595C9.05957 1.57603 9.8856 0.75 10.9046 0.75C11.9235 0.75 12.7496 1.57603 12.7496 2.595Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M4.44 2.595C4.44 3.61397 3.61397 4.44 2.59501 4.44C1.57604 4.44 0.75 3.61397 0.75 2.595C0.75 1.57603 1.57604 0.75 2.59501 0.75C3.61397 0.75 4.44 1.57603 4.44 2.595Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M12.7496 11.8196C12.7496 12.8386 11.9235 13.6646 10.9046 13.6646C9.8856 13.6646 9.05957 12.8386 9.05957 11.8196C9.05957 10.8006 9.8856 9.97461 10.9046 9.97461C11.9235 9.97461 12.7496 10.8006 12.7496 11.8196Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M4.44 11.8196C4.44 12.8386 3.61397 13.6646 2.59501 13.6646C1.57604 13.6646 0.75 12.8386 0.75 11.8196C0.75 10.8006 1.57604 9.97461 2.59501 9.97461C3.61397 9.97461 4.44 10.8006 4.44 11.8196Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-
-                            All Activities
-                        </button>
-                    </li>
-
-                    <!-- Call -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="call-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#call"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M15.7275 12.9975C15.7275 13.2675 15.6675 13.545 15.54 13.815C15.4125 14.085 15.2475 14.34 15.03 14.58C14.6625 14.985 14.2575 15.2775 13.8 15.465C13.35 15.6525 12.8625 15.75 12.3375 15.75C11.5725 15.75 10.755 15.57 9.8925 15.2025C9.03 14.835 8.1675 14.34 7.3125 13.7175C6.45 13.0875 5.6325 12.39 4.8525 11.6175C4.08 10.8375 3.3825 10.02 2.76 9.165C2.145 8.31 1.65 7.455 1.29 6.6075C0.93 5.7525 0.75 4.935 0.75 4.155C0.75 3.645 0.84 3.1575 1.02 2.7075C1.2 2.25 1.485 1.83 1.8825 1.455C2.3625 0.9825 2.8875 0.75 3.4425 0.75C3.6525 0.75 3.8625 0.795 4.05 0.885C4.245 0.975 4.4175 1.11 4.5525 1.305L6.2925 3.7575C6.4275 3.945 6.525 4.1175 6.5925 4.2825C6.66 4.44 6.6975 4.5975 6.6975 4.74C6.6975 4.92 6.645 5.1 6.54 5.2725C6.4425 5.445 6.3 5.625 6.12 5.805L5.55 6.3975C5.4675 6.48 5.43 6.5775 5.43 6.6975C5.43 6.7575 5.4375 6.81 5.4525 6.87C5.475 6.93 5.4975 6.975 5.5125 7.02C5.6475 7.2675 5.88 7.59 6.21 7.98C6.5475 8.37 6.9075 8.7675 7.2975 9.165C7.7025 9.5625 8.0925 9.93 8.49 10.2675C8.88 10.5975 9.2025 10.8225 9.4575 10.9575C9.495 10.9725 9.54 10.995 9.5925 11.0175C9.6525 11.04 9.7125 11.0475 9.78 11.0475C9.9075 11.0475 10.005 11.0025 10.0875 10.92L10.6575 10.3575C10.845 10.17 11.025 10.0275 11.1975 9.9375C11.37 9.8325 11.5425 9.78 11.73 9.78C11.8725 9.78 12.0225 9.81 12.1875 9.8775C12.3525 9.945 12.525 10.0425 12.7125 10.17L15.195 11.9325C15.39 12.0675 15.525 12.225 15.6075 12.4125C15.6825 12.6 15.7275 12.7875 15.7275 12.9975Z" stroke-width="1.5" stroke-miterlimit="10" stroke="currentColor"/>
-                            </svg>
-
-
-                            Call
-                        </button>
-                    </li>
-
-                    <!-- Meetings -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="meetings-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#meetings"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M14.25 4.5V10.875C14.25 13.125 13.125 14.625 10.5 14.625H4.5C1.875 14.625 0.75 13.125 0.75 10.875V4.5C0.75 2.25 1.875 0.75 4.5 0.75H10.5C13.125 0.75 14.25 2.25 14.25 4.5Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-
-                            Meetings
-                        </button>
-                    </li>
-
-                    <!-- Email -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="email-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#emails"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="17" height="15" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 13.5H4.5C2.25 13.5 0.75 12.375 0.75 9.75V4.5C0.75 1.875 2.25 0.75 4.5 0.75H12C14.25 0.75 15.75 1.875 15.75 4.5V9.75C15.75 12.375 14.25 13.5 12 13.5Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-                            Email
-                        </button>
-                    </li>
-
-                    <!-- WhatsApp -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="whatsapp-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#whatsapp"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3.51208 5.76016C3.51208 5.16342 3.74913 4.59112 4.17109 4.16917C4.59304 3.74721 5.16534 3.51016 5.76208 3.51016L6.88708 5.76016L6.02083 7.05883C6.36445 7.8799 7.01734 8.53279 7.83841 8.87641L9.13708 8.01016L11.3871 9.13516C11.3871 9.73189 11.15 10.3042 10.7281 10.7261C10.3061 11.1481 9.73381 11.3852 9.13708 11.3852C7.64523 11.3852 6.21449 10.7925 5.1596 9.73763C4.10471 8.68274 3.51208 7.252 3.51208 5.76016ZM4.06963 13.2913C5.48751 14.1119 7.15543 14.3889 8.76242 14.0706C10.3694 13.7522 11.8058 12.8604 12.8038 11.5612C13.8017 10.262 14.2932 8.64427 14.1865 7.00953C14.0798 5.37479 13.3822 3.83465 12.2238 2.67626C11.0654 1.51786 9.52523 0.820276 7.89049 0.713563C6.25575 0.60685 4.638 1.09829 3.33884 2.09626C2.03968 3.09423 1.14779 4.53061 0.82946 6.13761C0.511132 7.7446 0.788089 9.41252 1.6087 10.8304L0.729086 13.4566C0.696034 13.5557 0.691237 13.662 0.715234 13.7637C0.73923 13.8654 0.791072 13.9584 0.864948 14.0323C0.938824 14.1061 1.03181 14.158 1.1335 14.182C1.23518 14.206 1.34154 14.2012 1.44065 14.1681L4.06963 13.2913Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-
-
-                            WhatsApp
-                        </button>
-                    </li>
-
-                    <!-- Notes -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="notes-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#notes"
-                            type="button"
-                            role="tab"
-                        >
-                           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M16.5 7.5V11.25C16.5 15 15 16.5 11.25 16.5H6.75C3 16.5 1.5 15 1.5 11.25V6.75C1.5 3 3 1.5 6.75 1.5H10.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M16.5 7.5H13.5C11.25 7.5 10.5 6.75 10.5 4.5V1.5L16.5 7.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M5.25 9.75H9.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M5.25 12.75H8.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-
-
-                            Notes
-                        </button>
-                    </li>
-
-                    <!-- Task -->
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            id="task-tab"
-                            data-bs-toggle="tab"
-                            data-bs-target="#task"
-                            type="button"
-                            role="tab"
-                        >
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6.75 16.5H11.25C15 16.5 16.5 15 16.5 11.25V6.75C16.5 3 15 1.5 11.25 1.5H6.75C3 1.5 1.5 3 1.5 6.75V11.25C1.5 15 3 16.5 6.75 16.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                <path d="M5.8125 8.99945L7.935 11.122L12.1875 6.87695" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                            </svg>
-
-                            Task
-                        </button>
-                    </li>
-
-                </ul>
-                <!-- Nested Tab Content -->
-                <div class="tab-content activity-tab-content" id="activityTabsContent">
-                    <div class="tab-pane fade show active" id="all-activities" role="tabpanel">
-                        <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call"><p class="m-0">Call</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Interested
-                                            </span>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp"><p class="m-0">WhatsApp</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--umrah">
-                                                Information sent
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/email-icon-dark.svg" alt="Email"><p class="m-0">Email</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--umrah">
-                                                Information sent
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/notes-icon-dark.svg" alt="Notes"><p class="m-0">Notes</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Budget Confirmed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Awaiting response</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="call"><p class="m-0">Call</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--discussion">
-                                                Discussion
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/meeting-icon.svg" alt="call"><p class="m-0">Meetings</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Completed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/tasks-icon.svg" alt="call"><p class="m-0">Tasks</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Completed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="call" role="tabpanel">
-                        <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call"><p class="m-0">Call</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Interested
-                                            </span>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="call"><p class="m-0">Call</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--discussion">
-                                                Discussion
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="meetings" role="tabpanel">
-                       <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/meeting-icon.svg" alt="call"><p class="m-0">Meetings</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Completed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="emails" role="tabpanel" aria-labelledby="email-tab">
-                        <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/email-icon-dark.svg" alt="Email"><p class="m-0">Email</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--umrah">
-                                                Information sent
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="whatsapp" role="tabpanel">
-                       <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp"><p class="m-0">WhatsApp</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--umrah">
-                                                Information sent
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="notes" role="tabpanel">
-                        <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/notes-icon-dark.svg" alt="Notes"><p class="m-0">Notes</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Budget Confirmed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Awaiting response</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div class="tab-pane fade" id="task" role="tabpanel">
-                        <div class="table-responsive service-table-wrapper">
-                            <table class="table service-table align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Activity Type</th>
-                                        <th>Subject/Description</th>
-                                        <th>By</th>
-                                        <th>Date & Time</th>
-                                        <th>Outcome</th>
-                                        <th>Next action</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-            
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <img src="/src/assets/images/icons/tasks-icon.svg" alt="call"><p class="m-0">Tasks</p>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Initial call with Ahmed Khan</span>
-                                                <small>Economy</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Ali Khan</span>
-                                                <small>Sales Executive</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>30 May 2025</span>
-                                                <small>11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="category-badge category-badge--ticket">
-                                                Completed
-                                            </span> 
-                                        </td>
-            
-                                        <td>
-                                            <div class="service-name d-flex flex-column gap-1">
-                                                <span>Follow-up Call</span>
-                                                <small>1 June 2025</small>
-                                            </div>
-                                        </td>
-            
-                                        <td>
-                                            <div class="table-actions">
-                                                <button type="button" aria-label="Edit service">
-                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                                </button>
-                                                <button type="button" aria-label="Delete service">
-                                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Users pagination">
-                            <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                                <li class="page-item">
-                                <a class="page-link" href="#"><i class="bi bi-arrow-left me-2"></i><span class="d-none d-sm-inline">Previous</span></a>
-                                </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link" href="#">4</a></li>
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
-                                <li class="page-item"><a class="page-link" href="#">8</a></li>
-                                <li class="page-item"><a class="page-link" href="#">9</a></li>
-                                <li class="page-item"><a class="page-link" href="#">10</a></li>
-                                <li class="page-item">
-                                <a class="page-link" href="#"><span class="d-none d-sm-inline">Next</span><i class="bi bi-arrow-right ms-2"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="followup-content"
-            role="tabpanel"
-            aria-labelledby="followup-tab"
-            tabindex="0"
-        >
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 followup-stats mt-3">
-
-                <!-- Total Follow-up -->
-                <div class="col">
-                    <div class="followup-card followup-card--blue">
-                        <div class="followup-card__content">
-                            <div class="followup-card__heading">
-                                <span class="followup-card__icon">
-                                    <i class="bi bi-person"></i>
-                                </span>
-                                <span>Total Follow-up</span>
-                            </div>
-
-                            <div class="followup-card__stats">
-                                <h3>01</h3>
-                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="followup-card__chart">
-                            <canvas id="totalFollowupChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Complete -->
-                <div class="col">
-                    <div class="followup-card followup-card--green">
-                        <div class="followup-card__content">
-                            <div class="followup-card__heading">
-                                <span class="followup-card__icon">
-                                    <i class="bi bi-check-circle"></i>
-                                </span>
-                                <span>Complete</span>
-                            </div>
-
-                            <div class="followup-card__stats">
-                                <h3>01</h3>
-                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="followup-card__chart">
-                            <canvas id="completeChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Upcoming -->
-                <div class="col">
-                    <div class="followup-card followup-card--orange">
-                        <div class="followup-card__content">
-                            <div class="followup-card__heading">
-                                <span class="followup-card__icon">
-                                    <i class="bi bi-clock"></i>
-                                </span>
-                                <span>Upcoming</span>
-                            </div>
-
-                            <div class="followup-card__stats">
-                                <h3>01</h3>
-                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="followup-card__chart">
-                            <canvas id="upcomingChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Overdue -->
-                <div class="col">
-                    <div class="followup-card followup-card--red">
-                        <div class="followup-card__content">
-                            <div class="followup-card__heading">
-                                <span class="followup-card__icon">
-                                    <i class="bi bi-exclamation-octagon"></i>
-                                </span>
-                                <span>Overdue</span>
-                            </div>
-
-                            <div class="followup-card__stats">
-                                <h3>01</h3>
-                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="followup-card__chart">
-                            <canvas id="overdueChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cancelled -->
-                <div class="col">
-                    <div class="followup-card followup-card--purple">
-                        <div class="followup-card__content">
-                            <div class="followup-card__heading">
-                                <span class="followup-card__icon">
-                                    <i class="bi bi-x-circle"></i>
-                                </span>
-                                <span>Cancelled</span>
-                            </div>
-
-                            <div class="followup-card__stats">
-                                <h3>01</h3>
-                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="followup-card__chart">
-                            <canvas id="cancelledChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            <div class="row my-4">
-                <div class="col-12 col-md-3">
-                    <div class="d-flex align-items-center gap-2 justify-content-between">
-                        <form class="topbar-search w-100" role="search">
-                            <img src="/src/assets/images/icons/search-icon.svg" alt="earch Icon" class="img-fluid">
-                            <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
-                        </form>
-                        <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
-                            <img src="/src/assets/images/icons/filters-icon.svg" alt="Export Icon" class="img-fluid"> Filters
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="table-responsive service-table-wrapper">
-                <table class="table service-table align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>Date & Time</th>
-                            <th>Type</th>
-                            <th>Name</th>
-                            <th>Assigned To</th>
-                            <th>Outcome</th>
-                            <th>Next Follow-up</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call"><p class="m-0">Call</p>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--ticket">
-                                    Interested
-                                </span>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--overdue">
-                                        <span class="status-dot"></span>
-                                        Overdue
-                                    </span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp"><p class="m-0">WhatsApp</p>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--umrah">
-                                    Information sent
-                                </span> 
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Follow-up Call</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--upcoming">
-                                        <span class="status-dot"></span>
-                                        Upcoming
-                                    </span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/email-icon-dark.svg" alt="Email"><p class="m-0">Email</p>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--umrah">
-                                    Information sent
-                                </span> 
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Follow-up Call</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--followup">
-                                        <span class="status-dot"></span>
-                                        Follow-up
-                                    </span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/notes-icon-dark.svg" alt="Notes"><p class="m-0">Notes</p>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--ticket">
-                                    Budget Confirmed
-                                </span> 
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Awaiting response</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--complete">
-                                        <span class="status-dot"></span>
-                                        Complete
-                                    </span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/call-icon-dark.svg" alt="call"><p class="m-0">Call</p>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--discussion">
-                                    Discussion
-                                </span> 
-                            </td>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Follow-up Call</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--cancelled">
-                                        <span class="status-dot"></span>
-                                        Cancelled
-                                    </span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/meeting-icon.svg" alt="call"><p class="m-0">Meetings</p>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--ticket">
-                                    Completed
-                                </span> 
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Follow-up Call</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--complete">
-                                        <span class="status-dot"></span>
-                                        Complete
-                                    </span>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>30 May 2025</span>
-                                    <small>11:30 AM</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="/src/assets/images/icons/tasks-icon.svg" alt="call"><p class="m-0">Tasks</p>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Initial call with Ahmed Khan</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Ali Khan</span>
-                                    <small>Sales Executive</small>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="category-badge category-badge--ticket">
-                                    Completed
-                                </span> 
-                            </td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Follow-up Call</span>
-                                    <small>1 June 2025</small>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="status-list">
-                                    <span class="status-badge status-badge--complete">
-                                        <span class="status-dot"></span>
-                                        Complete
-                                    </span>
-                                </div>
-                            </td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
         </div>
 
         <div
@@ -3162,4 +1470,290 @@
     </div>
 </div>
 
+<!-- Edit Inquiry modal -->
+<div class="modal fade" id="editInquiryModal" tabindex="-1"
+    aria-labelledby="createInquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg inquiry-modal">
+        <div class="modal-content bg-white">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createInquiryModalLabel">
+                    Update Inquiry Parameters
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-content customer-type-content" id="customerTypeContent">
+                    <div
+                        class="tab-pane fade show active"
+                        id="new-customer"
+                        role="tabpanel"
+                        aria-labelledby="new-customer-tab">
+                        
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="inquiryDate3" class="form-label text-body-secondary">Inquiry Date</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="inquiryDate3">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="channel" class="form-label text-body-secondary">Source</label>
+                                    <select class="form-select text-body-secondary" id="channel">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Facebook</option>
+                                        <option value="lahore">Tiktok</option>
+                                        <option value="karachi">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="customer_type" class="form-label text-body-secondary">Customer Type</label>
+                                    <select class="form-select text-body-secondary" id="customer_type">
+                                        <option value="" selected="">Select</option>
+                                        <option value="B2C">B2C (Individual / VIP)</option>
+                                        <option value="B2B">B2B (Corporate / Agency)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="first_name_popup" class="form-label text-body-secondary">First name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" placeholder="Enter Here" id="first_name_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="last_name_popup" class="form-label text-body-secondary">Last name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" id="last_name_popup" placeholder="Enter Here">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="mobileNumberpopup" class="form-label text-body-secondary">Phone Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="mobileNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="whatsappNumberpopup" class="form-label text-body-secondary">Whatsapp Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="whatsappNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email_popup" class="form-label text-body-secondary">Email Address</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="email_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="services_required" class="form-label text-body-secondary">Services Required</label>
+                                    <div class="multi-select" id="servicesSelect">
+                                        <div class="selected-tags" id="selectedTags">
+                                            <select class="form-select" id="services">
+                                                <option value="Select" selected="">Select</option>
+                                                <option value="umrah">Umrah</option>
+                                                <option value="air-ticket">Air Ticket</option>
+                                                <option value="visa">Visa</option>
+                                                <option value="hajj">Hajj</option>
+                                                <option value="tour">Tourism</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="services_required" class="form-label text-body-secondary">Inquiry Status</label>
+                                    <select class="form-select text-body-secondary" id="services_required">
+                                        <option value="" selected="">Select travel services</option>
+                                        <option value="Assigned">Assigned</option>
+                                        <option value="Contacted">Contacted</option>
+                                        <option value="follow-up">Follow Up</option>
+                                        <option value="Converted">Converted</option>
+                                        <option value="Qualifies">Qualifies</option>
+                                        <option value="Lost">Lost</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="sales_notes" class="form-label text-body-secondary">Sales Note</label>
+                                    <textarea class="form-control text-body-secondary resize-none" id="sales_notes" placeholder="Enter notes from WhatsApp call, specific requirements..." style="height: 150px;"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                                        <button type="button" class="btn btn-outline-secondary text-dark">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-primary text-white">
+                                            Save Inquiry Form
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div
+                        class="tab-pane fade"
+                        id="existing-customer"
+                        role="tabpanel"
+                        aria-labelledby="existing-customer-tab">
+                        
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="inquiryDate2" class="form-label text-body-secondary">Inquiry Date</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="inquiryDate2">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="channel" class="form-label text-body-secondary">Channel</label>
+                                    <select class="form-select text-body-secondary" id="channel">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Facebook</option>
+                                        <option value="lahore">Tiktok</option>
+                                        <option value="karachi">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city_popup" class="form-label text-body-secondary">City</label>
+                                    <select class="form-select text-body-secondary" id="city_popup">
+                                        <option value="" selected="">Select</option>
+                                        <option value="islamabad">Islamabad</option>
+                                        <option value="lahore">Lahore</option>
+                                        <option value="karachi">Karachi</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="first_name_popup" class="form-label text-body-secondary">First name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" placeholder="Enter Here" id="first_name_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="last_name_popup" class="form-label text-body-secondary">Last name</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="text" class="form-control text-body-secondary" id="last_name_popup" placeholder="Enter Here">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="mobileNumberpopup" class="form-label text-body-secondary">Phone Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="mobileNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="whatsappNumberpopup" class="form-label text-body-secondary">Whatsapp Number</label>
+                                    <input type="tel" class="form-control text-body-secondary" id="whatsappNumberpopup" value="12345678">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email_popup" class="form-label text-body-secondary">Email Address</label>
+                                    <div class="input-icon-wrapper">
+                                        <input type="date" class="form-control text-body-secondary" id="email_popup">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="services_required" class="form-label text-body-secondary">Services Required</label>
+                                    <select class="form-select text-body-secondary" id="services_required">
+                                        <option value="" selected="">Select travel services</option>
+                                        <option value="pakistan">Umrah</option>
+                                        <option value="turkey">Tour</option>
+                                        <option value="uae">Hajj</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="sales_notes" class="form-label text-body-secondary">Sales Note</label>
+                                    <textarea class="form-control text-body-secondary resize-none" id="sales_notes" placeholder="Enter notes from WhatsApp call, specific requirements..." style="height: 150px;"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                                        <button type="button" class="btn btn-outline-secondary text-dark">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-primary text-white">
+                                            Save Inquiry Form
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Followup Inquiry modal -->
+<div class="modal fade" id="followupInquiryModal" tabindex="-1"
+    aria-labelledby="createInquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg inquiry-modal">
+        <div class="modal-content bg-white">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createInquiryModalLabel">
+                    Add Followup
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-content customer-type-content" id="customerTypeContent">
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="channel" class="form-label text-body-secondary">Follow-up Type</label>
+                                <select class="form-select text-body-secondary" id="channel">
+                                    <option value="" selected="">Select</option>
+                                    <option value="call">Call</option>
+                                    <option value="Message">Message</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="first_name_popup" class="form-label text-body-secondary">Date</label>
+                                <div class="input-icon-wrapper">
+                                    <input type="date" class="form-control text-body-secondary" id="followup-date">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="first_name_popup" class="form-label text-body-secondary">Time</label>
+                                <div class="input-icon-wrapper">
+                                    <input type="time" class="form-control text-body-secondary" id="followup-date">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="customer_type" class="form-label text-body-secondary">Assigned to</label>
+                                <select class="form-select text-body-secondary" id="customer_type">
+                                    <option value="" selected="">Select</option>
+                                    <option value="agent1">Agent 1</option>
+                                    <option value="agent2">Agent 1</option>
+                                    <option value="agent3">Agent 3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="customer_type" class="form-label text-body-secondary">Reminder Before</label>
+                                <select class="form-select text-body-secondary" id="customer_type">
+                                    <option value="" selected="">Select</option>
+                                    <option value="agent1">1 Day Before</option>
+                                    <option value="agent2">2 Days Before</option>
+                                    <option value="agent3">3 Days Before</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label for="sales_notes" class="form-label text-body-secondary">Sales Note</label>
+                                <textarea class="form-control text-body-secondary resize-none" id="sales_notes" placeholder="Enter notes from WhatsApp call, specific requirements..." style="height: 150px;"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                                    <button type="button" class="btn btn-outline-secondary text-dark">
+                                        Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary text-white">
+                                        Save Follow-up
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 {{/layout}}

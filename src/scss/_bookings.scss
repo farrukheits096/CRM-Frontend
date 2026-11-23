@@ -133,6 +133,65 @@
             font-size: 10px;
         }
     }
+    .manifest-meta-separator {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+    .manifest-type{
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    .manifest-copy-btn {
+        background: #F8FAFC;
+        color: #334155;
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        i {
+            font-size: 11px;
+        }
+
+        &:hover {
+            background: #EAF6FF;
+            border-color: #BAE6FD;
+            color: #167EB2;
+        }
+    }
+     .manifest-passenger-info {
+        color: #64748B;
+        font-size: 12px;
+        line-height: 1.4;
+
+        strong {
+            color: #172033;
+            font-weight: 600;
+        }
+
+        > span {
+            margin: 0 3px;
+            color: #94A3B8;
+        }
+    }
+     .manifest-approval-status {
+        min-height: 40px;
+        padding: 8px 17px;
+        border: 1px solid #A7F3D0;
+        border-radius: 30px;
+        background: #ECFDF5;
+        color: #078B58;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+
+        i {
+            font-size: 12px;
+        }
+    }
+     @media (max-width: 575.98px) {
+        
+    }
 }
 .booking-table-card {
     background: #fff;
@@ -586,6 +645,352 @@
             min-height: 36px;
             padding: 7px 11px;
             font-size: 10px;
+        }
+    }
+}
+
+// Shared manifest section card
+.manifest-section-card {
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.035);
+
+    .manifest-section-header {
+        min-height: 70px;
+    }
+
+    .manifest-section-title {
+        color: #172033;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .manifest-section-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+
+        i {
+            font-size: 17px;
+        }
+
+        &--blue {
+            background: #1976F3;
+        }
+
+        &--green {
+            background: #0CCB75;
+        }
+    }
+
+    .manifest-section-body {
+        padding: 24px 26px;
+    }
+
+    .manifest-reference-badge {
+        padding: 5px 8px;
+        border: 1px solid #DFE7F0;
+        border-radius: 5px;
+        background: #F1F5F9;
+        color: #64748B;
+        font-family: monospace;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    // Dossier information grid
+    .manifest-info-item {
+        min-height: 72px;
+        background: #F8FAFC;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover {
+            border-color: #BAE6FD;
+            background: #F5FAFF;
+        }
+    }
+
+    .manifest-info-label {
+        color: #64748B;
+        font-size: 11px;
+    }
+
+    .manifest-info-value {
+        color: #172033;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    // Hotel property section
+    .hotel-property-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 95px;
+        padding: 5px 12px;
+        border: 1px solid #A7F3D0;
+        border-radius: 20px;
+        background: #ECFDF5;
+        color: #078B58;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .hotel-property-card {
+        padding: 18px;
+        border: 1px solid #DFE7F0;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .hotel-property-header {
+        padding: 0 4px 14px;
+    }
+
+    .hotel-property-name {
+        margin: 0 0 7px;
+        color: #172033;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .hotel-property-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #64748B;
+        font-size: 12px;
+
+        i {
+            color: #F97316;
+            font-size: 12px;
+        }
+    }
+
+    .hotel-meta-separator {
+        color: #CBD5E1;
+        font-size: 12px;
+    }
+
+    .hotel-room-type {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .hotel-rating-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 5px;
+        background: #FBBF24;
+        color: #713F12;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .hotel-voucher-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 8px;
+        border: 1px solid #DFE7F0;
+        border-radius: 5px;
+        background: #F1F5F9;
+        color: #334155;
+        font-family: monospace;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        span {
+            color: #F87171;
+        }
+    }
+
+    // Stay dates panel
+.hotel-travel-timeline {
+    min-height: 90px;
+}
+
+.hotel-timeline-date {
+    flex-shrink: 0;
+    min-width: 125px;
+
+    &.hotel-timeline-checkout {
+        text-align: right;
+        align-items: flex-end;
+    }
+}
+
+.hotel-timeline-label {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+
+    &.hotel-timeline-checkin {
+        background: #EAF6FF;
+        color: #167EB2;
+    }
+
+    &.hotel-timeline-checkout {
+        background: #ECFDF5;
+        color: #078B58;
+    }
+}
+
+.hotel-timeline-main-date {
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hotel-timeline-full-date {
+    color: #64748B;
+    font-size: 11px;
+}
+
+.hotel-timeline-track {
+    min-width: 80px;
+}
+
+.hotel-timeline-point {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px currentColor;
+
+    &--start {
+        background: #13A9E8;
+        color: #13A9E8;
+    }
+
+    &--end {
+        background: #078B58;
+        color: #078B58;
+    }
+}
+
+.hotel-timeline-line {
+    height: 2px;
+    min-width: 12px;
+    background: #BAE6FD;
+}
+
+.hotel-timeline-duration {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 5px;
+    padding: 6px 12px;
+    border: 1px solid #DFE7F0;
+    border-radius: 20px;
+    background: #fff;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    i {
+        color: #13A9E8;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hotel-travel-timeline {
+        flex-wrap: wrap;
+        gap: 16px !important;
+    }
+
+    .hotel-timeline-date {
+        min-width: 0;
+    }
+
+    .hotel-timeline-track {
+        order: 3;
+        flex-basis: 100%;
+        min-width: 100%;
+    }
+
+    .hotel-timeline-main-date {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hotel-timeline-duration {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .hotel-timeline-full-date {
+        font-size: 10px;
+    }
+}
+
+    // Responsive
+    @media (max-width: 767.98px) {
+        .manifest-section-header {
+            padding: 13px 16px;
+        }
+
+        .manifest-section-body {
+            padding: 18px 16px;
+        }
+
+        .hotel-property-card {
+            padding: 14px;
+        }
+
+        .hotel-stay-panel {
+            padding: 16px;
+        }
+
+        .hotel-stay-duration {
+            max-width: 120px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .manifest-section-title {
+            font-size: 13px;
+        }
+
+        .manifest-section-icon {
+            width: 32px;
+            height: 32px;
+
+            i {
+                font-size: 15px;
+            }
+        }
+
+        .manifest-info-item {
+            min-height: 66px;
+            padding: 11px 13px;
+        }
+
+        .hotel-property-header {
+            padding-bottom: 12px;
+        }
+
+        .hotel-date-card {
+            min-height: 65px;
+            padding: 9px 11px;
         }
     }
 }

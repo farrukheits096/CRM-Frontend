@@ -131,3 +131,42 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// Select Company name on corporate customer dropdown select
+const customerType = document.getElementById('customerType');
+const companyNameWrapper = document.getElementById('companyNameWrapper');
+customerType.addEventListener('change', function () {
+    if (this.value === 'corporate') {
+        companyNameWrapper.classList.remove('d-none');
+    } else {
+        companyNameWrapper.classList.add('d-none');
+    }
+});
+
+// Show phone number field in Inquiry form when existing customer is selected
+const customerStatusRadios = document.querySelectorAll(
+    'input[name="customerStatus"]'
+);
+const mobileNumberWrapper = document.getElementById('mobileNumberWrapper');
+customerStatusRadios.forEach(radio => {
+    radio.addEventListener('change', function () {
+        mobileNumberWrapper.classList.toggle(
+            'd-none',
+            this.value !== 'existing'
+        );
+    });
+});
+
+// Close modal on button click
+document.addEventListener('click', function (e) {
+    const editButton = e.target.closest('.edit-detail');
+
+    if (!editButton) return;
+
+    const dropdown = editButton.closest('.inquiry-action-dropdown');
+
+    if (dropdown) {
+        dropdown.querySelector('.inquiry-action-menu').classList.remove('active');
+        dropdown.classList.remove('active');
+    }
+});

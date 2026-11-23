@@ -1,0 +1,575 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Followups</h3>
+    <p class="text-body-secondary mb-0">Add & See details of Followups</p>
+  </div>
+  <div class="d-flex align-items-center gap-1">
+    <button type="button" class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle  dashboard-filter-button">
+        <img src="/src/assets/images/icons/calendar.svg" alt="Calendar" class="img-fluid">
+        <div class="topbar-date-picker">
+            <input type="hidden" id="dashboardDateRange" class="date-range-input flatpickr-input" placeholder="Select date range" readonly="">
+        </div>
+        <i class="bi bi-chevron-down small"></i>
+    </button>
+    <select name="Inquiry Agent" id="Inquiry_Agent" class="form-select bg-transparent">
+        <option value="Agent_1" selected="">Select Agent</option>
+        <option value="Agent_1">Hayes Powell</option>
+        <option value="Agent_2">Autumn Martin</option>
+        <option value="Agent_3">Ignatius Nieves</option>
+    </select>
+    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
+        <img src="/src/assets/images/icons/filters-icon.svg" alt="Filter"> Filter
+    </button>
+  </div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<!-- Inquiry Form -->
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border">
+    <!-- Tab Contents -->
+    <div class="tab-content inquiry-tab-content">      
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 followup-stats mt-3">
+                <!-- Total Follow-up -->
+                <div class="col">
+                    <div class="followup-card followup-card--blue">
+                        <div class="followup-card__content">
+                            <div class="followup-card__heading">
+                                <span class="followup-card__icon">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <span>Total Follow-up</span>
+                            </div>
+
+                            <div class="followup-card__stats">
+                                <h3>01</h3>
+                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="followup-card__chart">
+                            <canvas id="totalFollowupChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete -->
+                <div class="col">
+                    <div class="followup-card followup-card--green">
+                        <div class="followup-card__content">
+                            <div class="followup-card__heading">
+                                <span class="followup-card__icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </span>
+                                <span>Complete</span>
+                            </div>
+
+                            <div class="followup-card__stats">
+                                <h3>01</h3>
+                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="followup-card__chart">
+                            <canvas id="completeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming -->
+                <div class="col">
+                    <div class="followup-card followup-card--orange">
+                        <div class="followup-card__content">
+                            <div class="followup-card__heading">
+                                <span class="followup-card__icon">
+                                    <i class="bi bi-clock"></i>
+                                </span>
+                                <span>Upcoming</span>
+                            </div>
+
+                            <div class="followup-card__stats">
+                                <h3>01</h3>
+                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="followup-card__chart">
+                            <canvas id="upcomingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overdue -->
+                <div class="col">
+                    <div class="followup-card followup-card--red">
+                        <div class="followup-card__content">
+                            <div class="followup-card__heading">
+                                <span class="followup-card__icon">
+                                    <i class="bi bi-exclamation-octagon"></i>
+                                </span>
+                                <span>Overdue</span>
+                            </div>
+
+                            <div class="followup-card__stats">
+                                <h3>01</h3>
+                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="followup-card__chart">
+                            <canvas id="overdueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancelled -->
+                <div class="col">
+                    <div class="followup-card followup-card--purple">
+                        <div class="followup-card__content">
+                            <div class="followup-card__heading">
+                                <span class="followup-card__icon">
+                                    <i class="bi bi-x-circle"></i>
+                                </span>
+                                <span>Cancelled</span>
+                            </div>
+
+                            <div class="followup-card__stats">
+                                <h3>01</h3>
+                                <span>3.05 <i class="bi bi-arrow-up"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="followup-card__chart">
+                            <canvas id="cancelledChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+        <div class="row my-4">
+            <div class="col-12 col-md-3">
+                <div class="d-flex align-items-center gap-2 justify-content-between">
+                    <form class="topbar-search w-100" role="search">
+                        <img src="/src/assets/images/icons/search-icon.svg" alt="earch Icon" class="img-fluid">
+                        <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
+                    </form>
+                    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
+                        <img src="/src/assets/images/icons/filters-icon.svg" alt="Export Icon" class="img-fluid"> Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive service-table-wrapper">
+            <table class="table service-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Assigned To</th>
+                        <th>Outcome</th>
+                        <th>Next Follow-up</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="Call"><p class="m-0">Call</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--ticket">
+                                Interested
+                            </span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--overdue">
+                                    <span class="status-dot"></span>
+                                    Overdue
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp"><p class="m-0">WhatsApp</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--umrah">
+                                Information sent
+                            </span> 
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Follow-up Call</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--upcoming">
+                                    <span class="status-dot"></span>
+                                    Upcoming
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/email-icon-dark.svg" alt="Email"><p class="m-0">Email</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--umrah">
+                                Information sent
+                            </span> 
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Follow-up Call</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--followup">
+                                    <span class="status-dot"></span>
+                                    Follow-up
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/notes-icon-dark.svg" alt="Notes"><p class="m-0">Notes</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--ticket">
+                                Budget Confirmed
+                            </span> 
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Awaiting response</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--complete">
+                                    <span class="status-dot"></span>
+                                    Complete
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/call-icon-dark.svg" alt="call"><p class="m-0">Call</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--discussion">
+                                Discussion
+                            </span> 
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Follow-up Call</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--cancelled">
+                                    <span class="status-dot"></span>
+                                    Cancelled
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/meeting-icon.svg" alt="call"><p class="m-0">Meetings</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--ticket">
+                                Completed
+                            </span> 
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Follow-up Call</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--complete">
+                                    <span class="status-dot"></span>
+                                    Complete
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>30 May 2025</span>
+                                <small>11:30 AM</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/src/assets/images/icons/tasks-icon.svg" alt="call"><p class="m-0">Tasks</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Initial call with Ahmed Khan</span>
+                                <small>Economy</small>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Ali Khan</span>
+                                <small>Sales Executive</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-badge category-badge--ticket">
+                                Completed
+                            </span> 
+                        </td>
+
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span>Follow-up Call</span>
+                                <small>1 June 2025</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-list">
+                                <span class="status-badge status-badge--complete">
+                                    <span class="status-dot"></span>
+                                    Complete
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+
+{{/layout}}

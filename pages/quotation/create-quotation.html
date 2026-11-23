@@ -1,0 +1,423 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Create Quotation</h3>
+    <p class="text-body-secondary mb-0">Lorem ipsum dolor sit amet consectetur.</p>
+  </div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border">
+    <!-- Tab Contents -->
+    <div class="tab-content inquiry-tab-content" id="inquiryTabContent">   
+        <h6 class="inquiry-form__title p-0">Quotation Information</h6>
+        <div class="row g-3">
+        <div class="col-md-12">
+            <div class="inquiry-form">
+            <form action="#" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label for="mobileNumber" class="form-label">Customer</label>
+
+                        <div class="customer-select">
+                            <div class="customer-select-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div class="customer-select-details">
+                                <span id="customerName">Select Customer</span>
+                                <small id="customerType">Choose an opportunity</small>
+                            </div>
+
+                            <select class="form-select" id="mobileNumber">
+                                <option value="" selected>Select Opportunity</option>
+                                <option value="ahmad-khan" data-name="Ahmed Khan" data-type="Individual Customer">
+                                    Umrah Package for Ahmed Khan
+                                </option>
+                                <option value="john-doe" data-name="John Doe" data-type="Corporate Customer">
+                                    Umrah Package for John Doe
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 d-flex flex-column gap-1">
+                        <label for="mobileNumber" class="form-label m-0">Quotation Number</label>
+                        <h6 class="fs-6 fw-semibold m-0">QT-2024-00056</h6>
+                        <label for="mobileNumber" class="form-label">Auto Generated</label>
+                    </div>
+
+                    <!-- Currency -->
+                    <div class="col-md-3">
+                        <label for="mobileNumber" class="form-label">Currency</label>
+
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Currency</option>
+                            <option value="PKR">PKR</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="col-md-3">
+                        <label for="mobileNumber" class="form-label">Opportunity</label>
+
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Opportunity</option>
+                            <option value="ahmad-khan">Umrah Package for Ahmad Khan</option>
+                            <option value="ahmad-khan">Umrah Package for Ahmad Khan</option>
+                        </select>
+                    </div>
+
+                    <!-- Quotation Date -->
+                    <div class="col-md-3">
+                        <label for="inquiryDate" class="form-label">Inquiry Date</label>
+                        <div class="input-icon-wrapper">
+                            <input type="date" class="form-control" id="inquiryDate">
+                        </div>
+                    </div>
+
+                    <!-- Exchange Rate -->
+                    <div class="col-md-3">
+                        <label for="firstName" class="form-label">Exchange Rate</label>
+                        <input type="text" class="form-control" id="firstName" value="1PKR = 1PKR">
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="col-md-3">
+                        <label for="lastName" class="form-label">
+                            Quotation Title
+                        </label>
+                        <input type="text" class="form-control" id="lastName" value="Umrah Package for Ahmad Khan">
+                    </div>
+
+                    <!-- valid Until -->
+                    <div class="col-md-3">
+                        <label for="inquiryDate" class="form-label">Valid Until</label>
+                        <div class="input-icon-wrapper">
+                            <input type="date" class="form-control" id="inquiryDate">
+                        </div>
+                    </div>
+
+                    <hr class="mt-4">
+                    <h6 class="inquiry-form__title p-0">Package and Travel Details</h6>
+
+                    <!-- Currency -->
+                    <div class="col-md-2">
+                        <label for="mobileNumber" class="form-label">Package Type</label>
+
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select package</option>
+                            <option value="Umrah package">Umrah Package</option>
+                            <option value="Visit Visa">Visit Visa</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Currency -->
+                    <div class="col-md-2">
+                        <label for="mobileNumber" class="form-label">Destination</label>
+
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Destination</option>
+                            <option value="makah Madina">Makkah, Madinah</option>
+                            <option value="makah Madina">Makkah, Madinah</option>
+                        </select>
+                    </div>
+
+                    <!-- Travel Date -->
+                    <div class="col-md-2">
+                        <label for="inquiryDate" class="form-label">Travel date</label>
+                        <div class="input-icon-wrapper">
+                            <input type="date" class="form-control" id="inquiryDate">
+                        </div>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="col-md-2">
+                        <label for="inquiryDate" class="form-label">Duration (Nights)</label>
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Duration</option>
+                            <option value="12 Nights / 13 Days">12 Nights / 13 Days</option>
+                            <option value="15 Nights / 16 Days">15 Nights / 16 Days</option>
+                            <option value="12 Nights / 13 Days">20 Nights / 21 Days</option>
+                        </select>
+                    </div>
+
+                    <!-- Passengers -->
+                    <div class="col-md-2">
+                        <label for="inquiryDate" class="form-label">Passengers</label>
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Passengers</option>
+                            <option value="2 Adults">2 Adults</option>
+                            <option value="3 Adults">3 Adults</option>
+                            <option value="4 Adults">4 Adults</option>
+                        </select>
+                    </div>
+
+                    <!-- Class -->
+                    <div class="col-md-2">
+                        <label for="inquiryDate" class="form-label">Class</label>
+                        <select class="form-select" id="mobileNumber">
+                            <option value="" selected="">Select Class</option>
+                            <option value="2 Adults">Economy</option>
+                            <option value="3 Adults">Premium</option>
+                            <option value="4 Adults">Business</option>
+                            <option value="4 Adults">First Class</option>
+                        </select>
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-2 inquiry-form__actions">
+                            <button type="button" class="btn btn-outline-secondary">
+                                Cancel
+                            </button>
+                            <a href="send-quotation.html" type="submit" class="btn btn-primary">
+                                Send Quotation
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+            </div>
+        </div>
+        
+        </div>
+    </div>
+</div>
+
+
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border mt-3">
+    <!-- Tab Contents -->
+    <div class="tab-content inquiry-tab-content" id="inquiryTabContent">   
+        <div class="d-flex align-items-center justify-content-between">
+            <h6 class="inquiry-form__title p-0">Items & Services</h6>
+            <div class="d-flex align-items-center gap-2 inquiry-form__actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus"></i>
+                    Add item
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive service-table-wrapper mt-3">
+            <table class="table service-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Item / Service</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit Price (PKR)</th>
+                        <th>Discount (%)</th>
+                        <th>Tax (%)</th>
+                        <th>Total (PKR)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-label category-label--flight">Flight</span>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">2</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-label category-label--hotel">Hotel</span>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-label category-label--flight">Flight</span>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-label category-label--visa">Visa</span>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="category-label category-label--transport">Transport</span>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            0
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" aria-label="Edit service">
+                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                </button>
+                                <button type="button" aria-label="Delete service">
+                                    <img src="/src/assets/images/icons/trash.svg" alt="Delete">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{/layout}}

@@ -136,6 +136,7 @@
                 font-size: .875rem;
                 line-height: 1.25rem;
                 box-shadow: none;
+                background-color: #fff;
 
                 &:focus {
                     border-color: #14AFF1;
@@ -200,7 +201,7 @@
                         }
                     }
                     .form-check-label {
-                        font-size: .75rem;
+                        font-size: .875rem;
                         cursor: pointer;
                     }
                 }

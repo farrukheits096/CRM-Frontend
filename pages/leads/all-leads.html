@@ -10,6 +10,85 @@
 
 <hr class="opacity-25 bg-secondary" />
 
+<div class="tab-content customer-type-content mb-3 p-4 bg-white rounded-3 border">
+    <form action="#" method="POST">
+        <div class="leads-top-filters">
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">Start Date</label>
+                <div class="input-icon-wrapper">
+                    <input type="date" class="form-control text-body-secondary" id="followup-date">
+                </div>
+            </div>
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">End Date</label>
+                <div class="input-icon-wrapper">
+                    <input type="date" class="form-control text-body-secondary" id="followup-date">
+                </div>
+            </div>
+            <div class="col">
+                <label for="customer_type" class="form-label text-body-secondary">Agents</label>
+                <select class="form-select text-body-secondary" id="customer_type">
+                    <option value="" selected="">Select</option>
+                    <option value="agent1">Agent 1</option>
+                    <option value="agent2">Agent 1</option>
+                    <option value="agent3">Agent 3</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="channel" class="form-label text-body-secondary">Source</label>
+                <select class="form-select text-body-secondary" id="channel">
+                    <option value="" selected="">Select</option>
+                    <option value="islamabad">Facebook</option>
+                    <option value="lahore">Tiktok</option>
+                    <option value="karachi">Instagram</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="services_required" class="form-label text-body-secondary">Inquiry Status</label>
+                <select class="form-select text-body-secondary" id="services_required">
+                    <option value="" selected="">Select travel services</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="follow-up">Follow Up</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Qualifies">Qualifies</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="services_required" class="form-label text-body-secondary">Priority</label>
+                <select class="form-select text-body-secondary" id="services_required">
+                    <option value="" selected="">Select Priority</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="follow-up">Follow Up</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Qualifies">Qualifies</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">Phone Number</label>
+                <div class="input-icon-wrapper">
+                    <input type="text" class="form-control text-body-secondary" id="followup-date" placeholder="12345678">
+                </div>
+            </div>
+            <div class="col"> 
+                <div class="d-inline-flex gap-2 justify-content-end mt-3">
+                    <button type="button" class="btn btn-lg btn-outline-danger flex-fill flex-lg-shrink-0">
+                        Filter
+                    </button>
+                    <button type="button" class="btn btn-lg btn-info text-white flex-fill flex-lg-shrink-0">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
 <!-- Inquiry Form -->
 <div class="inquiry-tabs-wrapper p-4 rounded-2 border">
     <ul class="nav lead-source-tabs" id="leadSourceTabs" role="tablist">
@@ -161,19 +240,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -190,21 +258,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -218,11 +271,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -271,19 +327,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -300,21 +345,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -328,11 +358,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -381,19 +414,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -410,21 +432,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -438,11 +445,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -491,19 +501,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -520,21 +519,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -548,11 +532,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -601,19 +588,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -630,21 +606,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -658,11 +619,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -711,19 +675,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -740,21 +693,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -768,11 +706,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -821,19 +762,8 @@
                                     </button>
                                     <!-- Main Dropdown -->
                                     <div class="lead-action-menu">
-                                        <button type="button" class="lead-action-item">
-                                        <img src="/src/assets/images/icons/mark-as-new.svg" alt="More actions">
-                                            <span>Portal</span>
-                                        </button>
                                         <!-- Nested Dropdown -->
                                         <div class="nested-dropdown">
-                                            <button type="button" class="lead-action-item nested-dropdown-toggle">
-                                                <img src="/src/assets/images/icons/mark-as-assigned.svg" alt="More actions">
-                                                <span>Quick Actions</span>
-                                                <i class="bi bi-chevron-right ms-auto"></i>
-                                            </button>
-                                            <!-- Nested Menu -->
-                                            <div class="nested-dropdown-menu">
 
                                                 <a href="leads-workspace.html" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
@@ -850,21 +780,6 @@
                                                     <span>Add Activity</span>
                                                 </button>
 
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/upload-doc.svg" alt="Upload Doc Icon">
-                                                    <span>Upload Documents</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/send-email.svg" alt="Send Email Icon">
-                                                    <span>Send Email</span>
-                                                </button>
-
-                                                <button type="button" class="lead-action-item">
-                                                    <img src="/src/assets/images/icons/whatsapp-icon-dark.svg" alt="Whatsapp Icon">
-                                                    <span>Send WhatsApp</span>
-                                                </button>
-
                                                 <div class="dropdown-divider"></div>
 
                                                 <button type="button" class="lead-action-item">
@@ -878,11 +793,14 @@
                                                 </button>
 
                                                 <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
                                                     <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
                                                     <span>Mark as Won</span>
                                                 </button>
-
-                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -677,3 +677,245 @@
         }
     }
 }
+.customer-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 6px;
+    border: 1px solid #DFE7F0;
+    border-radius: 8px;
+    background: #fff;
+
+    .customer-select-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #F3E8FF;
+        color: #8B5CF6;
+        flex-shrink: 0;
+    }
+
+    .customer-select-details {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.4;
+
+        span {
+            color: #172033;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        small {
+            color: #64748B;
+            font-size: 11px;
+        }
+    }
+
+    .form-select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+}
+.category-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+
+    &--flight {
+        color: #2563EB;
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+    }
+
+    &--hotel {
+        color: #078B58;
+        background: #ECFDF5;
+        border-color: #BBF7D0;
+    }
+
+    &--visa {
+        color: #9333EA;
+        background: #F5F0FF;
+        border-color: #E9D5FF;
+    }
+
+    &--transport {
+        color: #EA580C;
+        background: #FFF7ED;
+        border-color: #FED7AA;
+    }
+}
+.quotation-info-card {
+
+    .quotation-info-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        i{ 
+            font-size: 18px;
+        }
+
+        &--purple {
+            color: #9333EA;
+            background: #F5F0FF;
+        }
+
+        &--blue {
+            color: #2563EB;
+            background: #EFF6FF;
+        }
+
+        &--green {
+            color: #078B58;
+            background: #ECFDF5;
+        }
+
+        &--orange {
+            color: #EA580C;
+            background: #FFF7ED;
+        }
+    }
+
+    .quotation-info-content {
+        min-width: 0;
+
+        .quotation-info-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        h6 {
+            margin-bottom: 4px;
+            color: #172033;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 3px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .quotation-info-link {
+            color: #2563EB;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    }
+}
+.pricing-summary-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+
+    .summary-card-title {
+        color: #172033;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .summary-row {
+        color: #475569;
+        font-size: 14px;
+
+        strong {
+            color: #172033;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        &.summary-discount {
+            border-bottom: 1px dashed #DFE7F0;
+
+            strong {
+                color: #DC5252;
+            }
+        }
+
+        &.summary-grand-total {
+            border-top: 1px dashed #DFE7F0;
+            padding-top: 16px;
+
+            strong:last-child {
+                color: #078B58;
+                font-size: 23px;
+                font-weight: 700;
+            }
+        }
+    }
+
+    .summary-info {
+        border: 1px solid #BFDBFE;
+        border-radius: 8px;
+        background: #EFF6FF;
+        color: #334155;
+        font-size: 13px;
+
+        i {
+            color: #2563EB;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+    }
+
+    .summary-amount-words {
+        .form-label {
+            color: #64748B;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        > div {
+            border: 1px solid #D1E9DA;
+            border-radius: 8px;
+            background: #F0F9F3;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .summary-row {
+            font-size: 12px;
+
+            &.summary-grand-total strong:last-child {
+                font-size: 18px;
+            }
+        }
+
+        .summary-info {
+            font-size: 12px;
+        }
+    }
+}
+.total-tax-table{
+    min-width: 100% !important;
+}

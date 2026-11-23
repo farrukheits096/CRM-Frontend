@@ -38,3 +38,17 @@ document.querySelectorAll(".action-dropdown-menu button").forEach(item => {
         closeDropdowns();
     });
 });
+
+const opportunitySelect = document.getElementById('mobileNumber');
+
+if (opportunitySelect) {
+    opportunitySelect.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        document.getElementById('customerName').textContent =
+            selectedOption.dataset.name || 'Select Customer';
+
+        document.getElementById('customerType').textContent =
+            selectedOption.dataset.type || 'Choose an opportunity';
+    });
+}

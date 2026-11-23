@@ -9,7 +9,6 @@
   .form-select {
     @include form-control-spacing;
     border: 0;
-    background-color: var(--bs-tertiary-bg);
     font-size: .85rem;
 
     &:focus { box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .15); }
