@@ -1,0 +1,439 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="booking-heading-card d-flex flex-column gap-2">
+    <h4 class="fw-bold">All Bookings</h4>
+    <nav aria-label="breadcrumb" class="page-breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+                <a href="#">
+                    <i class="bi bi-house-door me-1"></i>
+                    Home
+                </a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="#">Operations</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Booking Desk
+            </li>
+        </ol>
+    </nav>
+</div>
+
+<div class="booking-table-card mt-3">
+    <div class="table-responsive service-table-wrapper">
+        <table class="table service-table booking-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking Ref</th>
+                    <th>Traveler Informations</th>
+                    <th>Booking Classification</th>
+                    <th>Itinerary & Preferences</th>
+                    <th>Financial Context</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <h6 class="m-0">Hayes Powell</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><p class="m-0 d-flex align-items-center gap-1"><i class="bi bi-person fs-6"></i>Travelers</p>: <p class="m-0">1 AD, 0 CH, 0 INF</p></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="py-1 px-3 bg-danger-subtle text-dark rounded-1 font-12">Individual Fit</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <h6 class="m-0">isb</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><i class="bi bi-person fs-6"></i>17 Oct 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <p class="text-primary fw-semibold m-0">Rs 40,000.00</p>
+                            <p>Outstanding: <b class="text-danger fw-semibold">Rs 40,000.00</b></p>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge text-bg-secondary bg-warning text-dark">Pending</span>
+                    </td>
+                    <td>
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <!-- Three dots button -->
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <!-- Dropdown menu -->
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column p-3 gap-3">
+                                    <!-- Preview -->
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/eye.svg" alt="Edit">
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/upload-doc.svg" alt="Edit">
+                                        <span>Add Documents</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Booking</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/store.svg" width="20" alt="Store">
+                                        <span>Assign Supplier</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item text-primary text-decoration-underline edit-detail justify-content-start">
+                                        <span>Generate Invoice</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Booking #4 -->
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2">#4</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50004</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>2026-10-16</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <h6 class="m-0">Autumn Martin</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><p class="m-0 d-flex align-items-center gap-1"><i class="bi bi-person fs-6"></i>Travelers</p>: <p class="m-0">92 AD, 0 CH, 0 INF</p></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="py-1 px-3 bg-danger-subtle text-dark rounded-1 font-12">Individual FIT</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <h6 class="m-0">Unde repellendus An</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><i class="bi bi-person fs-6"></i>06 Sep 1971</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <p class="text-primary fw-semibold m-0">Rs 35,000.00</p>
+                            <p>Outstanding: <b class="text-danger fw-semibold">Rs 35,000.00</b></p>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge text-bg-secondary bg-warning text-dark">Pending</span>
+                    </td>
+                    <td>
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column p-3 gap-3">
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/eye.svg" alt="Edit">
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/upload-doc.svg" alt="Edit">
+                                        <span>Add Documents</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Booking</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/store.svg" width="20" alt="Store">
+                                        <span>Assign Supplier</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item text-primary text-decoration-underline edit-detail justify-content-start">
+                                        <span>Generate Invoice</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Booking #3 -->
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2">#3</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50003</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>2026-10-16</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <h6 class="m-0">Ignatius Nieves</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><p class="m-0 d-flex align-items-center gap-1"><i class="bi bi-person fs-6"></i>Travelers</p>: <p class="m-0">22 AD, 0 CH, 0 INF</p></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="py-1 px-3 bg-danger-subtle text-dark rounded-1 font-12">Individual FIT</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <h6 class="m-0">Dolor ad ea et et qu</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><i class="bi bi-person fs-6"></i>16 Sep 2019</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <p class="text-primary fw-semibold m-0">Rs 35,000.00</p>
+                            <p>Outstanding: <b class="text-danger fw-semibold">Rs 35,000.00</b></p>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge text-bg-secondary bg-warning text-dark">Pending</span>
+                    </td>
+                    <td>
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column p-3 gap-3">
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/eye.svg" alt="Edit">
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/upload-doc.svg" alt="Edit">
+                                        <span>Add Documents</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Booking</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/store.svg" width="20" alt="Store">
+                                        <span>Assign Supplier</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item text-primary text-decoration-underline edit-detail justify-content-start">
+                                        <span>Generate Invoice</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Booking #2 -->
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2">#2</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50002</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>2026-10-16</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <h6 class="m-0">Ciara Wilkinson</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><p class="m-0 d-flex align-items-center gap-1"><i class="bi bi-person fs-6"></i>Travelers</p>: <p class="m-0">1 AD, 0 CH, 0 INF</p></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="py-1 px-3 bg-danger-subtle text-dark rounded-1 font-12">Individual FIT</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <h6 class="m-0">Fugiat aut dicta do</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><i class="bi bi-person fs-6"></i>29 May 1977</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <p class="text-primary fw-semibold m-0">Rs 70,000.00</p>
+                            <p>Outstanding: <b class="text-danger fw-semibold">Rs 70,000.00</b></p>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge text-bg-secondary bg-warning text-dark">Pending</span>
+                    </td>
+                    <td>
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column p-3 gap-3">
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/eye.svg" alt="Edit">
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/upload-doc.svg" alt="Edit">
+                                        <span>Add Documents</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Booking</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/store.svg" width="20" alt="Store">
+                                        <span>Assign Supplier</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item text-primary text-decoration-underline edit-detail justify-content-start">
+                                        <span>Generate Invoice</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Booking #1 -->
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2">#1</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50001</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>2026-10-16</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <h6 class="m-0">Cleo Dotson</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><p class="m-0 d-flex align-items-center gap-1"><i class="bi bi-person fs-6"></i>Travelers</p>: <p class="m-0">62 AD, 0 CH, 0 INF</p></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="py-1 px-3 bg-danger-subtle text-dark rounded-1 font-12">Individual FIT</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <h6 class="m-0">Voluptatem in omnis</h6>
+                            <span class="d-flex align-items-center gap-2 font-12 text-secondary"><i class="bi bi-person fs-6"></i>23 Mar 2024</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <p class="text-primary fw-semibold m-0">Rs 65,000.00</p>
+                            <p>Outstanding: <b class="text-danger fw-semibold">Rs 65,000.00</b></p>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge text-bg-secondary bg-warning text-dark">Pending</span>
+                    </td>
+                    <td>
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column p-3 gap-3">
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/eye.svg" alt="Edit">
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/upload-doc.svg" alt="Edit">
+                                        <span>Add Documents</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
+                                        <span>Edit Booking</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item edit-detail justify-content-start">
+                                        <img src="/src/assets/images/icons/store.svg" width="20" alt="Store">
+                                        <span>Assign Supplier</span>
+                                    </button>
+                                    <button type="button" class="inquiry-action-item text-primary text-decoration-underline edit-detail justify-content-start">
+                                        <span>Generate Invoice</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- Transmit Verified Voucher Modal -->
+<div class="modal fade" id="transmitverifiedModal" tabindex="-1"
+    aria-labelledby="transmitverifiedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg inquiry-modal">
+        <div class="modal-content bg-white">
+            <div class="modal-header">
+                <div class="d-flex flex-column gap-1">
+                    <h5 class="modal-title m-0" id="transmitverifiedModalLabel">
+                    Transmit Verified Voucher
+                    </h5>
+                    <p>Delivers authenticated travel voucher directly to client inbox</p>
+                </div>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="#" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="transmitemail" class="form-label text-body-secondary">Recipient Email</label>
+                            <div class="input-icon-wrapper">
+                                <input type="email" class="form-control text-body-secondary" id="transmitemail" value="ryqyv@mailinator.com">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="transmitemail" class="form-label text-body-secondary">Email Subject</label>
+                            <div class="input-icon-wrapper">
+                                <input type="email" class="form-control text-body-secondary" id="transmitemail" value="Official Travel Service Voucher #BK-50015">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="transmitemail" class="form-label text-body-secondary">Executive Instructions / Client Note</label>
+                            <textarea name="executiveinstructions" class="form-control" id="" placeholder="Please find your verified travel service voucher and complete itinerary details attached below."></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-4 bg-white border rounded-4">
+                        <h6 class="fw-semibold pb-3 border-bottom text-primary">Manifest Dossier Attached</h6>
+                        <div class="d-flex flex-column gap-3 mt-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p class="font-12 text-body-secondary m-0">Booking Reference: <b class="text-dark">BK-50015</b></p>
+                                <p class="font-12 text-body-secondary m-0">Lead Guest: <b class="text-dark">BAHADUR KKHAN Dotson</b></p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p class="font-12 text-body-secondary m-0">Destination: <b class="text-dark">N/A</b></p>
+                                <p class="font-12 text-body-secondary m-0">Financial Total: <b class="text-dark">Rs 30,000.00</b></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                            <button type="button" class="btn btn-outline-secondary text-dark">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary text-white">
+                                Transmit Voucher Email
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{{/layout}}

@@ -26,12 +26,12 @@
         <!-- Action Buttons -->
         <div class="booking-dossier-actions d-flex align-items-center flex-wrap gap-2">
 
-            <button type="button" class="booking-dossier-action booking-dossier-action--primary">
+            <a href="booking-details.html" type="button" class="booking-dossier-action booking-dossier-action--primary text-decoration-none">
                 <i class="bi bi-sliders"></i>
                 Operational Specs
-            </button>
+            </a>
 
-            <button type="button" class="booking-dossier-action booking-dossier-action--voucher">
+            <button data-bs-toggle="modal" data-bs-target="#sendVoucherModal" type="button" class="booking-dossier-action booking-dossier-action--voucher">
                 <i class="bi bi-envelope"></i>
                 Send Voucher
             </button>
@@ -268,8 +268,337 @@
                 </div>
             </div>
         </div>
+        <div class="manifest-section-card mt-4 bg-white rounded-2 border overflow-hidden">
+            <!-- Section Header -->
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="manifest-section-icon manifest-section-icon--gray d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <h5 class="manifest-section-title mb-0">
+                        Registered Passenger Manifest
+                    </h5>
+                </div>
+
+                <span class="hotel-property-count">1 Travelers Listed</span>
+            </div>
+            <!-- Section Body -->
+            <div class="manifest-section-body">
+               <div class="table-responsive service-table-wrapper">
+                    <table class="table service-table booking-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Traveler Details</th>
+                                <th>Category</th>
+                                <th>CNIC / National ID</th>
+                                <th>Passport #</th>
+                                <th>Nationality</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+            
+                        <tbody>
+                            <tr>
+                                <td><span class="text-body-secondary border p-2 rounded-2 ">1</span></td>
+                                <td>
+                                    <div class="traveler-info">
+                                        <div class="traveler-avatar">B</div>
+                                        <div class="traveler-details">
+                                            <strong class="traveler-name">BAHADUR KHAN</strong>
+                                            <span class="passport-number">ID: #10</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="traveler-tags">
+                                        <span class="manifest-status bg-gray text-dark border text-dark">Adult</span>
+                                    </div>
+                                </td>    
+                                <td>
+                                    42401-9132574-9
+                                </td>
+                                <td>
+                                    CK3175742
+                                </td>
+                                <td>
+                                    <div class="traveler-tags">
+                                        <span class="manifest-status text-danger border-danger bg-gray">PAK</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="traveler-tags">
+                                        <span class="manifest-status">Active</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            
+                            
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>     
+            </div>
+        </div>
     </div>
+    <div class="col-md-4">
+        <div class="manifest-section-card bg-white rounded-2 border overflow-hidden">
+            <!-- Section Header -->
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <h5 class="manifest-section-title mb-0">
+                        Financial Account Dossier
+                    </h5>
+                </div>
+
+                <span class="hotel-property-count">1 Travelers Listed</span>
+            </div>
+            <!-- Section Body -->
+            <div class="manifest-section-body">
+                <div class="booking-overview-card h-100 p-3 p-md-4 h-100 bg-white border rounded-4">
+
+                    <!-- Booking Value -->
+                    <div class="booking-value-card text-center mb-3">
+                        <span class="booking-overview-label text-uppercase fw-bold">Total Booking Value</span>
+
+                        <h3 class="booking-total-value mt-2 mb-3">
+                            Rs 30,000.00
+                        </h3>
+
+                        <span class="booking-voucher-status d-inline-flex align-items-center justify-content-center gap-3 py-1 px-2 rounded-4 fw-semibold">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Operational Voucher Unlocked
+                        </span>
+                    </div>
+
+                    <!-- Account Information -->
+                    <div class="booking-account-card p-3 mb-3 border rounded-4">
+
+                        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                            <span class="booking-account-label">
+                                <i class="bi bi-person"></i>
+                                Account
+                            </span>
+                            <strong class="text-end fw-medium">Cleo Dotson</strong>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                            <span class="booking-account-label d-inline-flex align-items-center gap-2>
+                                <i class="bi bi-telephone"></i>
+                                Phone
+                            </span>
+                            <strong>+1 (159) 868-8874</strong>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <span class="booking-account-label">
+                                <i class="bi bi-envelope"></i>
+                                Email
+                            </span>
+                            <strong>ryqyv@mailinator.com</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Update Pricing -->
+                    <a href="service-details.html" class="booking-pricing-btn w-100">
+                        <i class="bi bi-pencil"></i>
+                        Update Operational Pricing
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="manifest-section-card mt-4 bg-white rounded-2 border overflow-hidden">
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-shield"></i>
+                    </div>
+                    <div>
+                        <h6 class="booking-operational-title fw-bold mb-1">
+                            Operational Checklist
+                        </h6>
+                        <p class="booking-operational-subtitle mb-0">
+                            Track booking service completion
+                        </p>
+                    </div>
+                </div>
+
+                <span class="booking-progress-count">1 / 4 Completed</span>
+            </div>
+            <div class="manifest-section-body">
+                <div class="booking-operational-list">
+
+                    <!-- Flight -->
+                    <div class="booking-operational-item d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="booking-service-icon booking-service-icon--blue">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <span class="booking-service-name">Flight Route Manifest</span>
+                        </div>
+
+                        <span class="booking-service-status d-inline-flex align-items-center justify-content-center text-uppercase fw-semibold booking-service-status--skipped">
+                            Skipped
+                        </span>
+                    </div>
+
+                    <!-- Hotel -->
+                    <div class="booking-operational-item d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="booking-service-icon booking-service-icon--green">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <span class="booking-service-name">Hotel Reservation Codes</span>
+                        </div>
+
+                        <span class="booking-service-status d-inline-flex align-items-center justify-content-center text-uppercase fw-semibold booking-service-status--verified">
+                            Verified
+                        </span>
+                    </div>
+
+                    <!-- Ground Transport -->
+                    <div class="booking-operational-item d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="booking-service-icon booking-service-icon--orange">
+                                <i class="bi bi-car-front"></i>
+                            </div>
+                            <span class="booking-service-name">Ground Fleet Transfers</span>
+                        </div>
+
+                        <span class="booking-service-status d-inline-flex align-items-center justify-content-center text-uppercase fw-semibold booking-service-status--skipped">
+                            Skipped
+                        </span>
+                    </div>
+
+                    <!-- Tours -->
+                    <div class="booking-operational-item d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="booking-service-icon booking-service-icon--purple">
+                                <i class="bi bi-map"></i>
+                            </div>
+                            <span class="booking-service-name">Ziyarat &amp; Tours Itinerary</span>
+                        </div>
+
+                        <span class="booking-service-status d-inline-flex align-items-center justify-content-center text-uppercase fw-semibold booking-service-status--skipped">
+                            Skipped
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="manifest-section-card mt-4 bg-white rounded-2 border overflow-hidden">
+            <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="manifest-section-icon manifest-section-icon--red d-flex align-items-center justify-content-center rounded-2 text-white">
+                        <i class="bi bi-gear"></i>
+                    </div>
+                    <h6 class="booking-operational-title fw-bold m-0">
+                        Quick Manifest Dispatch
+                    </h6>
+                </div>
+            </div>
+            <div class="manifest-section-body">
+                <div class="d-flex flex-column gap-2">
+                    <button type="button" class="booking-pricing-btn w-100">
+                        <i class="bi bi-printer"></i>
+                        Print Booking Menifest
+                    </button>
+                    <button type="button" class="booking-pricing-btn w-100">
+                        <i class="bi bi-send"></i>
+                        Dispatch Confirmation voucher
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        
+<div class="d-flex align-items-center gap-2 justify-content-start mt-3">
+    <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+        <i class="bi bi-arrow-left"></i>
+        Back to listing
+    </button>
+    <button type="button" class="booking-pricing-btn px-3">
+        <i class="bi bi-pencil"></i>
+        Edit Menifest
+    </button>
+    <button type="button" class="booking-pricing-btn px-3">
+        <i class="bi bi-printer"></i>
+        Print Manifest
+    </button>
 </div>
 
 
+<!-- Transmit Verified Voucher Modal -->
+<div class="modal fade" id="sendVoucherModal" tabindex="-1"
+    aria-labelledby="sendVoucherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg inquiry-modal">
+        <div class="modal-content bg-white">
+            <div class="modal-header">
+                <h5 class="modal-title m-0" id="sendVoucherModalLabel">
+                Send Operational Booking Voucher
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="#" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="transmitemail" class="form-label text-body-secondary">Recipient Email</label>
+                            <div class="input-icon-wrapper">
+                                <input type="email" class="form-control text-body-secondary" id="transmitemail" value="ryqyv@mailinator.com">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="transmitemail" class="form-label text-body-secondary">Email Subject</label>
+                            <div class="input-icon-wrapper">
+                                <input type="email" class="form-control text-body-secondary" id="transmitemail" value="Official Travel Service Voucher #BK-50015">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="transmitemail" class="form-label text-body-secondary">Custom Message Note</label>
+                            <textarea name="executiveinstructions" class="form-control" id="" placeholder="Please find your verified travel service voucher and complete itinerary details attached below."></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-4 bg-white border rounded-4">
+                        <h6 class="fw-semibold pb-3 border-bottom text-primary">Attached Booking Snapshot</h6>
+                        <div class="d-flex flex-column gap-3 mt-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p class="font-12 text-body-secondary m-0">Booking Reference: <b class="text-dark">BK-50015</b></p>
+                                <p class="font-12 text-body-secondary m-0">Lead Guest: <b class="text-dark">BAHADUR KKHAN Dotson</b></p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p class="font-12 text-body-secondary m-0">Destination: <b class="text-dark">N/A</b></p>
+                                <p class="font-12 text-body-secondary m-0">Financial Total: <b class="text-dark">Rs 30,000.00</b></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <div class="d-flex align-items-center justify-content-end gap-2 inquiry-form__actions">
+                            <button type="button" class="btn btn-outline-secondary text-dark">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary text-white">
+                                Send Email Now
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
 {{/layout}}

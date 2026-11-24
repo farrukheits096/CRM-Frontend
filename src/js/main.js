@@ -135,13 +135,12 @@ document.addEventListener("DOMContentLoaded", () => {
 // Select Company name on corporate customer dropdown select
 const customerType = document.getElementById('customerType');
 const companyNameWrapper = document.getElementById('companyNameWrapper');
-customerType.addEventListener('change', function () {
-    if (this.value === 'corporate') {
-        companyNameWrapper.classList.remove('d-none');
-    } else {
-        companyNameWrapper.classList.add('d-none');
-    }
-});
+
+if (customerType && companyNameWrapper) {
+    customerType.addEventListener('change', function () {
+        companyNameWrapper.classList.toggle('d-none', this.value !== 'corporate');
+    });
+}
 
 // Show phone number field in Inquiry form when existing customer is selected
 const customerStatusRadios = document.querySelectorAll(
