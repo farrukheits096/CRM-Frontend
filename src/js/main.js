@@ -169,3 +169,9 @@ document.addEventListener('click', function (e) {
         dropdown.classList.remove('active');
     }
 });
+
+document.addEventListener('show.bs.modal', function () {
+    document.querySelectorAll('.inquiry-action-menu.show').forEach(menu => {
+        menu.classList.remove('show');
+    });
+});

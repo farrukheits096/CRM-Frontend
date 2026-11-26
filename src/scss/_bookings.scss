@@ -679,7 +679,7 @@
         }
 
         &--blue {
-            background: #1976F3;
+            background: #14AFF1;
         }
 
         &--green {
@@ -1402,7 +1402,7 @@
     input{
         height: 44px;
         min-height: 44px;
-        padding: 7px 10px;
+        padding: 7px 10px;       
         border: 1px solid #94A3B8;
         border-radius: 8px;
         font-size: 0.875rem;
@@ -1442,13 +1442,13 @@
             border-bottom: 0;
             border-radius: 8px 8px 0 0;
             color: #64748B;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 15px;
 
             &.active {
                 border-color: #DFE7F0;
                 background: #F8FAFC;
                 color: #13A9E8;
+                font-weight: 600;
             }
 
             &:hover:not(.active) {
@@ -1574,7 +1574,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 10px;
     border: 1px dashed #AFC5E0;
     border-radius: 10px;
     background: #F8FAFC;
@@ -1605,7 +1605,7 @@
 }
 
 .document-upload-large {
-    min-height: 170px;
+    min-height: 250px;
     padding: 20px;
 
     > i {
@@ -1617,14 +1617,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 3px 12px rgba(37, 99, 235, 0.12);
 
     i {
-        font-size: 21px;
+        font-size: 25px;
     }
 }
 
@@ -1653,11 +1653,11 @@
 
 // Scan Button
 .passenger-scan-btn {
-    min-height: 40px;
+    min-height: 50px;
     border-radius: 8px;
     background: #172033;
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 
     &:hover {
@@ -1681,13 +1681,13 @@
     border: 1px dashed #93C5FD;
     border-radius: 8px;
     background: #fff;
-    color: #2563EB;
+    color: #14AFF1;
     font-size: 11px;
     font-weight: 600;
 
     &:hover {
         background: #EFF6FF;
-        color: #1D4ED8;
+        color: #14AFF1;
     }
 }
 

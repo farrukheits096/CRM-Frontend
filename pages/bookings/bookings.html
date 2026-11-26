@@ -228,7 +228,7 @@
                                         <i class="bi bi-eye"></i>
                                         <span>Voucher</span>
                                     </a>
-                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                         <i class="bi bi-whatsapp"></i>
                                         <span>Whatsapp</span>
                                     </a>
@@ -307,7 +307,7 @@
                                             <i class="bi bi-eye"></i>
                                             <span>Voucher</span>
                                         </a>
-                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-whatsapp"></i>
                                             <span>Whatsapp</span>
                                         </a>
@@ -388,7 +388,7 @@
                                             <i class="bi bi-eye"></i>
                                             <span>Voucher</span>
                                         </a>
-                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-whatsapp"></i>
                                             <span>Whatsapp</span>
                                         </a>
@@ -460,7 +460,7 @@
                                         <i class="bi bi-eye"></i>
                                         <span>Voucher</span>
                                     </a>
-                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                         <i class="bi bi-whatsapp"></i>
                                         <span>Whatsapp</span>
                                     </a>
@@ -538,7 +538,7 @@
                                             <i class="bi bi-eye"></i>
                                             <span>Voucher</span>
                                         </a>
-                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-whatsapp"></i>
                                             <span>Whatsapp</span>
                                         </a>
@@ -618,7 +618,7 @@
                                             <i class="bi bi-eye"></i>
                                             <span>Voucher</span>
                                         </a>
-                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#whatsappNumberModal"  class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-whatsapp"></i>
                                             <span>Whatsapp</span>
                                         </a>
@@ -704,4 +704,67 @@
         </div>
     </div>
 </div>
+
+ <!-- WhatsApp Number Modal -->
+<div class="modal fade" id="whatsappNumberModal" tabindex="-1"
+     aria-labelledby="whatsappNumberModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-md">
+
+        <div class="modal-content border-0 rounded-3 shadow">
+
+            <!-- Modal Header -->
+            <div class="modal-header px-4 py-3">
+                <h5 class="modal-title fw-semibold text-dark d-flex align-items-center gap-2"
+                    id="whatsappNumberModalLabel">
+
+                    <i class="bi bi-whatsapp text-success"></i>
+                    WhatsApp Number
+
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body px-4 py-3">
+
+                <p class="text-secondary mb-3">
+                    Enter the customer's WhatsApp number with country code.
+                </p>
+
+                <label for="whatsappNumber" class="form-label">
+                    WhatsApp Number
+                </label>
+
+                <input
+                    type="tel"
+                    class="form-control"
+                    id="whatsappNumber"
+                    placeholder="e.g. 923331234567"
+                    autocomplete="tel"
+                >
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer px-4 py-3 bg-light">
+                <button type="button" class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button" class="btn btn-primary text-white d-flex align-items-center gap-1"
+                        id="confirmWhatsappNumber">
+                    <i class="bi bi-check2"></i>
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
 {{/layout}}

@@ -71,6 +71,22 @@ a{
 .modal{
   z-index: 9999;
 }
+input[type="file"].form-control {
+    padding: 0;
+    overflow: hidden;
+
+    &::file-selector-button {
+        height: 38px;
+        margin-right: 12px;
+        padding: 0 14px;
+        border: 0;
+        border-right: 1px solid #DFE7F0;
+        background: #F8FAFC;
+        color: #334155;
+        font-size: 13px;
+        cursor: pointer;
+    }
+}
 .stat-card {
   --bs-card-bg: #fff;
   border: 0;
