@@ -68,6 +68,9 @@ a{
   outline: none;
   box-shadow: none;
 }
+.modal{
+  z-index: 9999;
+}
 .stat-card {
   --bs-card-bg: #fff;
   border: 0;

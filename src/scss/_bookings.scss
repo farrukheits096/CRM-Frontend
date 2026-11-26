@@ -249,11 +249,17 @@
         flex-shrink: 0;
         width: 38px;
         height: 38px;
+        overflow: hidden;
         border-radius: 10px;
         background: #EAF6FF;
         color: #167EB2;
         font-size: 14px;
         font-weight: 600;
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
     }
 
     .traveler-details {
@@ -305,9 +311,9 @@
         border: 1px solid #fde68a;
     }
     .manifest-status-confirmed{
-        color: #167EB2;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        color: #167EB2 !important;
+        background: #eff6ff !important;
+        border: 1px solid #bfdbfe !important;
     }
     .traveler-tags {
         display: flex;
@@ -331,7 +337,7 @@
             display: inline-flex;
             align-items: center;
             padding: 3px 7px;
-            border-radius: 20px;
+            border-radius: 5px;
             background: #FEF2F2;
             color: #DC2626;
             font-size: 12px;
@@ -442,12 +448,12 @@
         align-items: center;
         justify-content: center;
         gap: 5px;
-        min-height: 29px;
+        min-height: 36px;
         padding: 5px 10px;
         border: 1px solid transparent;
-        border-radius: 20px;
+        border-radius: 5px;
         background: #fff;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
@@ -1174,5 +1180,574 @@
 
     .booking-operational-item {
         padding: 9px;
+    }
+}
+.booking-stat-card {
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.04) !important;
+}
+
+.booking-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.booking-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.booking-stat-description {
+    font-size: 12px;
+}
+
+.booking-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    i { 
+        font-size: 18px;
+    }
+}
+
+.financial-breakdown-card,
+.financial-profit-card {
+    height: 100%;
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.financial-card-title {
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.financial-card-caption {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.financial-breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.financial-breakdown-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #EDF1F6;
+
+    &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    span {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    strong {
+        color: #172033;
+        font-family: monospace;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: right;
+    }
+}
+
+.financial-profit-card {
+    background: #F8FAFC;
+
+    > .d-flex > i {
+        color: #13A9E8;
+        font-size: 17px;
+    }
+}
+
+.financial-highlight-item {
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    span {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+
+    strong {
+        font-family: monospace;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    > i {
+        font-size: 20px;
+    }
+
+    &.financial-highlight-profit {
+        background: #ECFDF5;
+        border-color: #A7F3D0;
+
+        span, strong, > i {
+            color: #078B58;
+        }
+    }
+
+    &.financial-highlight-outstanding {
+        background: #FFF7ED;
+        border-color: #FED7AA;
+
+        span, strong, > i {
+            color: #EA580C;
+        }
+    }
+
+    &.financial-highlight-commission {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+
+        span, strong, > i {
+            color: #2563EB;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .financial-breakdown-item {
+        padding: 12px 0;
+
+        span {
+            font-size: 11px;
+        }
+
+        strong {
+            font-size: 12px;
+        }
+    }
+
+    .financial-highlight-item {
+        strong {
+            font-size: 13px;
+        }
+    }
+}
+
+.booking-preview-tabs {
+    background-color: #edfaff;
+    img{
+        width: 20px;
+    }
+    .nav-link {
+        color: #64748B;
+        white-space: nowrap;
+        transition: .2s ease;
+
+        &.active {
+            color: #13A9E8 !important;
+            border-color: #13A9E8 !important;
+            background: #fff !important;
+            .notification-number{
+                background-color: #13A9E8;
+                color: #fff !important;
+            }
+        }
+
+        &:hover:not(.active) {
+            color: #13A9E8;
+            border-color: #DFE7F0 !important;
+        }
+    }
+
+    .notification-number {
+        min-width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 11px;
+        border: 1px solid transparent;
+    }
+}
+
+// Add Documents CSS
+
+.booking-service-wrapper {
+    padding: 18px;
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(23, 32, 51, 0.035);
+}
+
+// Main Header
+.booking-service-header {
+    overflow: hidden;
+    border: 1px solid #DFE7F0;
+    border-radius: 9px;
+    label{
+        font-size: 14px;
+    }
+    input{
+        height: 44px;
+        min-height: 44px;
+        padding: 7px 10px;
+        border: 1px solid #94A3B8;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        box-shadow: none;
+        background-color: #fff;
+    }
+}
+
+.booking-service-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    background: #13A9E8;
+    color: #fff;
+
+    i {
+        font-size: 17px;
+    }
+
+    h5 {
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+// Tabs
+.booking-service-tabs {
+    .nav-tabs {
+        gap: 5px;
+        border-bottom: 1px solid #DFE7F0;
+
+        .nav-link {
+            padding: 11px 16px;
+            border: 1px solid transparent;
+            border-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+
+            &.active {
+                border-color: #DFE7F0;
+                background: #F8FAFC;
+                color: #13A9E8;
+            }
+
+            &:hover:not(.active) {
+                color: #13A9E8;
+            }
+        }
+    }
+}
+
+.booking-service-tab-content {
+    padding: 22px 0 0;
+}
+
+// Form Headings
+.booking-form-heading {
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.booking-form-description {
+    color: #64748B;
+    font-size: 12px;
+}
+
+.passenger-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #EFF6FF;
+    color: #13A9E8;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.passenger-form-card-header {
+    min-height: 55px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #DFE7F0;
+    background: #F8FAFC;
+
+    strong {
+        color: #172033;
+        font-size: 13px;
+    }
+}
+
+.passenger-number {
+    width: 32px;
+    height: 32px;
+}
+
+.passenger-type-badge {
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #EFF6FF;
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+// Form Sections
+.passenger-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #DFE7F0;
+    font-size: 15px;
+    font-weight: 700;
+
+    i {
+        color: #14AFF1;
+        font-size:20px;
+    }
+}
+
+// Form Labels
+.passenger-form-card,
+.transport-form-card {
+    .form-label {
+        display: block;
+        margin-bottom: 7px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+        height: 44px;
+        min-height: 44px;
+        padding: 7px 10px;
+        border: 1px solid #94A3B8;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        box-shadow: none;
+        background-color: #fff;
+
+        &::placeholder {
+            color: #94A3B8;
+            opacity: 1;
+        }
+
+        &:focus {
+            border-color: #13A9E8;
+            box-shadow: 0 0 0 3px rgba(19, 169, 232, 0.1);
+        }
+    }
+
+    textarea.form-control {
+        min-height: auto;
+    }
+}
+
+// Document Upload
+.document-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px dashed #AFC5E0;
+    border-radius: 10px;
+    background: #F8FAFC;
+    color: #334155;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s ease;
+
+    &:hover {
+        border-color: #13A9E8;
+        background: #F0F9FF;
+    }
+
+    i {
+        font-size: 25px;
+        color: #14AFF1;
+    }
+
+    strong {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    small {
+        color: #64748B;
+        font-size: 13px !important;
+    }
+}
+
+.document-upload-large {
+    min-height: 170px;
+    padding: 20px;
+
+    > i {
+        font-size: 28px;
+    }
+}
+
+.document-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.12);
+
+    i {
+        font-size: 21px;
+    }
+}
+
+.document-upload-small {
+    min-height: 100px;
+    padding: 10px 5px;
+
+    i {
+        font-size: 21px;
+    }
+
+    small {
+        font-size: 10px;
+    }
+}
+
+.document-upload-other {
+    width: 125px;
+    min-height: 95px;
+    padding: 12px;
+
+    i {
+        font-size: 21px;
+    }
+}
+
+// Scan Button
+.passenger-scan-btn {
+    min-height: 40px;
+    border-radius: 8px;
+    background: #172033;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover {
+        background: #26364F;
+        color: #fff;
+    }
+}
+
+// Bottom Actions
+.passenger-form-actions {
+    border: 1px solid #DFE7F0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.passenger-add-another-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px dashed #93C5FD;
+    border-radius: 8px;
+    background: #fff;
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 600;
+
+    &:hover {
+        background: #EFF6FF;
+        color: #1D4ED8;
+    }
+}
+
+.passenger-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+// Transport Form
+.transport-form-card {
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.035);
+}
+
+// Mobile
+@media (max-width: 575.98px) {
+    .booking-service-wrapper {
+        padding: 12px;
+    }
+
+    .booking-service-tabs {
+        overflow-x: auto;
+
+        .nav-tabs {
+            flex-wrap: nowrap;
+            width: max-content;
+
+            .nav-link {
+                white-space: nowrap;
+                padding: 10px 12px;
+            }
+        }
+    }
+
+    .booking-service-tab-content {
+        padding-top: 18px;
+    }
+
+    .passenger-form-card-header {
+        padding: 10px 12px;
+    }
+
+    .document-upload-large {
+        min-height: 145px;
+    }
+
+    .passenger-form-actions {
+        align-items: stretch !important;
+
+        button {
+            width: 100%;
+        }
     }
 }

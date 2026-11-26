@@ -12,7 +12,7 @@
                     <span class="booking-live-status-dot"></span>
                     Live Operations
                 </span>
-                <h4 class="fw-bold">Booking Compliance &amp; Voucher Board</h4>
+                <h4 class="fw-bold">Bookings</h4>
             </div>
             <p>Verified Travel Manifest Management</p>
         </div>
@@ -20,6 +20,142 @@
     <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
 </div>
 
+<div class="row g-3 mt-1">
+    <!-- Total Bookings -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="booking-stat-card h-100 d-flex justify-content-between align-items-start bg-white border border-light-subtle rounded-4 p-4 shadow-sm">
+            <div class="d-flex flex-column gap-2">
+                <span class="booking-stat-label text-secondary">Total bookings</span>
+                <h3 class="booking-stat-value text-dark mb-0">0</h3>
+                <p class="booking-stat-description text-secondary mb-0 mt-2">
+                    Across all registered agents
+                </p>
+            </div>
+
+            <div class="booking-stat-icon bg-primary-subtle text-primary rounded-3 p-2">
+                <i class="bi bi-ticket-perforated"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Pending -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="booking-stat-card h-100 d-flex justify-content-between align-items-start bg-white border border-light-subtle rounded-4 p-4 shadow-sm">
+
+            <div class="d-flex flex-column gap-2">
+                <span class="booking-stat-label text-secondary">Pending</span>
+                <h3 class="booking-stat-value text-dark mb-0">0</h3>
+                <p class="booking-stat-description text-secondary mb-0 mt-2">
+                    Waiting to be processed
+                </p>
+            </div>
+
+            <div class="booking-stat-icon bg-warning-subtle text-warning rounded-3 p-2">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- In Process -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="booking-stat-card h-100 d-flex justify-content-between align-items-start bg-white border border-light-subtle rounded-4 p-4 shadow-sm">
+
+            <div class="d-flex flex-column gap-2">
+                <span class="booking-stat-label text-secondary">In process</span>
+                <h3 class="booking-stat-value text-dark mb-0">0</h3>
+                <p class="booking-stat-description text-secondary mb-0 mt-2">
+                    Currently being handled
+                </p>
+            </div>
+
+            <div class="booking-stat-icon bg-info-subtle text-info rounded-3 p-2">
+                <i class="bi bi-arrow-clockwise"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Completed -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="booking-stat-card h-100 d-flex justify-content-between align-items-start bg-white border border-light-subtle rounded-4 p-4 shadow-sm">
+
+            <div class="d-flex flex-column gap-2">
+                <span class="booking-stat-label text-secondary">Completed</span>
+                <h3 class="booking-stat-value text-dark mb-0">0</h3>
+                <p class="booking-stat-description text-secondary mb-0 mt-2">
+                    Successfully completed bookings
+                </p>
+            </div>
+
+            <div class="booking-stat-icon bg-success-subtle text-success rounded-3 p-2">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border mt-3">
+    <div class="inquiry-form">
+        <h5 class="fw-bold">Filter Bookings</h5>
+        <form action="#" method="POST">
+            <div class="row">  
+                <div class="col-md-2">
+                    <label for="mobileNumber" class="form-label font-12">Search</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="Enter first name here">
+                </div> 
+                <div class="col-md-2">
+                    <label for="mobileNumber" class="form-label font-12">Agent</label>
+
+                    <select class="form-select" id="mobileNumber">
+                        <option value="" selected="">Select Agent</option>
+                        <option value="All Agents">All Agents</option>
+                        <option value="Agent 1">Agent 1</option>
+                        <option value="Agent 2">Agent 2</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="mobileNumber" class="form-label font-12">Status</label>
+
+                    <select class="form-select" id="mobileNumber">
+                        <option value="" selected="">Select Status</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Approved">Approved</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="mobileNumber" class="form-label font-12">Vehicle</label>
+
+                    <select class="form-select" id="mobileNumber">
+                        <option value="" selected="">Select Vehicle</option>
+                        <option value="In Progress">All Vehicles</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="inquiryDate" class="form-label font-12">Travel From</label>
+                    <div class="input-icon-wrapper">
+                        <input type="date" class="form-control" id="inquiryDate">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label for="inquiryDate" class="form-label font-12">Travel to</label>
+                    <div class="input-icon-wrapper">
+                        <input type="date" class="form-control" id="inquiryDate">
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mt-3 align-items-center gap-2">
+                <span class="d-flex align-items-center font-12 gap-2 text-body-secondary"><i class="bi bi-info-circle text-primary fs-6"></i>Results update automatically when a filter changes</span>
+                <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2">
+                    <img src="/src/assets/images/icons/filters-icon.svg" alt="Filter Icon" class="img-fluid"> Clear all filters
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 <div class="booking-table-card mt-3">
     <div class="table-responsive service-table-wrapper">
         <table class="table service-table booking-table align-middle mb-0">
@@ -72,53 +208,35 @@
                         </div>
                     </td>        
                     <td>
-                        <div class="d-flex align-items-center justify-content-end">
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <!-- Three dots button -->
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <!-- Dropdown menu -->
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column gap-2 p-2">
+                                    <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                     <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-
-                                <button type="button" class="booking-action-btn booking-action-voucher">
-                                    <i class="bi bi-ticket-perforated"></i>
-                                    Voucher
-                                </button>
-                            </div>
-
-                            <!-- WhatsApp and Email -->
-                            <div class="d-flex align-items-center gap-2">
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
-                                >
-                                    <i class="bi bi-whatsapp"></i> Whatsapp
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-email"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#transmitverifiedModal"
-                                >
-                                    <i class="bi bi-envelope-fill"></i> Email
-                                </button>
-
+                                    <span>Preview</span>
+                                    </a>
+                                    <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-sliders"></i>
+                                        <span>Add Documents</span>
+                                    </a>
+                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Voucher</span>
+                                    </a>
+                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-whatsapp"></i>
+                                        <span>Whatsapp</span>
+                                    </a>
+                                    <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>Email</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </td>
@@ -156,37 +274,14 @@
                     </td>
                     <td>
                         <div class="traveler-tags">
-                            <span class="manifest-status menifest-status-draft">Draft</span>
+                            <span class="manifest-status menifest-status-draft">Pending</span>
                         </div>
                     </td>       
                     <td>
                         <div class="d-flex align-items-center justify-content-end">
                             
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-                            </div>
-
                             <!-- Approval Actions -->
-                            <div class="d-flex align-items-center gap-1">
-
+                            <div class="d-flex align-items-center gap-1 me-3">
                                 <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-pending">
                                     <i class="bi bi-exclamation-triangle-fill"></i>
@@ -194,6 +289,36 @@
                                     <span class="approval-dot"></span>
                                 </button>
                             </div>
+                            <div class="table-actions inquiry-action-dropdown">
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <div class="inquiry-action-menu p-0">
+                                    <div class="d-flex flex-column gap-2 p-2">
+                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Preview</span>
+                                        </a>
+                                        <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-sliders"></i>
+                                            <span>Add Documents</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-eye"></i>
+                                            <span>Voucher</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-whatsapp"></i>
+                                            <span>Whatsapp</span>
+                                        </a>
+                                        <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                            <i class="bi bi-envelope"></i>
+                                            <span>Email</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </td>
                 </tr>
@@ -213,80 +338,6 @@
                                 <span class="passport-number">CK3175742</span>
                                 <div class="traveler-tags">
                                     <span class="travel-type">Hotel</span>
-                                    <span class="manifest-status menifest-status-draft">1 Pending</span>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
-                            <strong class="financial-total">PKR 30,000.00</strong>
-
-                            <div class="d-flex align-items-center flex-wrap gap-1">
-                                <span class="financial-due">Due PKR 30,000.00</span>
-                                <span class="financial-discount">-PKR 1,000.00</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="traveler-tags">
-                            <span class="manifest-status menifest-status-draft">Draft</span>
-                        </div>
-                    </td>       
-                    <td>
-                        <div class="d-flex align-items-center justify-content-end">
-                            
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-                            </div>
-
-                            <!-- Approval Actions -->
-                            <div class="d-flex align-items-center gap-1">
-
-                                <!-- Pending approval -->
-                                <button type="button" class="booking-approval-btn booking-approval-pending">
-                                    <i class="bi bi-exclamation-triangle-fill"></i>
-                                    Approve
-                                    <span class="approval-dot"></span>
-                                </button>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
-                    <td>
-                        <div class="d-flex flex-column gap-1">
-                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
-                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="traveler-info">
-                            <div class="traveler-avatar">U</div>
-                            <div class="traveler-details">
-                                <strong class="traveler-name">UDDIN HAMZA SXNISAR</strong>
-                                <span class="passport-number">CK3175742</span>
-                                <div class="traveler-tags">
-                                    <span class="travel-type">Return Flight</span>
                                     <span class="manifest-status">Verified Manifest</span>
                                 </div>
                             </div>
@@ -304,58 +355,51 @@
                     </td>
                     <td>
                         <div class="traveler-tags">
-                            <span class="manifest-status">Approved</span>
+                            <span class="manifest-status menifest-status-draft">Pending</span>
                         </div>
-                    </td>        
+                    </td>       
                     <td>
                         <div class="d-flex align-items-center justify-content-end">
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-
-                                <button type="button" class="booking-action-btn booking-action-voucher">
-                                    <i class="bi bi-ticket-perforated"></i>
-                                    Voucher
+                            
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1 me-3">
+                                <!-- Pending approval -->
+                                <button type="button" class="booking-approval-btn booking-approval-pending">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    Approve
+                                    <span class="approval-dot"></span>
                                 </button>
                             </div>
-
-                            <!-- WhatsApp and Email -->
-                            <div class="d-flex align-items-center gap-2">
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
-                                >
-                                    <i class="bi bi-whatsapp"></i> Whatsapp
+                            <div class="table-actions inquiry-action-dropdown">
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
                                 </button>
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-email"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#transmitverifiedModal"
-                                >
-                                    <i class="bi bi-envelope-fill"></i> Email
-                                </button>
-
+                                <div class="inquiry-action-menu p-0">
+                                    <div class="d-flex flex-column gap-2 p-2">
+                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Preview</span>
+                                        </a>
+                                        <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-sliders"></i>
+                                            <span>Add Documents</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-eye"></i>
+                                            <span>Voucher</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-whatsapp"></i>
+                                            <span>Whatsapp</span>
+                                        </a>
+                                        <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                            <i class="bi bi-envelope"></i>
+                                            <span>Email</span>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
+
                         </div>
                     </td>
                 </tr>
@@ -396,68 +440,41 @@
                         </div>
                     </td>        
                     <td>
-                        <div class="d-flex align-items-center justify-content-end">
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
+                        <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <!-- Three dots button -->
+                            <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                            </button>
+                            <!-- Dropdown menu -->
+                            <div class="inquiry-action-menu p-0">
+                                <div class="d-flex flex-column gap-2 p-2">
+                                    <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                     <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-
-                                <button type="button" class="booking-action-btn booking-action-voucher">
-                                    <i class="bi bi-ticket-perforated"></i>
-                                    Voucher
-                                </button>
-                            </div>
-
-                            <!-- WhatsApp and Email -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-whatsapp"
-                                >
-                                    <i class="bi bi-whatsapp"></i> Whatsapp
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="booking-action-btn booking-action-icon booking-action-email"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#transmitverifiedModal"
-                                >
-                                    <i class="bi bi-envelope-fill"></i> Email
-                                </button>
-
-                            </div>
-                            <!-- Approval Actions -->
-                            <div class="d-flex align-items-center gap-1">
-
-                                <!-- Ready to approve -->
-                                <button type="button" class="booking-approval-btn booking-approval-ready">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    Approved
-                                </button>
-
+                                    <span>Preview</span>
+                                    </a>
+                                    <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-sliders"></i>
+                                        <span>Add Documents</span>
+                                    </a>
+                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Voucher</span>
+                                    </a>
+                                    <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-whatsapp"></i>
+                                        <span>Whatsapp</span>
+                                    </a>
+                                    <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>Email</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -491,40 +508,128 @@
                         <div class="traveler-tags">
                             <span class="manifest-status manifest-status-confirmed">Confirmed</span>
                         </div>
-                    </td>        
+                    </td>       
                     <td>
                         <div class="d-flex align-items-center justify-content-end">
-                            <!-- Preview and Manifest -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="preview-booking.html" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-eye"></i>
-                                    Preview
-                                </a>
-
-                                <!-- <a href="#" class="booking-action-btn booking-action-light">
-                                    <i class="bi bi-file-earmark-text"></i>
-                                    Manifest
-                                </a> -->
-                            </div>
-
-                            <!-- Specs and Voucher -->
-                            <div class="d-flex align-items-center gap-2 pe-3 me-3 border-end">
-                                <a href="booking-details.html" type="button" class="booking-action-btn booking-action-dark">
-                                    <i class="bi bi-sliders"></i>
-                                    Specs
-                                    <span class="booking-action-count">1</span>
-                                </a>
-                            </div>
+                            
                             <!-- Approval Actions -->
-                            <div class="d-flex align-items-center gap-1">
-
-                                <!-- Ready to approve -->
+                            <div class="d-flex align-items-center gap-1 me-3">
+                                <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-ready">
                                     <i class="bi bi-check-circle-fill"></i>
-                                    Approved
+                                    Approve
                                 </button>
-
                             </div>
+                            <div class="table-actions inquiry-action-dropdown">
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <div class="inquiry-action-menu p-0">
+                                    <div class="d-flex flex-column gap-2 p-2">
+                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Preview</span>
+                                        </a>
+                                        <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-sliders"></i>
+                                            <span>Add Documents</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-eye"></i>
+                                            <span>Voucher</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-whatsapp"></i>
+                                            <span>Whatsapp</span>
+                                        </a>
+                                        <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                            <i class="bi bi-envelope"></i>
+                                            <span>Email</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
+                            <span class="d-flex text-body-secondary align-items-center gap-1"><i class="bi bi-calendar-date"></i>22 Oct, 2026</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">B</div>
+                            <div class="traveler-details">
+                                <strong class="traveler-name">BAHADUR KHAN</strong>
+                                <span class="passport-number">CK3175742</span>
+                                <div class="traveler-tags">
+                                    <span class="travel-type">Hotel</span>
+                                    <span class="manifest-status">Verified Manifest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="booking-financial d-flex flex-column align-items-start gap-2">
+                            <strong class="financial-total">PKR 30,000.00</strong>
+
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <span class="financial-due">Due PKR 30,000.00</span>
+                                <span class="financial-discount">-PKR 1,000.00</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="traveler-tags">
+                            <span class="manifest-status manifest-status-confirmed">Confirmed</span>
+                        </div>
+                    </td>       
+                    <td>
+                        <div class="d-flex align-items-center justify-content-end">
+                            
+                            <!-- Approval Actions -->
+                            <div class="d-flex align-items-center gap-1 me-3">
+                                <!-- Pending approval -->
+                                <button type="button" class="booking-approval-btn booking-approval-ready">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Approve
+                                </button>
+                            </div>
+                            <div class="table-actions inquiry-action-dropdown">
+                                <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                    <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
+                                </button>
+                                <div class="inquiry-action-menu p-0">
+                                    <div class="d-flex flex-column gap-2 p-2">
+                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                        <i class="bi bi-eye"></i>
+                                        <span>Preview</span>
+                                        </a>
+                                        <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-sliders"></i>
+                                            <span>Add Documents</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-eye"></i>
+                                            <span>Voucher</span>
+                                        </a>
+                                        <a href="#" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
+                                            <i class="bi bi-whatsapp"></i>
+                                            <span>Whatsapp</span>
+                                        </a>
+                                        <a class="inquiry-action-item edit-detail px-2 py-1 justify-content-start" data-bs-toggle="modal" data-bs-target="#transmitverifiedModal">
+                                            <i class="bi bi-envelope"></i>
+                                            <span>Email</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </td>
                 </tr>
