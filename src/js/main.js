@@ -18,6 +18,7 @@ import './star-rating.js';
 import './action-button-dropdown.js';
 import './create-inquiry-popup.js';
 import './quotation-followup.js';
+import './existing-client-selector.js';
 
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
     new bootstrap.Tooltip(element);
@@ -175,3 +176,4 @@ document.addEventListener('show.bs.modal', function () {
         menu.classList.remove('show');
     });
 });
+
