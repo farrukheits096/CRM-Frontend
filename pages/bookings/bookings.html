@@ -14,7 +14,6 @@
                 </span>
                 <h4 class="fw-bold">Bookings</h4>
             </div>
-            <p>Verified Travel Manifest Management</p>
         </div>
     </div>
     <span class="d-flex align-items-center gap-2 border px-3 py-2 calendar-date text-primary bg-white"><i class="bi bi-calendar-date"></i>18 Nov 2026</span>
@@ -126,24 +125,19 @@
                         <option value="Approved">Approved</option>
                     </select>
                 </div>
-                <div class="col-md-2">
-                    <label for="mobileNumber" class="form-label font-12">Vehicle</label>
-
-                    <select class="form-select" id="mobileNumber">
-                        <option value="" selected="">Select Vehicle</option>
-                        <option value="In Progress">All Vehicles</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <label for="inquiryDate" class="form-label font-12">Travel From</label>
-                    <div class="input-icon-wrapper">
-                        <input type="date" class="form-control" id="inquiryDate">
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <label for="inquiryDate" class="form-label font-12">Travel to</label>
-                    <div class="input-icon-wrapper">
-                        <input type="date" class="form-control" id="inquiryDate">
+                <div class="col-md-6">
+                    <label for="mobileNumber" class="form-label font-12">Filter Bookings</label>
+                    <div class="d-flex align-items-center gap-2 w-100">
+                        <button type="button" class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle  dashboard-filter-button">
+                        <img src="/src/assets/images/icons/calendar.svg" alt="Calendar" class="img-fluid">
+                        <div class="topbar-date-picker">
+                            <input type="hidden" id="dashboardDateRange" class="date-range-input flatpickr-input" placeholder="Select date range" readonly="">
+                        </div>
+                        <i class="bi bi-chevron-down small"></i>
+                        </button>
+                        <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2">
+                        <img src="/src/assets/images/icons/filters-icon.svg" alt="Filter Icon" class="img-fluid"> Filter
+                        </button>
                     </div>
                 </div>
             </div>
@@ -161,10 +155,10 @@
         <table class="table service-table booking-table align-middle mb-0">
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Booking Ref</th>
-                    <th>Traveler & Compliance Specs</th>
-                    <th>Financial Value</th>
+                    <th>Services</th>
+                    <th>Supplier</th>
+                    <th>Total Amount</th>
                     <th>Status</th>
                     <th class="text-end">Operational Actions</th>
                 </tr>
@@ -172,7 +166,6 @@
 
             <tbody>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -192,6 +185,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -209,6 +203,10 @@
                     </td>        
                     <td>
                         <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <a href="preview-booking.html" class="btn btn-primary text-white">
+                                <i class="bi bi-eye"></i>
+                                <span>Preview</span>
+                            </a>
                             <!-- Three dots button -->
                             <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
                                 <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
@@ -216,10 +214,6 @@
                             <!-- Dropdown menu -->
                             <div class="inquiry-action-menu p-0">
                                 <div class="d-flex flex-column gap-2 p-2">
-                                    <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                    <i class="bi bi-eye"></i>
-                                    <span>Preview</span>
-                                    </a>
                                     <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                         <i class="bi bi-sliders"></i>
                                         <span>Add Documents</span>
@@ -242,7 +236,6 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -262,6 +255,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -282,6 +276,10 @@
                             
                             <!-- Approval Actions -->
                             <div class="d-flex align-items-center gap-1 me-3">
+                                <a href="preview-booking.html" class="btn btn-primary text-white">
+                                    <i class="bi bi-eye"></i>
+                                    <span>Preview</span>
+                                </a>
                                 <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-pending">
                                     <i class="bi bi-exclamation-triangle-fill"></i>
@@ -295,10 +293,6 @@
                                 </button>
                                 <div class="inquiry-action-menu p-0">
                                     <div class="d-flex flex-column gap-2 p-2">
-                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                        <i class="bi bi-eye"></i>
-                                        <span>Preview</span>
-                                        </a>
                                         <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-sliders"></i>
                                             <span>Add Documents</span>
@@ -323,7 +317,6 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -343,6 +336,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -363,6 +357,10 @@
                             
                             <!-- Approval Actions -->
                             <div class="d-flex align-items-center gap-1 me-3">
+                                <a href="preview-booking.html" class="btn btn-primary text-white">
+                                    <i class="bi bi-eye"></i>
+                                    <span>Preview</span>
+                                </a>
                                 <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-pending">
                                     <i class="bi bi-exclamation-triangle-fill"></i>
@@ -376,10 +374,6 @@
                                 </button>
                                 <div class="inquiry-action-menu p-0">
                                     <div class="d-flex flex-column gap-2 p-2">
-                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                        <i class="bi bi-eye"></i>
-                                        <span>Preview</span>
-                                        </a>
                                         <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-sliders"></i>
                                             <span>Add Documents</span>
@@ -404,7 +398,6 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#15</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -424,6 +417,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -441,6 +435,10 @@
                     </td>        
                     <td>
                         <div class="table-actions inquiry-action-dropdown justify-content-end">
+                            <a href="preview-booking.html" class="btn btn-primary text-white">
+                                <i class="bi bi-eye"></i>
+                                <span>Preview</span>
+                            </a>
                             <!-- Three dots button -->
                             <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
                                 <img src="/src/assets/images/icons/more-button.svg" alt="More dots">
@@ -448,10 +446,6 @@
                             <!-- Dropdown menu -->
                             <div class="inquiry-action-menu p-0">
                                 <div class="d-flex flex-column gap-2 p-2">
-                                    <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                    <i class="bi bi-eye"></i>
-                                    <span>Preview</span>
-                                    </a>
                                     <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                         <i class="bi bi-sliders"></i>
                                         <span>Add Documents</span>
@@ -474,7 +468,6 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -494,6 +487,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -514,6 +508,10 @@
                             
                             <!-- Approval Actions -->
                             <div class="d-flex align-items-center gap-1 me-3">
+                                <a href="preview-booking.html" class="btn btn-primary text-white">
+                                    <i class="bi bi-eye"></i>
+                                    <span>Preview</span>
+                                </a>
                                 <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-ready">
                                     <i class="bi bi-check-circle-fill"></i>
@@ -526,10 +524,6 @@
                                 </button>
                                 <div class="inquiry-action-menu p-0">
                                     <div class="d-flex flex-column gap-2 p-2">
-                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                        <i class="bi bi-eye"></i>
-                                        <span>Preview</span>
-                                        </a>
                                         <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-sliders"></i>
                                             <span>Add Documents</span>
@@ -554,7 +548,6 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><span class="text-body-secondary border p-2 rounded-2 ">#14</span></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             <p class="text-body-secondary fw-semibold m-0">BK-50015</p>
@@ -574,6 +567,7 @@
                             </div>
                         </div>
                     </td>
+                    <td>John Doe</td>
                     <td>
                         <div class="booking-financial d-flex flex-column align-items-start gap-2">
                             <strong class="financial-total">PKR 30,000.00</strong>
@@ -594,6 +588,10 @@
                             
                             <!-- Approval Actions -->
                             <div class="d-flex align-items-center gap-1 me-3">
+                                <a href="preview-booking.html" class="btn btn-primary text-white">
+                                    <i class="bi bi-eye"></i>
+                                    <span>Preview</span>
+                                </a>
                                 <!-- Pending approval -->
                                 <button type="button" class="booking-approval-btn booking-approval-ready">
                                     <i class="bi bi-check-circle-fill"></i>
@@ -606,10 +604,6 @@
                                 </button>
                                 <div class="inquiry-action-menu p-0">
                                     <div class="d-flex flex-column gap-2 p-2">
-                                        <a href="preview-booking.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
-                                        <i class="bi bi-eye"></i>
-                                        <span>Preview</span>
-                                        </a>
                                         <a href="booking-details.html" class="inquiry-action-item edit-detail px-2 py-1 justify-content-start">
                                             <i class="bi bi-sliders"></i>
                                             <span>Add Documents</span>

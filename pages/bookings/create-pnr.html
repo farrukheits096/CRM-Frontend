@@ -1,0 +1,153 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="booking-heading-card d-flex flex-column gap-2">
+    <h4 class="fw-bold m-0">Create PNR</h4>
+</div>
+
+<div class="manual-booking-page">
+<div class="form-section-card mt-3 p-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="d-flex flex-column gap-1">
+                <label for="pnrNumber" class="form-label">
+                    PNR Number <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" id="pnrNumber"
+                    name="pnr_number">
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="d-flex flex-column gap-1">
+                <label for="branch" class="form-label">
+                    Branch <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" id="branch" name="branch">
+                    <option value="head-office" selected>Head Office</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="d-flex flex-column gap-1">
+                <label for="user" class="form-label">
+                    User <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" id="user" name="user">
+                    <option value="super-admin" selected>Super Admin</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+    <!-- Departure Flight Details -->
+    <div class="row g-3 mt-3">
+        <h6 class="mb-3 fs-5 fw-semibold">Departure Flight Details</h6>
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="departureFlightNumber">Flight Number</label>
+                <input type="text" class="form-control" id="departureFlightNumber">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="departureSector">Sector</label>
+                <input type="text" class="form-control" id="departureSector">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="departureDate">Departure Date</label>
+                <input type="date" class="form-control" id="departureDate">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="departureTime">Departure Time</label>
+                <input type="time" class="form-control" id="departureTime">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="arrivalDate">Arrival Date</label>
+                <input type="date" class="form-control" id="arrivalDate">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="arrivalTime">Arrival Time</label>
+                <input type="time" class="form-control" id="arrivalTime">
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+    <!-- Return Flight Details -->
+    <div class="row g-3">
+        <h6 class="mb-3 fs-5 fw-semibold">Return Flight Details</h6>
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnFlightNumber">Flight Number</label>
+                <input type="text" class="form-control" id="returnFlightNumber">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnSector">Sector</label>
+                <input type="text" class="form-control" id="returnSector">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnDepartureDate">Departure Date</label>
+                <input type="date" class="form-control" id="returnDepartureDate">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnDepartureTime">Departure Time</label>
+                <input type="time" class="form-control" id="returnDepartureTime">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnArrivalDate">Arrival Date</label>
+                <input type="date" class="form-control" id="returnArrivalDate">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex flex-column gap-1">
+                <label for="returnArrivalTime">Arrival Time</label>
+                <input type="time" class="form-control" id="returnArrivalTime">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Form Actions -->
+    <div class="d-flex mt-3 gap-2">
+        <button type="submit" class="btn btn-primary btn-xl px-3 text-white">
+            Create PNR
+        </button>
+
+        <button type="reset" class="btn btn-secondary btn-xl px-3">
+            Cancel
+        </button>
+    </div>
+
+</div>
+</div>
+
+{{/layout}}

@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Customer form inputs
     const firstNameInput = document.getElementById('existingClientFirstname');
-    const lastNameInput = document.getElementById('existingClientLastname');
     const phoneInput = document.getElementById('existingClientPhone');
     const whatsappInput = document.getElementById('existingClientWhatsapp');
     const emailInput = document.getElementById('existingClientEmail');
@@ -95,7 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Populate customer form fields
             firstNameInput.value = firstName;
-            lastNameInput.value = lastName;
             phoneInput.value = customer.phone || '';
             whatsappInput.value = customer.phone || '';
             emailInput.value = customer.email || '';

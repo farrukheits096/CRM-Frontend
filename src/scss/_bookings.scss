@@ -560,7 +560,7 @@
         padding: 8px 13px;
         border: 1px solid transparent;
         border-radius: 30px;
-        font-size: 11px;
+        font-size: 14px;
         font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
@@ -2246,5 +2246,78 @@
 
     .selected-client-change {
         width: 100%;
+    }
+}
+
+
+.flight-sector-table-wrapper {
+    overflow: hidden;
+    background: #fff;
+
+    .flight-sector-table {
+        min-width: 1150px;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        th {
+            padding: 9px 11px;
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 1px solid #DFE7F0;
+        }
+
+        td {
+            padding: 5px 7px;
+            border-bottom: 1px solid #EDF1F6;
+            background: #fff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .form-control,
+        .form-select {
+            height: 35px;
+            min-width: 100px;
+            padding: 5px 9px;
+            border: 1px solid #CBD5E1;
+            border-radius: 5px;
+            color: #334155;
+            font-size: 12px;
+            box-shadow: none;
+
+            &:focus {
+                border-color: #13A9E8;
+                box-shadow: 0 0 0 2px rgba(19, 169, 232, .1);
+            }
+        }
+
+        input[type="date"],
+        input[type="time"] {
+            min-width: 125px;
+        }
+    }
+
+    .flight-row-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid #FCA5A5;
+        border-radius: 5px;
+        background: #FEF2F2;
+        color: #EF4444;
+        font-size: 11px;
+        transition: .2s ease;
+
+        &:hover {
+            background: #EF4444;
+            color: #fff;
+        }
     }
 }

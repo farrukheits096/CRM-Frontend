@@ -92,19 +92,11 @@
 
                                     <div class="col-md-6">
                                         <label for="customerFirstName" class="form-label">
-                                            First Name <span class="text-danger">*</span>
+                                            Customer Name <span class="text-danger">*</span>
                                         </label>
                                         <div class="input-group">
                                             <span class="input-group-text"><i class="bi bi-person"></i></span>
                                             <input type="text" class="form-control" id="customerFirstName" placeholder="e.g. John">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label for="customerLastName" class="form-label">Last Name</label>
-                                        <div class="input-group">
-                                            <span class="input-group-text"><i class="bi bi-person"></i></span>
-                                            <input type="text" class="form-control" id="customerLastName" placeholder="e.g. Doe">
                                         </div>
                                     </div>
 
@@ -121,7 +113,7 @@
                                     <div class="col-md-6">
                                         <label for="customerWhatsapp" class="form-label">WhatsApp Number</label>
                                         <div class="input-group">
-                                            <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
+                                            <span class="input-group-text"><i class="bi bi-whatsapp"></i></span>
                                             <input type="tel" class="form-control" id="customerWhatsapp" placeholder="+92 300 1234567">
                                         </div>
                                     </div>
@@ -262,7 +254,7 @@
 
                                             <div class="col-md-6">
                                                 <label for="existingClientFirstname" class="form-label">
-                                                    First name <span class="text-danger">*</span>
+                                                    Customer name <span class="text-danger">*</span>
                                                 </label>
 
                                                 <div class="input-group">
@@ -271,20 +263,6 @@
                                                     </span>
                                                     <input type="text" class="form-control" placeholder="John Doe"
                                                         id="existingClientFirstname">
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-6">
-                                                <label for="existingClientLastname" class="form-label">
-                                                    Last name <span class="text-danger">*</span>
-                                                </label>
-
-                                                <div class="input-group">
-                                                    <span class="input-group-text">
-                                                        <i class="bi bi-person"></i>
-                                                    </span>
-                                                    <input type="text" class="form-control" placeholder="John Doe"
-                                                        id="existingClientLastname">
                                                 </div>
                                             </div>
 
@@ -551,13 +529,19 @@
                                         </div>
         
                                         <!-- Scan Button -->
-                                        <button type="button" class="btn passenger-scan-btn bg-primary w-100 mb-4">
-                                            <i class="bi bi-arrow-repeat me-1"></i>
-                                            Scan Passport &amp; Auto-fill
-                                        </button>
+                                        <div class="d-flex flex-column gap-2">
+                                            <button type="button" class="btn passenger-scan-btn bg-primary w-100">
+                                                <i class="bi bi-arrow-repeat me-1"></i>
+                                                Scan Passport &amp; Auto-fill
+                                            </button>
+                                            <button type="button" class="btn passenger-scan-btn text-primary btn-outline-primary w-100">
+                                                <i class="bi bi-plus-circle me-1"></i>
+                                                Add More documents
+                                            </button>
+                                        </div>
         
                                         <!-- Profile and CNIC Uploads -->
-                                        <div class="row g-3">
+                                        <div class="row g-3 mt-3">
         
                                             <div class="col-12 col-md-6 col-xl-4">
                                                 <label class="form-label">Profile Image <span class="text-danger">*</span></label>
@@ -642,8 +626,7 @@
                     <div class="form-section-body">
 
                         <!-- Add Service -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-9">
+                            <!-- <div class="col-md-9">
                                 <select class="form-select" id="addTravelService">
                                     <option value="" selected>-- Choose a Service to Add --</option>
                                     <option value="hotel">Hotel Accommodation</option>
@@ -652,14 +635,13 @@
                                     <option value="visa">Visa</option>
                                     <option value="tour">Tour &amp; Ziyarat</option>
                                 </select>
-                            </div>
+                            </div> -->
 
-                            <div class="col-md-3">
-                                <button type="button" class="btn btn-primary w-100 btn-lg text-white">
+                            <div class="d-flex align-items-center justify-content-end">
+                                <button type="button" class="btn btn-primary mb-3 btn-lg text-white">
                                     <i class="bi bi-plus-circle me-1"></i> Add Service
                                 </button>
                             </div>
-                        </div>
 
                         <!-- Services Table -->
                         <div class="table-responsive manual-services-table">
@@ -722,6 +704,190 @@
                                 </div>
                             </div>
                         </div>
+
+                    </div>
+                </div>
+
+                <!-- Attached Travel Services -->
+                <div class="form-section-card mt-3">
+
+                    <div class="form-section-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="manual-booking-icon d-flex align-items-center justify-content-center rounded-2 text-primary">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Flight Details</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-body">
+
+                            <div class="d-flex align-items-end justify-content-start gap-2">
+                                <div class="d-flex flex-column">
+                                    <label for="pnr">PNR</label>
+                                    <input type="text" class="form-control" id="pnr" style="height: 38px;">
+                                </div>
+                                <a href="create-pnr.html" type="button" class="btn btn-primary btn-lg text-white">
+                                    <i class="bi bi-plus-circle me-1"></i> Create PNR
+                                </a>
+                            </div>
+
+                            <div class="flight-sector-table-wrapper mt-3">
+                                <div class="table-responsive">
+                                    <table class="table flight-sector-table align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Flight #</th>
+                                                <th>Sector</th>
+                                                <th>Dept. Date</th>
+                                                <th>Dept. Time</th>
+                                                <th>Arrival Date</th>
+                                                <th>Arrival Time</th>
+                                                <th class="text-center">Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <!-- Departure -->
+                                            <tr>
+                                                <td>
+                                                    <select class="form-select">
+                                                        <option selected>Departure</option>
+                                                        <option>Return</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="flight-row-delete"
+                                                            aria-label="Delete departure row">
+                                                        <i class="bi bi-trash3"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                            <!-- Return -->
+                                            <tr>
+                                                <td>
+                                                    <select class="form-select">
+                                                        <option>Departure</option>
+                                                        <option selected>Return</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="flight-row-delete"
+                                                            aria-label="Delete return row">
+                                                        <i class="bi bi-trash3"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="flight-sector-table mt-3">
+                                <div class="row g-2"> 
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-rate">Sale Rate</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-currency">Sale Currency</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency</option>
+                                                <option>SAR</option>
+                                                <option>PKR</option>
+                                                <option>AED</option>
+                                                <option>BHD</option>
+                                                <option>GBP</option>
+                                                <option>OMR</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="currency-ticket">Currency Ticket</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency Ticket</option>
+                                                <option>Local</option>
+                                                <option>Foreign</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-rate">Purchase Rate</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-currency">Purchase Currency</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency</option>
+                                                <option>SAR</option>
+                                                <option>PKR</option>
+                                                <option>AED</option>
+                                                <option>BHD</option>
+                                                <option>GBP</option>
+                                                <option>OMR</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="flight-nights">Flight Nights</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex mt-3 gap-2">
+                                    <button class="btn btn-primary rounded-5 btn-xl px-3 text-white">Submit</button>
+                                    <button class="btn btn-outline-danger rounded-5 btn-xl px-3">Reset</button>
+                                </div>
+                            </div>
+
 
                     </div>
                 </div>
