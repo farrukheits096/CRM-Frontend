@@ -22,7 +22,7 @@
     </select>
     <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0" data-bs-toggle="modal"
         data-bs-target="#createInquiryModal">
-        <i class="bi bi-plus"></i> Export Report
+        <i class="bi bi-plus"></i> Create New Inquiry
     </button>
   </div>
 </div>
@@ -31,124 +31,6 @@
 
 <!-- Inquiry Form -->
 <div class="inquiry-tabs-wrapper p-4 rounded-2 border">
-    <ul class="nav nav-tabs inquiry-tabs d-flex d-lg-inline-flex" id="inquiryTabs" role="tablist">
-        <!-- Inquiry Add & Detail -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="inquiry-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#inquiry-content"
-                type="button"
-                role="tab"
-                aria-controls="inquiry-content"
-                aria-selected="true"
-            >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6.75 16.5H11.25C15 16.5 16.5 15 16.5 11.25V6.75C16.5 3 15 1.5 11.25 1.5H6.75C3 1.5 1.5 3 1.5 6.75V11.25C1.5 15 3 16.5 6.75 16.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M11.8125 6.75H6.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M11.8125 11.25H6.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Inquiries</span>
-            </button>
-        </li>
-        <!-- Service Detail -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="service-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#service-content"
-                type="button"
-                role="tab"
-                aria-controls="service-content"
-                aria-selected="false"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2.3775 5.58008L8.99999 9.41257L15.5775 5.60255" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M9 16.2068V9.4043" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M16.2075 9.62253V6.8775C16.2075 5.8425 15.465 4.58252 14.5575 4.08002L10.5525 1.86C9.69747 1.38 8.30246 1.38 7.44746 1.86L3.44247 4.08002C2.53497 4.58252 1.79248 5.8425 1.79248 6.8775V11.1225C1.79248 12.1575 2.53497 13.4175 3.44247 13.92L7.44746 16.14C7.87496 16.38 8.43747 16.5 8.99997 16.5C9.56247 16.5 10.125 16.38 10.5525 16.14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M16.8 13.65C16.8 14.9755 15.7255 16.05 14.4 16.05C13.0745 16.05 12 14.9755 12 13.65C12 12.3245 13.0745 11.25 14.4 11.25C15.7255 11.25 16.8 12.3245 16.8 13.65Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M17.25 16.5L16.5 15.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                </svg>
-
-                <span>Service Detail</span>
-            </button>
-        </li>
-        <!-- Qualification -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="qualification-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#qualification-content"
-                type="button"
-                role="tab"
-                aria-controls="qualification-content"
-                aria-selected="false"
-            >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2.625 13.5V5.25C2.625 2.25 3.375 1.5 6.375 1.5H11.625C14.625 1.5 15.375 2.25 15.375 5.25V12.75C15.375 12.855 15.375 12.96 15.3675 13.065" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M4.7625 11.25H15.375V13.875C15.375 15.3225 14.1975 16.5 12.75 16.5H5.25C3.8025 16.5 2.625 15.3225 2.625 13.875V13.3875C2.625 12.21 3.585 11.25 4.7625 11.25Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M6 5.25H12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M6 7.875H9.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            </svg>
-
-
-                <span>Qualification</span>
-            </button>
-        </li>
-        <!-- Documents -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="documents-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#documents-content"
-                type="button"
-                role="tab"
-                aria-controls="documents-content"
-                aria-selected="false"
-            >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15.75 5.25V12.75C15.75 15 14.625 16.5 12 16.5H6C3.375 16.5 2.25 15 2.25 12.75V5.25C2.25 3 3.375 1.5 6 1.5H12C14.625 1.5 15.75 3 15.75 5.25Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M10.875 3.375V4.875C10.875 5.7 11.55 6.375 12.375 6.375H13.875" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M6 9.75H9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            <path d="M6 12.75H12" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-            </svg>
-
-
-                <span>Documents</span>
-            </button>
-        </li>
-        <!-- Timelines -->
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="timelines-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#timelines-content"
-                type="button"
-                role="tab"
-                aria-controls="timelines-content"
-                aria-selected="false"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 1.5V3.75" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M12 1.5V3.75" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M2.625 6.81836H15.375" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M16.5 14.25C16.5 14.8125 16.3425 15.345 16.065 15.795C15.5475 16.665 14.595 17.25 13.5 17.25C12.7425 17.25 12.0525 16.9725 11.5275 16.5C11.295 16.305 11.0925 16.065 10.935 15.795C10.6575 15.345 10.5 14.8125 10.5 14.25C10.5 12.5925 11.8425 11.25 13.5 11.25C14.4 11.25 15.2025 11.6475 15.75 12.27C16.215 12.8025 16.5 13.4925 16.5 14.25Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M12.33 14.2506L13.0725 14.9931L14.67 13.5156" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M15.75 6.375V12.27C15.2025 11.6475 14.4 11.25 13.5 11.25C11.8425 11.25 10.5 12.5925 10.5 14.25C10.5 14.8125 10.6575 15.345 10.935 15.795C11.0925 16.065 11.295 16.305 11.5275 16.5H6C3.375 16.5 2.25 15 2.25 12.75V6.375C2.25 4.125 3.375 2.625 6 2.625H12C14.625 2.625 15.75 4.125 15.75 6.375Z" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M8.99661 10.2754H9.00335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M6.22073 10.2754H6.22747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                <path d="M6.22073 12.5254H6.22747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                </svg>
-
-                <span>Timelines</span>
-            </button>
-        </li>
-    </ul>
     <!-- Tab Contents -->
     <div class="tab-content inquiry-tab-content" id="inquiryTabContent">
         <div
@@ -158,17 +40,14 @@
             aria-labelledby="inquiry-tab"
             tabindex="0"
         >   
-        <div class="row my-4">
-            <div class="col-12 col-lg-3">
-                <div class="d-flex align-items-center gap-2 justify-content-between">
-                    <form class="topbar-search w-100" role="search">
-                        <img src="/src/assets/images/icons/search-icon.svg" alt="Search Icon" class="img-fluid">
-                        <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
-                    </form>
-                    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
-                        Search
-                    </button>
-                </div>
+            <div class="d-flex align-items-center gap-2 justify-content-start">
+                <form class="topbar-search" role="search">
+                    <img src="/src/assets/images/icons/search-icon.svg" alt="Search Icon" class="img-fluid">
+                    <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
+                </form>
+                <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
+                    Search
+                </button>
             </div>
             <div class="table-responsive service-table-wrapper mt-3">
                 <table class="table service-table align-middle mb-0">
@@ -231,10 +110,10 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <a href="edit-inquiry.html" type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
-                                    </button>
+                                    </a>
                                     <div class="dropdown-divider m-0"></div>
                                     <!-- Pipeline Phase -->
                                     <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
@@ -308,10 +187,10 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <a href="edit-inquiry.html" type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
-                                    </button>
+                                    </a>
                                     <div class="dropdown-divider m-0"></div>
                                     <!-- Pipeline Phase -->
                                     <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
@@ -385,10 +264,10 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <a href="edit-inquiry.html" type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
-                                    </button>
+                                    </a>
                                     <div class="dropdown-divider m-0"></div>
                                     <!-- Pipeline Phase -->
                                     <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
@@ -462,10 +341,10 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <a href="edit-inquiry.html" type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
-                                    </button>
+                                    </a>
                                     <div class="dropdown-divider m-0"></div>
                                     <!-- Pipeline Phase -->
                                     <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
@@ -539,10 +418,10 @@
                                 <!-- Dropdown menu -->
                                 <div class="inquiry-action-menu p-0">
                                     <!-- Edit Detail -->
-                                    <button type="button" data-bs-toggle="modal" data-bs-target="#editInquiryModal" class="inquiry-action-item edit-detail p-3 justify-content-start">
+                                    <a href="edit-inquiry.html" type="button" class="inquiry-action-item edit-detail p-3 justify-content-start">
                                         <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
                                         <span>Edit Detail</span>
-                                    </button>
+                                    </a>
                                     <div class="dropdown-divider m-0"></div>
                                     <!-- Pipeline Phase -->
                                     <div class="pipeline-section d-flex flex-column gap-3 justify-content-start align-items-start">
@@ -651,567 +530,6 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
-        </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="service-content"
-            role="tabpanel"
-            aria-labelledby="service-tab"
-            tabindex="0"
-        >
-            <div class="row my-4">
-                <div class="col-12 col-lg-3">
-                    <div class="d-flex align-items-center gap-2 justify-content-between">
-                        <form class="topbar-search w-100" role="search">
-                            <img src="/src/assets/images/icons/search-icon.svg" alt="Search Icon" class="img-fluid">
-                            <input type="search" class="form-control bg-white" placeholder="Search..." aria-label="Search">
-                        </form>
-                        <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 flex-shrink-0">
-                            <img src="/src/assets/images/icons/filters-icon.svg" alt="Export Icon" class="img-fluid"> Filters
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="table-responsive service-table-wrapper">
-                <table class="table service-table align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th class="checkbox-column">
-                                <input type="checkbox" class="form-check-input">
-                            </th>
-                            <th>S.NO</th>
-                            <th>Service Name</th>
-                            <th>Category</th>
-                            <th>Departure</th>
-                            <th>Duration</th>
-                            <th>Traveler's</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>
-                                <input type="checkbox" class="form-check-input">
-                            </td>
-                            <td>01</td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Umrah Package</span>
-                                    <small>Economy</small>
-                                </div>
-                            </td>
-
-                            <td>
-                                <span class="category-badge category-badge--umrah">
-                                    Umrah
-                                </span>
-                            </td>
-
-                            <td>19-03-2026</td>
-                            <td>10 Days</td>
-                            <td>2 Adults</td>
-
-                            <td>
-                                <span class="status-badge">
-                                    <span></span>
-                                    Requested
-                                </span>
-                            </td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <input type="checkbox" class="form-check-input">
-                            </td>
-                            <td>02</td>
-
-                            <td>
-                                <div class="service-name d-flex flex-column gap-1">
-                                    <span>Return Air Ticket</span>
-                                    <small>LET - JED</small>
-                                </div>
-                            </td>
-
-                            <td>
-                                <span class="category-badge category-badge--ticket">
-                                    Air Ticket
-                                </span>
-                            </td>
-
-                            <td>150</td>
-                            <td>$650.00</td>
-                            <td>2 Adults</td>
-
-                            <td>
-                                <span class="status-badge">
-                                    <span></span>
-                                    Requested
-                                </span>
-                            </td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button type="button" aria-label="Edit service">
-                                        <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit">
-                                    </button>
-                                    <button type="button" aria-label="Delete service">
-                                        <img src="/src/assets/images/icons/trash.svg" alt="Delete">
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="qualification-content"
-            role="tabpanel"
-            aria-labelledby="qualification-tab"
-            tabindex="0"
-        >
-            <h6 class="inquiry-form__title">Add Information</h6>
-                <div class="inquiry-form">
-                    <form action="#" method="POST">
-                        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
-                            <!-- Purpose of Travel -->
-                            <div class="col">
-                                <label for="travel_purpose" class="form-label">Purpose of Travel</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="travel_purpose"
-                                    value="INQ#10045"
-                                    placeholder="Umrah Package"
-                                >
-                            </div>
-
-                            <!-- Travel date( From ) -->
-                            <div class="col">
-                                <label for="travel_date_from" class="form-label">Travel date( From )</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="travel_date_from"
-                                    >
-                                </div>
-                            </div>
-
-                            <!-- Travel date( To ) -->
-                            <div class="col">
-                                <label for="travel_date_to" class="form-label">Travel date( To )</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="travel_date_to"
-                                    >
-                                </div>
-                            </div>
-
-                            <!-- NO of . Travels -->
-                            <div class="col">
-                                <label for="no_of_travels" class="form-label">NO of . Travels</label>
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    id="no_of_travels"
-                                    value="05"
-                                >
-                            </div>
-
-                            <!-- Budget (PKR) -->
-                            <div class="col">
-                                <label for="budget" class="form-label">Budget (PKR)</label>
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    id="budget"
-                                    value="1200000"
-                                >
-                            </div>
-                        </div>
-                        <div class="row g-3 mt-2">
-                            <!-- Preferred Destination -->
-                            <div class="col-md-6">
-                                <label for="preffered_destination" class="form-label">Preferred Destination</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="preffered_destination"
-                                    value="Makkah - Madinah - Jaddah"
-                                >
-                            </div>
-                            <!-- Preferred Class -->
-                            <div class="col-md-6">
-                                <label for="preffered_class" class="form-label">Preferred Class</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="preffered_class"
-                                    value="Economy"
-                                >
-                            </div>
-                            <!-- Special Requirements -->
-                            <div class="col-md-12">
-                                <label for="special_requirements" class="form-label">Special Requirements</label>
-                                <textarea
-                                    class="form-control"
-                                    id="special_requirements"
-                                    placeholder="Enter a description..."
-                                ></textarea>
-                            </div>
-                            <!-- Decision Maker -->
-                            <div class="col-md-4">
-                                <label for="decision_maker" class="form-label">Decision Maker</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="decision_maker"
-                                        value="Fazal Manan"
-                                    >
-                                </div>
-                            </div>
-                            <!-- Decision Timeline -->
-                            <div class="col-md-4">
-                                <label for="decision_timeline" class="form-label">Decision Timeline</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="decision_timeline"
-                                        value="Within 2 Weeks"
-                                    >
-                                </div>
-                            </div>
-                            <!-- Expected Booking Date -->
-                            <div class="col-md-4">
-                                <label for="expected_booking_date" class="form-label">Expected Booking Date</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="expected_booking_date"
-                                    >
-                                </div>
-                            </div>
-                            <!-- How do the customer Hear About -->
-                            <div class="col-md-6">
-                                <label for="decision_timeline" class="form-label">How do the customer Hear About</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="decision_timeline"
-                                        value="WhatsApp / Social media"
-                                    >
-                                </div>
-                            </div>
-                            <!-- Competitors Considered ( Optional ) -->
-                            <div class="col-md-6">
-                                <label for="decision_timeline" class="form-label">Competitors Considered ( Optional )</label>
-                                <div class="input-icon-wrapper">
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="decision_timeline"
-                                        value="Kumail Travels , Alhijaz Travels"
-                                    >
-                                </div>
-                            </div>
-                            <!-- Customer Priority -->
-                            <div class="col-md-6">
-                                <label for="Customer Priority" class="form-label">Customer Priority</label>
-                                <div class="priority-options d-flex align-items-center gap-4 mt-3">
-                                    <div class="form-check">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="priority"
-                                            id="priorityLow"
-                                            value="low"
-                                        >
-                                        <label class="form-check-label" for="priorityLow">
-                                            Low
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="priority"
-                                            id="priorityMedium"
-                                            value="medium"
-                                            checked
-                                        >
-                                        <label class="form-check-label" for="priorityMedium">
-                                            Medium
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="priority"
-                                            id="priorityHigh"
-                                            value="high"
-                                        >
-                                        <label class="form-check-label" for="priorityHigh">
-                                            High
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Rating to Booking -->
-                            <div class="col-md-6">
-                                <label for="decision_timeline" class="form-label">Rating to Booking</label>
-                                <div class="rating-wrapper">
-                                    <div class="star-rating" id="starRating">
-                                        <button type="button" class="star active" data-rating="1">
-                                            <i class="bi bi-star-fill"></i>
-                                        </button>
-                                        <button type="button" class="star active" data-rating="2">
-                                            <i class="bi bi-star-fill"></i>
-                                        </button>
-                                        <button type="button" class="star active" data-rating="3">
-                                            <i class="bi bi-star-fill"></i>
-                                        </button>
-                                        <button type="button" class="star" data-rating="4">
-                                            <i class="bi bi-star"></i>
-                                        </button>
-                                        <button type="button" class="star" data-rating="5">
-                                            <i class="bi bi-star"></i>
-                                        </button>
-                                    </div>
-                                    <span class="rating-label" id="ratingLabel">Medium</span>
-                                    <input type="hidden" name="rating" id="ratingValue" value="3">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Form Buttons -->
-                        <div class="d-flex align-items-center gap-2 inquiry-form__actions mt-4">
-                            <button type="button" class="btn btn-outline-secondary">
-                                Cancel
-                            </button>
-                            <button type="submit" class="btn btn-primary">
-                                Mark as Qualified
-                            </button>
-                        </div>
-                    </form>
-                </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="documents-content"
-            role="tabpanel"
-            aria-labelledby="documents-tab"
-            tabindex="0"
-        >
-            <h6 class="inquiry-form__title">Extracted Information</h6>
-            <div class="row g-3">
-                <div class="col-md-8">
-                    <div class="inquiry-form">
-                        <form action="#" method="POST">
-                            <div class="row g-3">
-                                <div class="col-12 col-md-6">
-                                    <label for="full_name_documents" class="form-label">Full Name</label>
-                                    <input type="text" class="form-control" id="full_name_documents" value="Ahmed Ali Khan">
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="country_documents" class="form-label">Country</label>
-                                    <select class="form-select" id="country_documents">
-                                        <option value="" selected="">Pakistan</option>
-                                        <option value="individual">India</option>
-                                        <option value="corporate">Bangladesh</option>
-                                        <option value="corporate">Sri lanka</option>
-                                        <option value="corporate">Malaysia</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="mobileNumber" class="form-label">Mobile Number</label>
-                                    <div class="input-group phone-input">
-                                        <button class="btn phone-input__country" type="button" aria-label="Country code: Pakistan">
-                                            <span>🇵🇰</span>
-                                            <i class="bi bi-chevron-down"></i>
-                                        </button>
-                                        <input type="tel" class="form-control" id="mobileNumber" value="12345678">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="date_of_birth" class="form-label">Date Of Birth</label>
-                                    <div class="input-icon-wrapper">
-                                        <input type="date" class="form-control" id="date_of_birth">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="expiry_date" class="form-label">Expiry Date</label>
-                                    <div class="input-icon-wrapper">
-                                        <input type="date" class="form-control" id="expiry_date">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="gender" class="form-label">Gender</label>
-                                    <select class="form-select" id="gender">
-                                        <option value="" selected="">Select</option>
-                                        <option value="">Male</option>
-                                        <option value="">Female</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="full_name_documents" class="form-label">Issuing Authority</label>
-                                    <input type="text" class="form-control" id="full_name_documents" placeholder="Enter here">
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="issue_date" class="form-label">Issue Date</label>
-                                    <div class="input-icon-wrapper">
-                                        <input type="date" class="form-control" id="issue_date">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="document_tab_city" class="form-label">City</label>
-                                    <input type="text" class="form-control" id="document_tab_city" value="Lahore">
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    <label for="passport_number" class="form-label">Passport Number</label>
-                                    <input type="text" class="form-control" id="passport_number" value="AB123456">
-                                </div>
-                                <div class="col-12">
-                                    <div class="d-flex align-items-center gap-2 inquiry-form__actions">
-                                        <button type="button" class="btn btn-outline-secondary">
-                                            Cancel
-                                        </button>
-                                        <button type="submit" class="btn btn-primary">
-                                            Confirm
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="drag-and-drop d-flex align-items-center justify-content-center p-4">
-                        <div class="d-flex flex-column gap-2 text-center">
-                            <div class="drag-and-drop-icon d-flex align-items-center justify-content-center mx-auto">
-                                <img src="/src/assets/images/icons/drag-and-drop.svg"
-                                    alt="Drag and drop"
-                                    class="img-fluid">
-                            </div>
-                            <h6 class="m-0 fs-6">
-                                Drag & Drop Passport or
-                                <label for="passportUpload"
-                                    class="btn btn-primary bg-transparent p-0 border-0 text-primary fw-bold fs-6">
-                                    Choose file
-                                </label>
-                                to upload
-                                <input
-                                    type="file"
-                                    id="passportUpload"
-                                    name="passport"
-                                    class="visually-hidden"
-                                    accept=".pdf,.xlsx,.jpeg,.jpg,.png"
-                                >
-                            </h6>
-                            <small class="text-secondary">
-                                PDF, XLSX, JPEG, PNG (Maximum size: 5MB)
-                            </small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div
-            class="tab-pane fade"
-            id="timelines-content"
-            role="tabpanel"
-            aria-labelledby="timelines-tab"
-            tabindex="0"
-        >
-            <h6 class="inquiry-form__title">10/10/2026</h6>
-            <div class="activity-timeline">
-                <div class="activity-item">
-                    <div class="activity-item__icon">
-                        <i class="bi bi-telephone"></i>
-                    </div>
-                    <div class="activity-item__content">
-                        <div class="activity-item__header">
-                            <h6>Inquiry created via WhatsApp</h6>
-                        </div>
-
-                        <p>
-                            is simply dummy text of the printing and
-                            typesetting industry
-                        </p>
-
-                        <div class="activity-item__author">
-                            Added By <a href="#">Ali khan</a>
-                        </div>
-                    </div>
-                    <span>12:00PM</span>
-                </div>
-                <div class="activity-item">
-                    <div class="activity-item__icon">
-                        <i class="bi bi-file-earmark-text"></i>
-                    </div>
-                    <div class="activity-item__content">
-                        <div class="activity-item__header">
-                            <h6>Service detail added</h6>
-                        </div>
-                        <p>
-                            is simply dummy text of the printing and
-                            typesetting industry
-                        </p>
-                        <div class="activity-item__author">
-                            Added By <a href="#">Ali khan</a>
-                        </div>
-                    </div>
-                    <span>11:45AM</span>
-                </div>
-                <div class="activity-item">
-                    <div class="activity-item__icon">
-                        <i class="bi bi-file-earmark-arrow-up"></i>
-                    </div>
-                    <div class="activity-item__content">
-                        <div class="activity-item__header">
-                            <h6>Document Uploaded</h6>
-                        </div>
-
-                        <p>
-                            is simply dummy text of the printing and
-                            typesetting industry
-                        </p>
-
-                        <div class="activity-item__author">
-                            Added By <a href="#">Ali khan</a>
-                        </div>
-                    </div>
-                    <span>10:09AM</span>
-                </div>
             </div>
         </div>
 

@@ -1,0 +1,342 @@
+{{#> layout title="New Tour Booking" }}
+
+<!-- Page Header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+    <h3 class="page-title mb-1">New Tour Booking</h3>
+    <span class="badge bg-primary-subtle text-primary">Draft</span>
+</div>
+
+<form action="#" method="POST">
+
+    <div class="row g-3">
+
+        <!-- Booking Information -->
+        <div class="col-12">
+            <div class="form-section-card">
+
+                <div class="form-section-header d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle text-primary"></i>
+                    Booking Information
+                </div>
+
+                <div class="form-section-body">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6 col-xl">
+                            <label for="invoiceType" class="form-label">
+                                Invoice Type <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="invoiceType" name="invoice_type" required>
+                                <option value="tour" selected>TI - Tour Invoice</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl">
+                            <label for="invoiceNumber" class="form-label">Invoice #</label>
+                            <input type="text" class="form-control"
+                                id="invoiceNumber" name="invoice_number" value="3" readonly>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl">
+                            <label for="invoiceDate" class="form-label">
+                                Invoice Date <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control"
+                                id="invoiceDate" name="invoice_date"
+                                value="2026-12-03" required>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl">
+                            <label for="dueDate" class="form-label">Due Date</label>
+                            <input type="date" class="form-control"
+                                id="dueDate" name="due_date" value="2026-12-03">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl">
+                            <label for="party" class="form-label">
+                                Customer / Party <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="party" name="party_id" required>
+                                <option value="" selected>
+                                    Search customer by name, phone or ID...
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <label for="salesman" class="form-label">
+                                Salesman <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="salesman" name="salesman_id" required>
+                                <option value="" selected>-- Select --</option>
+                                <option value="1">Asim</option>
+                                <option value="2">Anas</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-2">
+                            <label for="source" class="form-label">Source</label>
+                            <input type="text" class="form-control"
+                                id="source" name="source" placeholder="e.g. Walk-in">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour Details / Passengers -->
+        <div class="col-12">
+            <div class="form-section-card">
+
+                <div class="form-section-header d-flex align-items-center gap-2">
+                    <i class="bi bi-list-ul text-primary"></i>
+                    Tour Details / Passengers
+                </div>
+
+                <div class="form-section-body">
+
+                    <div class="table-responsive service-table-wrapper">
+                        <table class="table service-table align-middle mb-0 invoice-items-table">
+
+                            <thead>
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="form-check-input">
+                                    </th>
+                                    <th>Item / Supplier</th>
+                                    <th>Leader Name / Contact</th>
+                                    <th>Dep. Date / Pick Point</th>
+                                    <th>Qty / Ref No</th>
+                                    <th>Fare (Per Pax)</th>
+                                    <th>Total Fare</th>
+                                    <th>VAT % / Amt</th>
+                                    <th>Service</th>
+                                    <th>Total (Customer Pays)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" class="form-check-input">
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <select class="form-select">
+                                                <option selected>-- Select Item --</option>
+                                                <option>Hotel</option>
+                                                <option>Transport</option>
+                                                <option>Ticket Booking</option>
+                                                <option>Visa</option>
+                                                <option>Ziyarat</option>
+                                            </select>
+
+                                            <select class="form-select">
+                                                <option selected>-- Select Supplier --</option>
+                                            </select>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <input type="text" class="form-control"
+                                                placeholder="Pax Name">
+                                            <input type="text" class="form-control"
+                                                placeholder="Contact No">
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <input type="date" class="form-control">
+                                            <input type="text" class="form-control"
+                                                placeholder="Pick Point">
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <input type="number" class="form-control text-center"
+                                                value="1" min="1">
+                                            <input type="text" class="form-control"
+                                                placeholder="Ref No">
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control"
+                                            placeholder="0.00" step="0.01">
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control"
+                                            placeholder="0.00" readonly>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <input type="number" class="form-control"
+                                                placeholder="%">
+                                            <input type="number" class="form-control"
+                                                placeholder="0.00" readonly>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control"
+                                            placeholder="0.00">
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control"
+                                            placeholder="Enter total">
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <!-- Table Actions -->
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <button type="button" class="btn btn-primary text-white btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Add Row
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash me-1"></i>
+                            Delete Selected
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes and Summary -->
+        <div class="col-12">
+            <div class="row g-3">
+
+                <!-- Notes -->
+                <div class="col-12 col-lg-6">
+                    <div class="form-section-card h-100">
+
+                        <div class="form-section-header d-flex align-items-center gap-2">
+                            <i class="bi bi-journal-text text-primary"></i>
+                            Notes
+                        </div>
+
+                        <div class="form-section-body">
+                            <textarea class="form-control" id="bookingNotes"
+                                name="notes" rows="5"
+                                placeholder="Any additional notes..."></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="col-12 col-lg-6">
+                    <div class="form-section-card h-100">
+
+                        <div class="form-section-header d-flex align-items-center gap-2">
+                            <i class="bi bi-calculator text-primary"></i>
+                            Summary
+                        </div>
+
+                        <div class="form-section-body">
+
+                            <div class= rounded-2 p-3">
+
+                                <!-- Subtotal -->
+                                <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+                                    <span>Subtotal</span>
+                                    <strong>0.00 ₮</strong>
+                                </div>
+
+                                <!-- Bank Charges -->
+                                <div class="mb-3">
+                                    <label class="form-label">Bank Charges</label>
+
+                                    <div class="row g-2">
+
+                                        <div class="col-12 col-md-4">
+                                            <select class="form-select" name="bank_charge_type">
+                                                <option value="provider" selected>Provider</option>
+                                                <option value="percentage">Percentage</option>
+                                                <option value="fixed">Fixed</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-6 col-md-4">
+                                            <div class="input-group">
+                                                <input type="number" class="form-control"
+                                                    name="bank_charge_percentage" value="0">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6 col-md-4">
+                                            <div class="input-group">
+                                                <span class="input-group-text">₮</span>
+                                                <input type="number" class="form-control"
+                                                    name="bank_charge_amount" value="0">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Total -->
+                                <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+                                    <span>Total</span>
+                                    <strong>0.00 ₮</strong>
+                                </div>
+
+                                <!-- Grand Total -->
+                                <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+                                    <strong class="text-secondary">Grand Total</strong>
+                                    <strong class="text-primary">0.00 ₮</strong>
+                                </div>
+
+                                <!-- Amount Due -->
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span>Amount Due</span>
+                                    <strong class="text-danger">0.00 ₮</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="col-12">
+            <div class="form-section-card">
+                <div class="d-flex align-items-center justify-content-end flex-wrap gap-2 p-3">
+
+                    <button type="button" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary text-white">
+                        <i class="bi bi-save me-1"></i>
+                        Save Booking
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+{{/layout}}

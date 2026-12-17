@@ -116,7 +116,16 @@
 .service-table-wrapper {
     width: 100%;
     overflow-x: auto;
-
+    .invoice-items-table {
+        tbody td {
+            vertical-align: top !important;
+        }
+    }
+    .invoices-table tbody tr td{
+        height: auto !important;
+        padding: 8px 5px !important;
+        font-size: 12px !important; 
+    }
     .service-table {
         min-width: 950px;
         border-collapse: separate;
