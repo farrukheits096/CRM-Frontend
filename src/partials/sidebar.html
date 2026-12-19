@@ -2,7 +2,109 @@
   <a href="/pages/dashboard.html" class="sidebar-brand">
     <img src="/src/assets/images/logos/XTBook-logo-white.svg" alt="XT Books" height="44" />
   </a>
+  <!-- App Switcher -->
+  <div class="app-switcher" data-current-app="crm">
+      <button
+          type="button"
+          class="app-switcher-trigger"
+          id="appSwitcherTrigger"
+          aria-expanded="false"
+          aria-controls="appSwitcherMenu"
+      >
+          <span class="app-switcher-icon">
+              <i class="bi bi-grid-1x2-fill"></i>
+          </span>
 
+          <span class="app-switcher-content">
+              <span class="app-switcher-title">CRM</span>
+              <span class="app-switcher-subtitle">Switch workspace</span>
+          </span>
+
+          <span class="app-switcher-arrow">
+              <i class="bi bi-chevron-down"></i>
+          </span>
+      </button>
+      <div class="app-switcher-menu" id="appSwitcherMenu">
+
+          <div class="app-switcher-menu-header">
+              <span>YOUR WORKSPACES</span>
+              <span class="workspace-count">03 APPS</span>
+          </div>
+
+          <div class="app-switcher-list">
+              <a
+                  href="/crm/dashboard"
+                  class="app-switcher-item active"
+                  data-app="crm"
+                  data-title="CRM"
+                  data-subtitle="Customer relationship management"
+              >
+                  <span class="app-item-icon crm-icon">
+                      <i class="bi bi-grid-1x2-fill"></i>
+                  </span>
+
+                  <span class="app-item-content">
+                      <span class="app-item-title">CRM</span>
+                      <span class="app-item-description">
+                          Customer relationship management
+                      </span>
+                  </span>
+
+                  <i class="bi bi-check2 app-item-check"></i>
+              </a>
+              <a
+                  href="/hr/dashboard"
+                  class="app-switcher-item"
+                  data-app="hr"
+                  data-title="HRM"
+                  data-subtitle="Human resource management"
+              >
+                  <span class="app-item-icon hr-icon">
+                      <i class="bi bi-people-fill"></i>
+                  </span>
+
+                  <span class="app-item-content">
+                      <span class="app-item-title">HRM</span>
+                      <span class="app-item-description">
+                          Human resource management
+                      </span>
+                  </span>
+
+                  <i class="bi bi-check2 app-item-check"></i>
+              </a>
+              <a
+                  href="/accounting/dashboard"
+                  class="app-switcher-item"
+                  data-app="accounting"
+                  data-title="Accounting"
+                  data-subtitle="Finance and bookkeeping"
+              >
+                  <span class="app-item-icon accounting-icon">
+                      <i class="bi bi-calculator-fill"></i>
+                  </span>
+
+                  <span class="app-item-content">
+                      <span class="app-item-title">Accounting</span>
+                      <span class="app-item-description">
+                          Finance and bookkeeping
+                      </span>
+                  </span>
+
+                  <i class="bi bi-check2 app-item-check"></i>
+              </a>
+
+          </div>
+          <div class="app-switcher-footer">
+              <a href="/manage-apps">
+                  <i class="bi bi-gear"></i>
+                  <span>Manage Apps</span>
+                  <i class="bi bi-arrow-up-right ms-auto"></i>
+              </a>
+          </div>
+
+      </div>
+
+  </div>
   <nav class="sidebar-nav">
     <div class="sidebar-heading">CRM</div>
     <ul class="nav flex-column">
@@ -22,39 +124,7 @@
         </div>
       </li>
 
-      <!-- Leads (submenu) -->
-      <!-- <li class="nav-item">
-        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#menuLeads" role="button"
-          aria-expanded="false" aria-controls="menuLeads">
-          <img src="/src/assets/images/icons/leads-icon.svg" alt="Leads Icon"><span>Leads</span>
-          <i class="bi bi-chevron-right chevron ms-auto"></i>
-        </a>
-        <div class="collapse" id="menuLeads">
-          <ul class="nav flex-column sub-nav">
-            <li><a class="nav-link" href="/pages/leads/all-leads.html">All Leads</a></li>
-            <li><a class="nav-link" href="/pages/user-add.html">Add Lead</a></li>
-          </ul>
-        </div>
-      </li> -->
-
-      
       <li class="nav-item"><a class="nav-link" href="/pages/leads/all-leads.html"><img src="/src/assets/images/icons/leads-icon.svg" alt="Leads Icon"><span>Leads</span></a></li>
-
-      <!-- Opportunities (submenu) -->
-      <!-- <li class="nav-item">
-        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#menuOpportunities" role="button"
-          aria-expanded="false" aria-controls="menuOpportunities">
-          <img src="/src/assets/images/icons/opportunities-icon.svg" alt="Opportunities Icon"><span>Opportunities</span>
-          <i class="bi bi-chevron-right chevron ms-auto"></i>
-        </a>
-        <div class="collapse" id="menuOpportunities">
-          <ul class="nav flex-column sub-nav">
-            <li><a class="nav-link" href="/pages/roles.html">Roles</a></li>
-            <li><a class="nav-link" href="/pages/permissions.html">Permissions</a></li>
-            <li><a class="nav-link" href="/pages/role-manager.html">Permission Manager</a></li>
-          </ul>
-        </div>
-      </li> -->
 
       <li class="nav-item"><a class="nav-link" href="/pages/opportunities/opportunities.html"><img src="/src/assets/images/icons/opportunities-icon.svg" alt="Opportunities Icon"><span>Opportunities</span></a></li>
       

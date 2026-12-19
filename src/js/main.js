@@ -19,6 +19,7 @@ import './action-button-dropdown.js';
 import './create-inquiry-popup.js';
 import './quotation-followup.js';
 import './existing-client-selector.js';
+import './app-swither.js';
 
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
     new bootstrap.Tooltip(element);
