@@ -1,10 +1,13 @@
+import flatpickr from "flatpickr";
+import "flatpickr/dist/flatpickr.min.css";
 import '../scss/main.scss';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import 'bootstrap';
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
 import './charts.js';
 import './wizard.js';
 import './role-manager.js';
@@ -14,9 +17,13 @@ import './services-dropdown.js';
 import './star-rating.js';
 import './action-button-dropdown.js';
 import './create-inquiry-popup.js';
-import flatpickr from "flatpickr";
-import "flatpickr/dist/flatpickr.min.css";
+import './quotation-followup.js';
+import './existing-client-selector.js';
+import './app-swither.js';
 
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
+    new bootstrap.Tooltip(element);
+});
 const body = document.body;
 const isDesktop = () => window.matchMedia('(min-width: 62rem)').matches;
 
@@ -126,3 +133,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// Select Company name on corporate customer dropdown select
+const customerType = document.getElementById('customerType');
+const companyNameWrapper = document.getElementById('companyNameWrapper');
+
+if (customerType && companyNameWrapper) {
+    customerType.addEventListener('change', function () {
+        companyNameWrapper.classList.toggle('d-none', this.value !== 'corporate');
+    });
+}
+
+// Show phone number field in Inquiry form when existing customer is selected
+const customerStatusRadios = document.querySelectorAll(
+    'input[name="customerStatus"]'
+);
+const mobileNumberWrapper = document.getElementById('mobileNumberWrapper');
+customerStatusRadios.forEach(radio => {
+    radio.addEventListener('change', function () {
+        mobileNumberWrapper.classList.toggle(
+            'd-none',
+            this.value !== 'existing'
+        );
+    });
+});
+
+// Close modal on button click
+document.addEventListener('click', function (e) {
+    const editButton = e.target.closest('.edit-detail');
+
+    if (!editButton) return;
+
+    const dropdown = editButton.closest('.inquiry-action-dropdown');
+
+    if (dropdown) {
+        dropdown.querySelector('.inquiry-action-menu').classList.remove('active');
+        dropdown.classList.remove('active');
+    }
+});
+
+document.addEventListener('show.bs.modal', function () {
+    document.querySelectorAll('.inquiry-action-menu.show').forEach(menu => {
+        menu.classList.remove('show');
+    });
+});
+

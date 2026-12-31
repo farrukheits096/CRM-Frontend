@@ -1,0 +1,235 @@
+.service-pricing-header {
+    padding: 18px 26px;
+    background: #14AFF133;
+    border-radius: 5px;
+
+    h6 {
+        color: #14AFF1;
+        font-size: .875rem;
+        font-weight: 500;
+    }
+
+    .btn {
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: #fff;
+        color: #172238;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: none;
+
+        i {
+            font-size: 12px;
+        }
+
+        &:hover {
+            background: #F5FAFD;
+        }
+    }
+}
+.proposal-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #334155;
+
+    // Shared inputs
+    .form-control {
+        height: 48px;
+        min-height: 48px;
+        padding: 8px 15px;
+        border: 1px solid #A9BAD2;
+        border-radius: 9px;
+        color: #172238;
+        font-size: 14px;
+        box-shadow: none;
+        background-color: #fff;
+
+        &:focus {
+            border-color: #14AFF1;
+            box-shadow: 0 0 0 2px rgba(20, 175, 241, 0.1);
+        }
+    }
+
+    // Service pricing table
+    .service-pricing-table {
+        .table {
+            min-width: 750px;
+
+            th {
+                padding: 12px 24px;
+                background: #F8FAFC;
+                color: #334155;
+                font-size: 12px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+            tr{
+                &:last-child td{
+                    border-bottom: 0;
+                }
+            }
+            td {
+                padding: 14px 25px;
+                vertical-align: middle;
+                border-color: #DDE5EF;
+                background-color: #fff;
+            }
+
+            .form-control {
+                height: 44px;
+                border: 1px solid #A9BAD2;
+                border-radius: 9px;
+                box-shadow: none;
+                background-color: #fff;
+
+                &:focus {
+                    border-color: #14AFF1;
+                    box-shadow: 0 0 0 2px rgba(20, 175, 241, 0.1);
+                }
+            }
+        }
+    }
+    // Discount and tax calculation
+    .pricing-calculation {
+        margin: 0;
+        padding: 0 0 15px;
+        border-bottom: 1px solid #DDE5EF;
+
+        .form-label {
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        &__details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-left: 10px;
+
+            > div {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 15px;
+
+                span:last-child {
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+
+    // Final summary
+    .proposal-summary {
+        display: flex;
+        justify-content: flex-end;
+        min-height: 170px;
+        padding: 15px 13px;
+        background: #F8FAFC;
+        border-radius: 8px;
+        border: 1px dashed #DDE5EF;
+
+        &__details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            width: 350px;
+            max-width: 100%;
+
+            > div {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                font-size: 15px;
+
+                span:last-child {
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        &__total {
+            margin-top: 8px;
+            font-weight: 700;
+        }
+    }
+
+    // Footer buttons
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+
+        .btn {
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #14AFF1;
+            border-color: #14AFF1;
+
+            &:hover {
+                background: #079BD9;
+                border-color: #079BD9;
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 767.98px) {
+    .proposal-pricing {
+        .service-pricing-table {
+            overflow-x: auto;
+
+            .service-pricing-row {
+                min-width: 750px;
+            }
+        }
+
+        .pricing-calculation {
+            &__details {
+                padding: 10px 0 0;
+            }
+        }
+
+        .proposal-summary {
+            min-height: auto;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .proposal-pricing {
+        gap: 18px;
+
+        &__footer {
+            .btn {
+                flex: 1;
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+
+        .proposal-summary {
+            padding: 18px 12px;
+
+            &__details > div {
+                font-size: 13px;
+            }
+        }
+    }
+}

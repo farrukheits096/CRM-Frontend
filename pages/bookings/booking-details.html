@@ -1,0 +1,862 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="booking-heading-card d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 gap-lg-0">
+    <div class="booking-heading-content d-flex flex-column flex-sm-row align-items-start gap-3 w-100">
+        <div class="booking-heading-icon flex-shrink-0">
+            <i class="bi bi-sliders"></i>
+        </div>
+        <div class="booking-heading-text d-flex flex-column gap-2 w-100">
+            <div class="booking-heading-title d-flex flex-column gap-2 align-items-start">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="booking-live-status">
+                        <i class="bi bi-check"></i>
+                        Phase 2: Technical Specifications
+                    </span>
+
+                    <span class="meta-separator text-body-secondary">•</span>
+
+                    <p class="text-body-secondary m-0">REF #BK-50015</p>
+                </div>
+
+                <h4 class="fw-bold mb-0">Booking Details</h4>
+
+            </div>
+            <p class="manifest-passenger-info mb-0 d-flex flex-wrap align-items-center gap-2">
+                <span>
+                    <i class="bi bi-person"></i>
+                    Lead Passenger: <strong>Cleo Dotson</strong>
+                </span>
+
+                <span class="d-none d-md-inline">|</span>
+
+                <span>
+                    Party: <strong>1 Guests (1 AD • 0 CH • 0 INF)</strong>
+                </span>
+
+                <span class="d-none d-md-inline">|</span>
+
+                <span>
+                    Scope:
+                    <strong>
+                        <span class="px-2 py-1 bg-secondary text-white rounded-4 font-12">Hotel</span>
+                    </strong>
+                </span>
+            </p>
+        </div>
+    </div>
+    <a href="#" class="d-inline-flex align-items-center justify-content-center gap-2 border px-3 py-2 calendar-date text-primary bg-white text-decoration-none border-primary flex-shrink-0">
+        <i class="bi bi-skip-forward"></i>
+        Skip to Summary
+    </a>
+</div>
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4">
+        <!-- Tab Navigation -->
+        <div class="d-inline-flex flex-wrap align-items-center gap-2 p-2 rounded-2 booking-preview-tabs nav nav-tabs"
+            id="bookingPreviewTabs" role="tablist">
+
+            <!-- Flight -->
+            <button type="button"
+                class="nav-link active d-flex align-items-center gap-2 px-3 fw-semibold py-2 bg-white shadow-sm border rounded-3"
+                id="flight-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#flight-content"
+                role="tab"
+                aria-controls="flight-content"
+                aria-selected="true">
+
+                <img src="/src/assets/images/icons/plane.svg" alt="Plane">
+                Flight
+                <span class="notification-number d-flex align-items-center justify-content-center">1</span>
+            </button>
+
+            <!-- Hotel -->
+            <button type="button"
+                    class="nav-link d-flex align-items-center gap-2 px-3 fw-semibold py-2 bg-white shadow-sm border rounded-3"
+                    id="hotel-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#hotel-content"
+                    role="tab"
+                    aria-controls="hotel-content"
+                    aria-selected="false">
+
+                <img src="/src/assets/images/icons/hotel.svg" alt="Hotel">
+                Hotel
+                <span class="notification-number d-flex align-items-center justify-content-center">1</span>
+            </button>
+
+            <!-- Ground Transfers -->
+            <button type="button"
+                    class="nav-link d-flex align-items-center gap-2 px-3 fw-semibold py-2 bg-white shadow-sm border rounded-3"
+                    id="transfer-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#transfer-content"
+                    role="tab"
+                    aria-controls="transfer-content"
+                    aria-selected="false">
+
+                <img src="/src/assets/images/icons/car.svg" alt="Car">
+                Transport
+                <span class="notification-number d-flex align-items-center justify-content-center">1</span>
+            </button>
+
+            <!-- Visa -->
+            <button type="button"
+                    class="nav-link d-flex align-items-center gap-2 px-3 fw-semibold py-2 bg-white shadow-sm border rounded-3"
+                    id="visa-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#visa-content"
+                    role="tab"
+                    aria-controls="visa-content"
+                    aria-selected="false">
+
+                <img src="/src/assets/images/icons/visa.svg" alt="Visa">
+                Visa
+                <span class="notification-number d-flex align-items-center justify-content-center">1</span>
+            </button>
+
+            <!-- Tours -->
+            <button type="button"
+                    class="nav-link d-flex align-items-center gap-2 px-3 fw-semibold py-2 bg-white shadow-sm border rounded-3"
+                    id="tours-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tours-content"
+                    role="tab"
+                    aria-controls="tours-content"
+                    aria-selected="false">
+
+                <img src="/src/assets/images/icons/travel.svg" alt="Travel">
+                itinerary 
+                <span class="notification-number d-flex align-items-center justify-content-center">1</span>
+            </button>
+
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content mt-3" id="bookingPreviewTabContent">
+
+            <div class="tab-pane fade show active" id="flight-content" role="tabpanel" aria-labelledby="flight-tab" tabindex="0">
+                <div class="manifest-section-body">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+                        <div class="d-flex flex-column gap-2">  
+                            <div class="d-flex align-items-center gap-2">
+                                <h3 class="fs-6 fw-semibold m-0">Flight Route Specifications</h3>
+                                <span class="badge border border-primary rounded-1 text-primary">Return Trip Mode</span>
+                            </div>
+                            <p class="font-12 text-body-secondary">Register aviation ticketing details, PNR identifiers, cabin classes, and arrival schedules.</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-upload fs-6"></i>Upload PDF
+                            </button>
+                            <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-plus fs-6"></i>Add Flight Segment
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                                    <i class="bi bi-send"></i>
+                                </div>
+                                <h5 class="manifest-section-title mb-0">
+                                Outbound Sector (Departure)
+                                </h5>
+                            </div>
+                            <button class="btn btn-outline-danger d-flex align-items-center gap-2"><i class="bi bi-trash"></i>Remove</button>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Airline Carrier *</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. Saudi Arabian / Air Blue">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">PNR Identifier *</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. J99HHC">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">E-Ticket / CF# Number</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. 8F6RJT or 084-2319356334">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Sector Routing *</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. DXB - JED">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="mobileNumber" class="form-label">Cabin Travel Class</label>
+                                                <select class="form-select" id="mobileNumber">
+                                                    <option value="" selected="">Economy</option>
+                                                    <option value="makah Madina">Premium Economy</option>
+                                                    <option value="makah Madina">Business Class</option>
+                                                    <option value="makah Madina">First Class</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Departure Date & Time *</label>
+                                                <input type="datetime-local" class="form-control" id="firstName">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="mobileNumber" class="form-label">Ticketing Manifest Status</label>
+                                                <select class="form-select" id="mobileNumber">
+                                                    <option value="reserved">Reserved</option>
+                                                    <option value="issued">Issued / Confirmed</option>
+                                                    <option value="reissued">Reissued</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                    <option value="refunded">Refunded</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Baggage Allowance Policy</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. 1PC / 20KG">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Seat Assignments / Passengers</label>
+                                                <input type="text" class="form-control" id="firstName" placeholder="e.g. Hayat, Muhammad Saqib Mr">
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                                    <i class="bi bi-send"></i>
+                                </div>
+                                <h5 class="manifest-section-title mb-0">
+                                Outbound Sector (Return)
+                                </h5>
+                            </div>
+                            <button class="btn btn-outline-danger d-flex align-items-center gap-2"><i class="bi bi-trash"></i>Remove</button>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+
+                                            <div class="col-md-3">
+                                                <label for="airlineCarrier" class="form-label">Airline Carrier *</label>
+                                                <input type="text" class="form-control" id="airlineCarrier" placeholder="e.g. Saudi Arabian / Air Blue">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="pnrIdentifier" class="form-label">PNR Identifier *</label>
+                                                <input type="text" class="form-control" id="pnrIdentifier" placeholder="E.G. J99HHC">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="ticketNumber" class="form-label">E-Ticket / CF# Number</label>
+                                                <input type="text" class="form-control" id="ticketNumber" placeholder="e.g. 8F6RJT or 084-2319356334">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="sectorRouting" class="form-label">Sector Routing *</label>
+                                                <input type="text" class="form-control" id="sectorRouting" placeholder="E.G. DXB - JED">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="cabinTravelClass" class="form-label">Cabin Travel Class</label>
+                                                <select class="form-select" id="cabinTravelClass">
+                                                    <option value="economy" selected>Economy</option>
+                                                    <option value="premium-economy">Premium Economy</option>
+                                                    <option value="business">Business Class</option>
+                                                    <option value="first">First Class</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="returnDepartureDate" class="form-label">Return Departure Date &amp; Time *</label>
+                                                <input type="datetime-local" class="form-control" id="returnDepartureDate">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="ticketingManifestStatus" class="form-label">Ticketing Manifest Status</label>
+                                                <select class="form-select" id="ticketingManifestStatus">
+                                                    <option value="reserved" selected>Reserved</option>
+                                                    <option value="issued">Issued / Confirmed</option>
+                                                    <option value="reissued">Reissued</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                    <option value="refunded">Refunded</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="baggageAllowance" class="form-label">Baggage Allowance Policy</label>
+                                                <input type="text" class="form-control" id="baggageAllowance" placeholder="e.g. 1PC / 20KG">
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="seatAssignments" class="form-label">Seat Assignments / Passengers</label>
+                                                <input type="text" class="form-control" id="seatAssignments" placeholder="e.g. Hayat, Muhammad Saqib Mr">
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-between mt-4">
+                        <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to listing
+                        </button>
+                        <button type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-check-lg"></i>
+                            Save Specifications &amp; Unlock Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="hotel-content" role="tabpanel" aria-labelledby="hotel-tab" tabindex="0">
+                <div class="manifest-section-body">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+                        <div class="d-flex flex-column">  
+                            <h3 class="fs-6 fw-semibold">Hotel Property & Room Allocations</h3>
+                            <p class="font-12 text-body-secondary">Manage hotel reservations, room categories, meal arrangements, and booking voucher codes.</p>
+                        </div>
+                        <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-plus fs-6"></i>Add Hotel Property
+                        </button>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <h5 class="manifest-section-title mb-0">
+                            Hotel Property #1
+                            </h5>
+                            <div class="d-flex align-items-center gap-1 py-1 px-2 rounded-5 border font-12 text-secondary">
+                                <i class="bi bi-clock"></i> <p class="m-0 fw-semibold">Reserved (Hold)</p>
+                            </div>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Hotel Name</label>
+                                                <input type="text" class="form-control" id="firstName" value="MAKKAH">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Destination City </label>
+                                                <input type="text" class="form-control" id="firstName" value="MAKKAH">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="mobileNumber" class="form-label">Star Classification</label>
+                                                <select class="form-select" id="mobileNumber">
+                                                    <option value="" selected="">3 Star</option>
+                                                    <option value="makah Madina">4 Star</option>
+                                                    <option value="makah Madina">5 Star Luxury</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Luxury Voucher #</label>
+                                                <input type="text" class="form-control" id="firstName" value="20394834">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Check-in Date</label>
+                                                <input type="date" class="form-control" id="firstName">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Check-out Date</label>
+                                                <input type="date" class="form-control" id="firstName">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Room Type</label>
+                                                <input type="text" class="form-control" id="firstName" value="Double">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Occupancy (Persons)</label>
+                                                <input type="text" class="form-control" id="firstName" value="1">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Bedding Specifications</label>
+                                                <input type="text" class="form-control" id="firstName" value="King">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Catering / Meal Plan</label>
+                                                <select class="form-select">
+                                                    <option value="room_only">Room Only (RO)</option>
+                                                    <option value="bed_breakfast">Bed &amp; Breakfast (BB)</option>
+                                                    <option value="half_board">Half Board (HB)</option>
+                                                    <option value="full_board">Full Board (FB)</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="firstName" class="form-label">Reservation Status</label>
+                                                <select class="form-select">
+                                                    <option value="confirmed">Confirmed (Voucher Ready)</option>
+                                                    <option value="reserved">Reserved (Tentative Hold)</option>
+                                                    <option value="checked_in">Checked In</option>
+                                                    <option value="checked_out">Checked Out</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-between mt-4">
+                        <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to listing
+                        </button>
+                        <button type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-check-lg"></i>
+                            Save Specifications &amp; Unlock Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="transfer-content" role="tabpanel" aria-labelledby="transfer-tab" tabindex="0">
+                <div class="manifest-section-body">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+                        <div class="d-flex flex-column">  
+                            <h3 class="fs-6 fw-semibold">Ground Logistics & Vehicles</h3>
+                            <p class="font-12 text-body-secondary">Track point-to-point transfers, assigned drivers, and intercity fleet coordination.</p>
+                        </div>
+                        <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-plus fs-6"></i>Add Transfer Vehicle
+                        </button>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-2">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="manifest-section-icon bg-white shadow d-flex align-items-center justify-content-center rounded-2 text-white">
+                                <img src="/src/assets/images/icons/car.svg" width="20" alt="car">
+                                </div>
+                                <h5 class="manifest-section-title mb-0">
+                                    Vehicle / Route Leg #1
+                                </h5>
+                            </div>
+                            <button class="btn btn-outline-danger d-flex align-items-center gap-2"><i class="bi bi-trash"></i>Remove</button>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+
+                                            <!-- Vehicle Model & Type -->
+                                            <div class="col-md-3">
+                                                <label for="vehicleModel" class="form-label">Vehicle Model &amp; Type *</label>
+                                                <input type="text" class="form-control" id="vehicleModel" value="Sedan" placeholder="e.g. Toyota Camry">
+                                            </div>
+
+                                            <!-- License Plate -->
+                                            <div class="col-md-3">
+                                                <label for="licensePlate" class="form-label">License Plate / Reg #</label>
+                                                <input type="text" class="form-control" id="licensePlate" placeholder="e.g. KSA 9821">
+                                            </div>
+
+                                            <!-- Passenger Capacity -->
+                                            <div class="col-md-2">
+                                                <label for="paxCapacity" class="form-label">Pax Capacity</label>
+                                                <input type="number" class="form-control" id="paxCapacity" value="4" min="1">
+                                            </div>
+
+                                            <!-- Transfer Classification -->
+                                            <div class="col-md-4">
+                                                <label for="transferClassification" class="form-label">Transfer Classification</label>
+                                                <select class="form-select" id="transferClassification">
+                                                    <option value="" selected>Select Transfer Type...</option>
+                                                    <option value="private">Private Transfer</option>
+                                                    <option value="shared">Shared Transfer</option>
+                                                    <option value="vip">VIP Transfer</option>
+                                                    <option value="group">Group Transfer</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Assigned Driver -->
+                                            <div class="col-md-4">
+                                                <label for="driverName" class="form-label">Assigned Driver Name</label>
+                                                <input type="text" class="form-control" id="driverName" placeholder="Driver full name">
+                                            </div>
+
+                                            <!-- Driver Mobile -->
+                                            <div class="col-md-4">
+                                                <label for="driverMobile" class="form-label">Driver Mobile Contact</label>
+                                                <input type="tel" class="form-control" id="driverMobile" placeholder="+966 / +92 ...">
+                                            </div>
+
+                                            <!-- Driver License -->
+                                            <div class="col-md-4">
+                                                <label for="driverLicense" class="form-label">Driver License Number</label>
+                                                <input type="text" class="form-control" id="driverLicense" placeholder="License reference">
+                                            </div>
+
+                                            <!-- Route Origin -->
+                                            <div class="col-md-4">
+                                                <label for="routeOrigin" class="form-label">Route Origin (Pickup) *</label>
+                                                <input type="text" class="form-control" id="routeOrigin" placeholder="e.g. Jeddah International Airport">
+                                            </div>
+
+                                            <!-- Route Destination -->
+                                            <div class="col-md-4">
+                                                <label for="routeDestination" class="form-label">Route Destination (Drop) *</label>
+                                                <input type="text" class="form-control" id="routeDestination" placeholder="e.g. Pullman Zamzam Hotel Makkah">
+                                            </div>
+
+                                            <!-- Pickup Date & Time -->
+                                            <div class="col-md-4">
+                                                <label for="pickupDateTime" class="form-label">Pickup Date &amp; Time</label>
+                                                <input type="datetime-local" class="form-control" id="pickupDateTime">
+                                            </div>
+
+                                            <!-- Intermediate Stops -->
+                                            <div class="col-md-8">
+                                                <label for="intermediateStops" class="form-label">Intermediate Stops (Comma Separated)</label>
+                                                <input type="text" class="form-control" id="intermediateStops" placeholder="e.g. Meeqat Al-Juhfah, Haramain Station">
+                                            </div>
+
+                                            <!-- Logistics Dispatch Status -->
+                                            <div class="col-md-4">
+                                                <label for="dispatchStatus" class="form-label">Logistics Dispatch Status</label>
+                                                <select class="form-select" id="dispatchStatus">
+                                                    <option value="pending" selected>Pending</option>
+                                                    <option value="assigned">Assigned</option>
+                                                    <option value="dispatched">Dispatched</option>
+                                                    <option value="in-transit">In Transit</option>
+                                                    <option value="completed">Completed</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-between mt-4">
+                        <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to listing
+                        </button>
+                        <button type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-check-lg"></i>
+                            Save Specifications &amp; Unlock Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="visa-content" role="tabpanel" aria-labelledby="visa-tab" tabindex="0">
+                <div class="manifest-section-body">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+                        <div class="d-flex flex-column">  
+                            <h3 class="fs-6 fw-semibold">Visa Approvals & Documentation</h3>
+                            <p class="font-12 text-body-secondary">Record embassy application references, verify mandatory passport scans, and monitor clearance.</p>
+                        </div>
+                        <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-plus fs-6"></i>Add Visa Dossier
+                        </button>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-2">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="manifest-section-icon bg-white shadow d-flex align-items-center justify-content-center rounded-2 text-white">
+                                <img src="/src/assets/images/icons/visa.svg" width="20" alt="car">
+                                </div>
+                                <h5 class="manifest-section-title mb-0">
+                                    Visa Specification #1
+                                </h5>
+                            </div>
+                            <button class="btn btn-outline-danger d-flex align-items-center gap-2"><i class="bi bi-trash"></i>Remove</button>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+
+                                            <!-- Target Passenger -->
+                                            <div class="col-md-4">
+                                                <label for="targetPassenger" class="form-label">Target Passenger</label>
+                                                <select class="form-select" id="targetPassenger">
+                                                    <option value="" selected>-- Associate Passenger --</option>
+                                                    <option value="passenger-1">Passenger 1</option>
+                                                    <option value="passenger-2">Passenger 2</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Visa Category -->
+                                            <div class="col-md-4">
+                                                <label for="visaCategory" class="form-label">Visa Category *</label>
+                                                <select class="form-select" id="visaCategory">
+                                                    <option value="umrah" selected>Umrah Visa</option>
+                                                    <option value="tourist">Tourist Visa</option>
+                                                    <option value="business">Business Visa</option>
+                                                    <option value="transit">Transit Visa</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Application / MOFA Reference -->
+                                            <div class="col-md-4">
+                                                <label for="mofaReference" class="form-label">Application / MOFA Reference</label>
+                                                <input type="text" class="form-control" id="mofaReference" placeholder="e.g. MOFA-89123849">
+                                            </div>
+
+                                            <!-- Embassy / Portal Name -->
+                                            <div class="col-md-4">
+                                                <label for="embassyName" class="form-label">Embassy / Portal Name</label>
+                                                <input type="text" class="form-control" id="embassyName" placeholder="e.g. Royal Embassy of Saudi Arabia">
+                                            </div>
+
+                                            <!-- Submission Date -->
+                                            <div class="col-md-4">
+                                                <label for="submissionDate" class="form-label">Submission Date</label>
+                                                <input type="date" class="form-control" id="submissionDate">
+                                            </div>
+
+                                            <!-- Approval Clearance Date -->
+                                            <div class="col-md-4">
+                                                <label for="approvalDate" class="form-label">Approval Clearance Date</label>
+                                                <input type="date" class="form-control" id="approvalDate">
+                                            </div>
+
+                                            <!-- Visa Expiry Date -->
+                                            <div class="col-md-4">
+                                                <label for="visaExpiryDate" class="form-label">Visa Expiry Date</label>
+                                                <input type="date" class="form-control" id="visaExpiryDate">
+                                            </div>
+
+                                            <!-- Visa Processing Status -->
+                                            <div class="col-md-8">
+                                                <label for="visaProcessingStatus" class="form-label">Visa Processing Status</label>
+                                                <select class="form-select" id="visaProcessingStatus">
+                                                    <option value="draft" selected>Draft Preparation</option>
+                                                    <option value="submitted">Submitted</option>
+                                                    <option value="under-review">Under Review</option>
+                                                    <option value="approved">Approved</option>
+                                                    <option value="rejected">Rejected</option>
+                                                    <option value="issued">Visa Issued</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Identity & Compliance Verification Checklist -->
+                                            <div class="col-12">
+                                                <div class="border rounded-3 p-3 bg-light">
+
+                                                    <label class="form-label d-flex align-items-center gap-1 mb-2">
+                                                        <i class="bi bi-shield-check text-primary"></i>
+                                                        Identity &amp; Compliance Verification Checklist
+                                                    </label>
+
+                                                    <div class="row g-3">
+
+                                                        <div class="col-12 col-sm-6 col-lg-3">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="passportScan" name="verificationChecklist[]" value="passport-scan">
+                                                                <label class="form-check-label" for="passportScan">
+                                                                    Original Passport Scan
+                                                                </label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-12 col-sm-6 col-lg-3">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="nationalId" name="verificationChecklist[]" value="national-id">
+                                                                <label class="form-check-label" for="nationalId">
+                                                                    National ID / CNIC Copy
+                                                                </label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-12 col-sm-6 col-lg-3">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="passportPhotos" name="verificationChecklist[]" value="passport-photos">
+                                                                <label class="form-check-label" for="passportPhotos">
+                                                                    Passport Sized Photos
+                                                                </label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-12 col-sm-6 col-lg-3">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="embassyForm" name="verificationChecklist[]" value="embassy-form">
+                                                                <label class="form-check-label" for="embassyForm">
+                                                                    Signed Embassy Form
+                                                                </label>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-between mt-4">
+                        <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to listing
+                        </button>
+                        <button type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-check-lg"></i>
+                            Save Specifications &amp; Unlock Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="tours-content" role="tabpanel" aria-labelledby="tours-tab" tabindex="0">
+                <div class="manifest-section-body">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+                        <div class="d-flex flex-column">  
+                            <h3 class="fs-6 fw-semibold">Tours, Ziyarat & Excursions Manifest</h3>
+                            <p class="font-12 text-body-secondary">Manage guided itineraries, religious Ziyarat programs, excursion activities, and logistics transfers.</p>
+                        </div>
+                        <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-between gap-2 text-white rounded-5 fw-semibold">
+                            <i class="bi bi-plus fs-6"></i>Add Tour package
+                        </button>
+                    </div>
+                    <div class="p-3 bg-white border rounded-3 mt-2">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                               <div class="d-flex align-items-center gap-2">
+                                    <div class="manifest-section-icon bg-white shadow d-flex align-items-center justify-content-center rounded-2 text-white">
+                                    <img src="/src/assets/images/icons/travel.svg" width="20" alt="car">
+                                    </div>
+                                    <h5 class="manifest-section-title mb-0">
+                                        Tour Itinerary #1
+                                    </h5>
+                               </div>
+                               <div class="d-flex align-items-center gap-1 py-1 px-2 rounded-5 border font-12 text-secondary">
+                                    <i class="bi bi-calendar"></i> <p class="m-0 fw-semibold">Planned Itinerary</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inquiry-tabs-wrapper">
+                            <div class="inquiry-tab-content">
+                                <div class="inquiry-form mt-4">
+                                    <form action="#" method="POST">
+                                        <div class="row g-3">
+
+                                            <!-- Tour / Ziyarat Package Name -->
+                                            <div class="col-md-5">
+                                                <label for="tourPackageName" class="form-label">Tour / Ziyarat Package Name *</label>
+                                                <input type="text" class="form-control" id="tourPackageName"
+                                                    placeholder="e.g. Makkah Holy Sites Ziyarat / Historic Badr Tour">
+                                            </div>
+
+                                            <!-- Country -->
+                                            <div class="col-md-3">
+                                                <label for="tourCountry" class="form-label">Country *</label>
+                                                <select class="form-select" id="tourCountry">
+                                                    <option value="saudi-arabia" selected>Saudi Arabia</option>
+                                                    <option value="pakistan">Pakistan</option>
+                                                    <option value="uae">United Arab Emirates</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Destination City -->
+                                            <div class="col-md-2">
+                                                <label for="destinationCity" class="form-label">Destination City *</label>
+                                                <input type="text" class="form-control" id="destinationCity"
+                                                    placeholder="e.g. Makkah / Madinah">
+                                            </div>
+
+                                            <!-- Status -->
+                                            <div class="col-md-2">
+                                                <label for="tourStatus" class="form-label">Status *</label>
+                                                <select class="form-select" id="tourStatus">
+                                                    <option value="planned" selected>Planned</option>
+                                                    <option value="confirmed">Confirmed</option>
+                                                    <option value="in-progress">In Progress</option>
+                                                    <option value="completed">Completed</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Included Activities -->
+                                            <div class="col-12">
+                                                <label for="includedActivities" class="form-label">
+                                                    Included Activities, Landmarks &amp; Sightseeing Details
+                                                </label>
+                                                <textarea class="form-control resize-none" id="includedActivities" rows="2"
+                                                    placeholder="e.g. Jabal Al-Noor (Cave of Hira), Cave of Thawr, Mina, Arafat, Muzdalifah with air-conditioned coaster transfer..."></textarea>
+                                            </div>
+
+                                            <!-- Airport Transfer Vehicle -->
+                                            <div class="col-md-4">
+                                                <label for="airportTransferVehicle" class="form-label">Airport Transfer Vehicle</label>
+                                                <input type="text" class="form-control" id="airportTransferVehicle"
+                                                    placeholder="e.g. GMC Yukon / Toyota HiAce (12-Seater)">
+                                            </div>
+
+                                            <!-- Hotel Transfer Vehicle -->
+                                            <div class="col-md-4">
+                                                <label for="hotelTransferVehicle" class="form-label">Hotel Transfer Vehicle</label>
+                                                <input type="text" class="form-control" id="hotelTransferVehicle"
+                                                    placeholder="e.g. Private Luxury Sedan / Shuttle Van">
+                                            </div>
+
+                                            <!-- Intercity Transfer Vehicle -->
+                                            <div class="col-md-4">
+                                                <label for="intercityTransferVehicle" class="form-label">Intercity Transfer Vehicle</label>
+                                                <input type="text" class="form-control" id="intercityTransferVehicle"
+                                                    placeholder="e.g. Haramain High Speed Train / VIP Coach">
+                                            </div>
+
+                                            <!-- Assigned Tour Guide -->
+                                            <div class="col-md-6">
+                                                <label for="tourGuide" class="form-label">Assigned Tour Guide / Mutawwif</label>
+                                                <input type="text" class="form-control" id="tourGuide"
+                                                    placeholder="e.g. Sheikh Abdullah Al-Makki (Urdu/English/Arabic)">
+                                            </div>
+
+                                            <!-- Guide Mobile -->
+                                            <div class="col-md-6">
+                                                <label for="guideMobile" class="form-label">Guide Mobile / WhatsApp</label>
+                                                <input type="tel" class="form-control" id="guideMobile"
+                                                    placeholder="e.g. +966 50 123 4567">
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-between mt-4">
+                        <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to listing
+                        </button>
+                        <button type="button" class="booking-pricing-btn px-3">
+                            <i class="bi bi-check-lg"></i>
+                            Save Specifications &amp; Unlock Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+{{/layout}}

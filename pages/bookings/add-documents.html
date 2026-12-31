@@ -1,0 +1,589 @@
+{{#> layout title="Add Inquiry" }}
+
+<div class="booking-service-wrapper">
+
+    <!-- Booking Header -->
+    <div class="booking-service-header">
+        <div class="booking-service-header-title">
+            <i class="bi bi-journal-text"></i>
+            <h5 class="mb-0">Booking Details &amp; Services</h5>
+        </div>
+
+        <div class="row g-3 p-3 p-md-4">
+            <div class="col-md-6">
+                <label for="bookingReference" class="form-label">Booking Reference / Title</label>
+                <input type="text" class="form-control" id="bookingReference" value="BK-50005">
+            </div>
+
+            <div class="col-md-6">
+                <label for="customerId" class="form-label">Customer ID (Lead)</label>
+                <input type="text" class="form-control" id="customerId" value="3">
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Tabs -->
+    <div class="booking-service-tabs mt-3">
+
+        <ul class="nav nav-tabs" id="bookingServiceTabs" role="tablist">
+
+            <li class="nav-item" role="presentation">
+                <button
+                    class="nav-link active"
+                    id="passengers-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#passengers-content"
+                    type="button"
+                    role="tab"
+                    aria-controls="passengers-content"
+                    aria-selected="true">
+                    <i class="bi bi-people me-1"></i>
+                    1. Passengers
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button
+                    class="nav-link"
+                    id="transport-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#transport-content"
+                    type="button"
+                    role="tab"
+                    aria-controls="transport-content"
+                    aria-selected="false">
+                    <i class="bi bi-car-front me-1"></i>
+                    2. Transport Details
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button
+                    class="nav-link"
+                    id="hotel-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#hotel-content"
+                    type="button"
+                    role="tab"
+                    aria-controls="hotel-content"
+                    aria-selected="false">
+                    <i class="bi bi-building me-1"></i>
+                    3. Hotel Details
+                </button>
+            </li>
+
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content booking-service-tab-content" id="bookingServiceTabContent">
+
+            <div class="tab-pane fade show active"
+                 id="passengers-content"
+                 role="tabpanel"
+                 aria-labelledby="passengers-tab"
+                 tabindex="0">
+
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+
+                    <div>
+                        <h5 class="booking-form-heading mb-1">Passenger Information</h5>
+                        <p class="booking-form-description mb-0">
+                            Upload a passport scan and tap Scan to auto-fill the details.
+                            <span class="passenger-count-badge ms-2">1 passenger</span>
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary booking-add-btn text-white">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Passenger
+                    </button>
+
+                </div>
+
+                <!-- Passenger Card -->
+                <div class="passenger-form-card border  rounded-2  bg-white shadow">
+
+                    <!-- Passenger Card Header -->
+                    <div class="passenger-form-card-header d-flex align-items-center gap-2">
+
+                        <span class="passenger-number rounded-5 bg-primary text-white font-12 d-flex align-items-center justify-content-center">1</span>
+
+                        <strong>New Passenger</strong>
+
+                        <span class="passenger-type-badge">Adult</span>
+
+                    </div>
+
+                    <div class="row g-4 p-3 p-md-4">
+
+                        <!-- LEFT: Personal Information -->
+                        <div class="col-12 col-lg-6">
+
+                            <!-- Personal Details -->
+                            <div class="passenger-form-section">
+
+                                <div class="passenger-form-section-title">
+                                    <i class="bi bi-person"></i>
+                                    Personal Details
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12">
+                                        <label for="passengerName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="passengerName">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerDob" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="passengerDob">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerGender" class="form-label">Gender</label>
+                                        <select class="form-select" id="passengerGender">
+                                            <option value="" selected>Select</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerNationality" class="form-label">Nationality</label>
+                                        <input type="text" class="form-control" id="passengerNationality">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerType" class="form-label">Passenger Type</label>
+                                        <select class="form-select" id="passengerType">
+                                            <option value="adult" selected>Adult</option>
+                                            <option value="child">Child</option>
+                                            <option value="infant">Infant</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Travel Document -->
+                            <div class="passenger-form-section mt-4">
+
+                                <div class="passenger-form-section-title">
+                                    <i class="bi bi-passport"></i>
+                                    Travel Document
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passportNumber" class="form-label">Passport No.</label>
+                                        <input type="text" class="form-control" id="passportNumber">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="issuingCountry" class="form-label">Issuing Country</label>
+                                        <input type="text" class="form-control" id="issuingCountry">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passportExpiry" class="form-label">Expiry Date</label>
+                                        <input type="date" class="form-control" id="passportExpiry">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passportStatus" class="form-label">Status</label>
+                                        <select class="form-select" id="passportStatus">
+                                            <option value="" selected>Select Status</option>
+                                            <option value="valid">Valid</option>
+                                            <option value="expired">Expired</option>
+                                            <option value="pending">Pending Verification</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Contact Details -->
+                            <div class="passenger-form-section mt-4">
+
+                                <div class="passenger-form-section-title">
+                                    <i class="bi bi-telephone"></i>
+                                    Contact Details
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="passengerEmail">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerPhone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="passengerPhone">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerWhatsapp" class="form-label">WhatsApp</label>
+                                        <input type="tel" class="form-control" id="passengerWhatsapp">
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label for="passengerCnic" class="form-label">CNIC</label>
+                                        <input type="text" class="form-control" id="passengerCnic">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT: Documents -->
+                        <div class="col-12 col-lg-6">
+
+                            <div class="passenger-form-section">
+
+                                <div class="passenger-form-section-title">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Documents
+                                </div>
+
+                                <!-- Passport Scan -->
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Passport Scan <span class="text-danger">*</span>
+                                        <span class="text-secondary fw-normal">(Auto-Scan OCR)</span>
+                                    </label>
+
+                                    <label for="passportScan" class="document-upload-box document-upload-large">
+
+                                        <input type="file" id="passportScan" accept=".jpg,.jpeg,.png,.webp" hidden>
+
+                                        <span class="document-upload-icon">
+                                            <i class="bi bi-cloud-arrow-up"></i>
+                                        </span>
+
+                                        <strong>Click or drop the passport image</strong>
+                                        <small>JPG, PNG or WEBP · up to 8 MB</small>
+
+                                    </label>
+
+                                </div>
+
+                                <!-- Scan Button -->
+                                <button type="button" class="btn passenger-scan-btn w-100 mb-4">
+                                    <i class="bi bi-arrow-repeat me-1"></i>
+                                    Scan Passport &amp; Auto-fill
+                                </button>
+
+                                <!-- Profile and CNIC Uploads -->
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6 col-xl-3">
+                                        <label class="form-label">Profile Image <span class="text-danger">*</span></label>
+
+                                        <label for="profileImage" class="document-upload-box document-upload-small">
+                                            <input type="file" id="profileImage" accept="image/*" hidden>
+                                            <i class="bi bi-person-plus"></i>
+                                            <small>Upload</small>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-3">
+                                        <label class="form-label">CNIC Front <span class="text-danger">*</span></label>
+
+                                        <label for="cnicFront" class="document-upload-box document-upload-small">
+                                            <input type="file" id="cnicFront" accept="image/*" hidden>
+                                            <i class="bi bi-card-heading"></i>
+                                            <small>Upload</small>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-3">
+                                        <label class="form-label">CNIC Back <span class="text-danger">*</span></label>
+
+                                        <label for="cnicBack" class="document-upload-box document-upload-small">
+                                            <input type="file" id="cnicBack" accept="image/*" hidden>
+                                            <i class="bi bi-card-heading"></i>
+                                            <small>Upload</small>
+                                        </label>
+                                    </div>
+
+                                    <!-- Other Documents -->
+                                    <div class="col-12 col-md-6 col-xl-3">
+                                        <label class="form-label">Other Documents</label>
+
+                                        <label for="otherDocuments" class="document-upload-box document-upload-small">
+                                            <input type="file" id="otherDocuments" multiple hidden>
+                                            <i class="bi bi-person-plus"></i>
+                                            <small>Upload Documents</small>
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Passenger Form Actions -->
+                <div class="passenger-form-actions d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mt-3 p-3">
+
+                    <button type="button" class="btn passenger-add-another-btn">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Another Passenger
+                    </button>
+
+                    <button type="submit" class="btn btn-primary text-white passenger-save-btn">
+                        <i class="bi bi-floppy"></i>
+                        Save Passengers
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="tab-pane fade"
+                 id="transport-content"
+                 role="tabpanel"
+                 aria-labelledby="transport-tab"
+                 tabindex="0">
+
+                <div class="mb-4">
+                    <h5 class="booking-form-heading mb-1">Transport Details</h5>
+                    <p class="booking-form-description mb-0">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi perspiciatis rerum libero placeat, quae id odio nihil voluptatem optio distinctio quisquam explicabo voluptate vel cupiditate. 
+                    </p>
+                </div>
+
+                <div class="transport-form-card p-3 p-md-4">
+
+                    <div class="row g-3">
+
+                        <!-- Vehicle Type -->
+                        <div class="col-12 col-md-3">
+                            <label for="transportVehicle" class="form-label">Vehicle Type *</label>
+                            <input type="text" class="form-control" id="transportVehicle">
+                        </div>
+
+                        <!-- Registration Number -->
+                        <div class="col-12 col-md-3">
+                            <label for="registrationNumber" class="form-label">Registration Number</label>
+                            <input type="text" class="form-control" id="registrationNumber">
+                        </div>
+
+                        <!-- Passenger Capacity -->
+                        <div class="col-12 col-md-2">
+                            <label for="transportPassengers" class="form-label">Passenger Capacity</label>
+                            <input type="number" class="form-control" id="transportPassengers" min="1">
+                        </div>
+
+                        <!-- Transfer Type -->
+                        <div class="col-12 col-md-4">
+                            <label for="transportType" class="form-label">Transfer Type</label>
+                            <select class="form-select" id="transportType">
+                                <option value="" selected>Select Transfer Type</option>
+                                <option value="airport">Airport Transfer</option>
+                                <option value="hotel">Hotel Transfer</option>
+                                <option value="intercity">Intercity Transfer</option>
+                                <option value="ziyarat">Ziyarat Transport</option>
+                            </select>
+                        </div>
+
+                        <!-- Driver Name -->
+                        <div class="col-12 col-md-4">
+                            <label for="transportDriver" class="form-label">Driver Name</label>
+                            <input type="text" class="form-control" id="transportDriver">
+                        </div>
+
+                        <!-- Driver Mobile -->
+                        <div class="col-12 col-md-4">
+                            <label for="transportDriverPhone" class="form-label">Driver Mobile</label>
+                            <input type="tel" class="form-control" id="transportDriverPhone">
+                        </div>
+
+                        <!-- Driver License Number -->
+                        <div class="col-12 col-md-4">
+                            <label for="driverLicenseNumber" class="form-label">Driver License Number</label>
+                            <input type="text" class="form-control" id="driverLicenseNumber">
+                        </div>
+
+                        <!-- Route From -->
+                        <div class="col-12 col-md-4">
+                            <label for="pickupLocation" class="form-label">Route From</label>
+                            <input type="text" class="form-control" id="pickupLocation">
+                        </div>
+
+                        <!-- Route To -->
+                        <div class="col-12 col-md-4">
+                            <label for="dropLocation" class="form-label">Route To</label>
+                            <input type="text" class="form-control" id="dropLocation">
+                        </div>
+
+                        <!-- Pickup Time -->
+                        <div class="col-12 col-md-4">
+                            <label for="transportDate" class="form-label">Pickup Time</label>
+                            <input type="datetime-local" class="form-control" id="transportDate">
+                        </div>
+
+                        <!-- Intermediate Stops -->
+                        <div class="col-12 col-md-8">
+                            <label for="intermediateStops" class="form-label">Route Intermediate Stops (Comma separated)</label>
+                            <input type="text" class="form-control" id="intermediateStops"
+                                placeholder="e.g. Stop 1, Stop 2, Hotel A">
+                        </div>
+
+                        <!-- Transport Status -->
+                        <div class="col-12 col-md-4">
+                            <label for="transportStatus" class="form-label">Transport Status</label>
+                            <select class="form-select" id="transportStatus">
+                                <option value="pending" selected>Pending</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="in-transit">In Transit</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="button" class="btn btn-primary text-white passenger-save-btn">
+                        <i class="bi bi-floppy"></i>
+                        Save Transport Details
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="tab-pane fade"
+                 id="hotel-content"
+                 role="tabpanel"
+                 aria-labelledby="hotel-tab"
+                 tabindex="0">
+
+                <div class="mb-4">
+                    <h5 class="booking-form-heading mb-1">Hotel Details</h5>
+                    <p class="booking-form-description mb-0">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi perspiciatis rerum libero placeat, quae id odio nihil voluptatem optio distinctio quisquam explicabo voluptate vel cupiditate. 
+                    </p>
+                </div>
+
+                <div class="transport-form-card p-3 p-md-4">
+                    <div class="row g-3">
+
+                        <!-- Hotel Name -->
+                        <div class="col-12 col-md-4">
+                            <label for="hotelName" class="form-label">Hotel Name *</label>
+                            <input type="text" class="form-control" id="hotelName">
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-12 col-md-3">
+                            <label for="hotelCity" class="form-label">City *</label>
+                            <input type="text" class="form-control" id="hotelCity">
+                        </div>
+
+                        <!-- Star Rating -->
+                        <div class="col-12 col-md-2">
+                            <label for="hotelRating" class="form-label">Star Rating</label>
+                            <select class="form-select" id="hotelRating">
+                                <option value="" selected>Select...</option>
+                                <option value="3">3 Star</option>
+                                <option value="4">4 Star</option>
+                                <option value="5">5 Star</option>
+                            </select>
+                        </div>
+
+                        <!-- Confirmation Number -->
+                        <div class="col-12 col-md-3">
+                            <label for="confirmationNumber" class="form-label">Confirmation Number</label>
+                            <input type="text" class="form-control" id="confirmationNumber">
+                        </div>
+
+                        <!-- Check-in Date -->
+                        <div class="col-12 col-md-3">
+                            <label for="checkinDate" class="form-label">Check-in Date *</label>
+                            <input type="date" class="form-control" id="checkinDate">
+                        </div>
+
+                        <!-- Check-out Date -->
+                        <div class="col-12 col-md-3">
+                            <label for="checkoutDate" class="form-label">Check-out Date *</label>
+                            <input type="date" class="form-control" id="checkoutDate">
+                        </div>
+
+                        <!-- Room Type -->
+                        <div class="col-12 col-md-3">
+                            <label for="roomType" class="form-label">Room Type</label>
+                            <input type="text" class="form-control" id="roomType" placeholder="Single, Double, Suite">
+                        </div>
+
+                        <!-- Occupancy -->
+                        <div class="col-12 col-md-3">
+                            <label for="occupancy" class="form-label">Occupancy</label>
+                            <input type="number" class="form-control" id="occupancy" value="1" min="1">
+                        </div>
+
+                        <!-- Bed Type -->
+                        <div class="col-12 col-md-4">
+                            <label for="bedType" class="form-label">Bed Type</label>
+                            <input type="text" class="form-control" id="bedType" placeholder="King, Queen, Twin">
+                        </div>
+
+                        <!-- Meal Plan -->
+                        <div class="col-12 col-md-4">
+                            <label for="mealPlan" class="form-label">Meal Plan</label>
+                            <select class="form-select" id="mealPlan">
+                                <option value="" selected>Select...</option>
+                                <option value="room-only">Room Only</option>
+                                <option value="breakfast">Bed &amp; Breakfast</option>
+                                <option value="half-board">Half Board</option>
+                                <option value="full-board">Full Board</option>
+                            </select>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-12 col-md-4">
+                            <label for="hotelStatus" class="form-label">Status</label>
+                            <select class="form-select" id="hotelStatus">
+                                <option value="reserved" selected>Reserved</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="pending">Pending</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="button" class="btn btn-primary text-white passenger-save-btn">
+                        <i class="bi bi-floppy"></i>
+                        Save Hotel Details
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{{/layout}}

@@ -1,0 +1,834 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Leads</h3>
+    <p class="text-body-secondary mb-0">Lorem ipsum dolor sit amet consectetur.</p>
+  </div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<div class="tab-content customer-type-content mb-3 p-4 bg-white rounded-3 border">
+    <form action="#" method="POST">
+        <div class="leads-top-filters">
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">Start Date</label>
+                <div class="input-icon-wrapper">
+                    <input type="date" class="form-control text-body-secondary" id="followup-date">
+                </div>
+            </div>
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">End Date</label>
+                <div class="input-icon-wrapper">
+                    <input type="date" class="form-control text-body-secondary" id="followup-date">
+                </div>
+            </div>
+            <div class="col">
+                <label for="customer_type" class="form-label text-body-secondary">Agents</label>
+                <select class="form-select text-body-secondary" id="customer_type">
+                    <option value="" selected="">Select</option>
+                    <option value="agent1">Agent 1</option>
+                    <option value="agent2">Agent 1</option>
+                    <option value="agent3">Agent 3</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="channel" class="form-label text-body-secondary">Source</label>
+                <select class="form-select text-body-secondary" id="channel">
+                    <option value="" selected="">Select</option>
+                    <option value="islamabad">Facebook</option>
+                    <option value="lahore">Tiktok</option>
+                    <option value="karachi">Instagram</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="services_required" class="form-label text-body-secondary">Inquiry Status</label>
+                <select class="form-select text-body-secondary" id="services_required">
+                    <option value="" selected="">Select travel services</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="follow-up">Follow Up</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Qualifies">Qualifies</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="services_required" class="form-label text-body-secondary">Priority</label>
+                <select class="form-select text-body-secondary" id="services_required">
+                    <option value="" selected="">Select Priority</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="follow-up">Follow Up</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Qualifies">Qualifies</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="first_name_popup" class="form-label text-body-secondary">Phone Number</label>
+                <div class="input-icon-wrapper">
+                    <input type="text" class="form-control text-body-secondary" id="followup-date" placeholder="12345678">
+                </div>
+            </div>
+            <div class="col"> 
+                <div class="d-inline-flex gap-2 justify-content-end mt-3">
+                    <button type="button" class="btn btn-lg btn-outline-danger flex-fill flex-lg-shrink-0">
+                        Filter
+                    </button>
+                    <button type="button" class="btn btn-lg btn-info text-white flex-fill flex-lg-shrink-0">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Inquiry Form -->
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border">
+    <ul class="nav lead-source-tabs" id="leadSourceTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#all-leads" type="button" role="tab">
+                All Leads: 0
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#whatsapp-leads" type="button" role="tab">
+                WhatsApp: 5
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#facebook-leads" type="button" role="tab">
+                Facebook: 2
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#instagram-leads" type="button" role="tab">
+                Instagram: 1
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#referral-leads" type="button" role="tab">
+                Referral: 03
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="all-leads" role="tabpanel">
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 justify-content-between">
+                <form class="topbar-search w-100 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2"
+                    role="search">
+
+                    <!-- Search Input -->
+                    <div class="position-relative w-100">
+                        <img src="/src/assets/images/icons/search-icon.svg"
+                            alt="Search Icon"
+                            class="img-fluid">
+
+                        <input type="search"
+                            class="form-control bg-white"
+                            placeholder="Search..."
+                            aria-label="Search">
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch gap-2 leads-filters">
+
+                        <div class="w-100">
+                            <select class="form-select" id="all_agents">
+                                <option value="" selected>All Agents</option>
+                                <option value="individual">Individual</option>
+                                <option value="corporate">Corporate</option>
+                            </select>
+                        </div>
+
+                        <div class="w-100">
+                            <select class="form-select" id="all_statuses">
+                                <option value="" selected>All Statuses</option>
+                                <option value="individual">Individual</option>
+                                <option value="corporate">Corporate</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+
+                        <button type="button"
+                            class="btn btn-lg btn-outline-danger flex-fill flex-lg-shrink-0">
+                            Reset
+                        </button>
+
+                        <button type="button"
+                            class="btn btn-lg btn-info text-white flex-fill flex-lg-shrink-0">
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="table-responsive service-table-wrapper mt-3">
+                <table class="table service-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>Origin ID</th>
+                            <th>Name</th>
+                            <th>Information</th>
+                            <th>Customer Type</th>
+                            <th>Revenue</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="fw-medium">INQ-10003</span>
+                            </td>
+                            <td>
+                                <span class="category-badge category-badge--orange fw-medium">
+                                    INQ-10001
+                                </span>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase-Service Lead</span>
+                                    <div class="d-flex align-items-center gap-1"><small>Voluptatem Voluptat</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="service-name d-flex flex-column gap-1">
+                                    <span class="fw-medium">Chase Frank</span>
+                                    <div class="d-flex align-items-center gap-1"><small>+1 (569) 245-</small><small>|</small><small>latary@gmailinator.com</small></div>
+                                </div>
+                            </td>
+                            <td>
+                                B2C
+                            </td>
+                            <td>
+                                0.00
+                            </td>
+                            <td>
+                                <div class="status-list">
+                                    <span class="status-badge status-badge--new">
+                                        <span class="status-dot"></span>
+                                        Pending
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <!-- Three dots button -->
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                    <!-- Main Dropdown -->
+                                    <div class="lead-action-menu">
+                                        <!-- Nested Dropdown -->
+                                        <div class="nested-dropdown">
+
+                                                <a href="leads-workspace.html" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/edit-icon.svg" alt="Edit Icon">
+                                                    <span>Edit Lead</span>
+                                                </a>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/schedule-icon.svg" alt="Schedule Icon">
+                                                    <span>Schedule Follow-up</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/add-activity.svg" alt="Add Activity Icon">
+                                                    <span>Add Activity</span>
+                                                </button>
+
+                                                <div class="dropdown-divider"></div>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/create-quotation.svg" alt="Create Quotation Icon">
+                                                    <span>Create Quotation</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/convert-icon.svg" alt="Convert Icon">
+                                                    <span>Convert to Opportunity</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/close-icon.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as lost</span>
+                                                </button>
+
+                                                <button type="button" class="lead-action-item">
+                                                    <img src="/src/assets/images/icons/tick-circle.svg" alt="Create Quotation Icon">
+                                                    <span>Mark as Won</span>
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="whatsapp-leads" role="tabpanel">
+            Whatsap leads
+        </div>
+
+        <div class="tab-pane fade" id="facebook-leads" role="tabpanel">
+            Facebook leads
+        </div>
+
+        <div class="tab-pane fade" id="instagram-leads" role="tabpanel">
+            Instagram leads
+        </div>
+
+        <div class="tab-pane fade" id="referral-leads" role="tabpanel">
+            Referral Leads
+        </div>
+    </div>
+
+</div>
+
+
+{{/layout}}

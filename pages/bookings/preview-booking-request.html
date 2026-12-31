@@ -1,0 +1,571 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Back to desk -->
+<div class="booking-dossier-header p-4 bg-white">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+
+        <!-- Back to Desk -->
+        <a href="bookings.html" class="booking-dossier-back d-inline-flex align-items-center justify-content-center gap-2 text-dark rounded-5 p-2 px-3">
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </a>
+
+        <!-- Booking Information -->
+        <div class="booking-dossier-info flex-grow-1">
+            <div class="booking-dossier-meta d-flex align-items-center flex-wrap gap-2">
+                <a href="#" class="reservation-type">Bookings</a>
+                <span class="meta-separator"><i class="bi bi-chevron-right"></i></span>
+                <span class="reservation-type">BK-50005</span>
+            </div>
+
+            <h4 class="booking-dossier-title m-0 fw-semibold fs-6">
+                Booking Dossier &amp; Preview
+            </h4>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="booking-dossier-actions d-flex align-items-center flex-wrap gap-2">
+
+            <a href="booking-details.html" type="button" class="booking-dossier-action booking-dossier-action--primary text-decoration-none">
+                <i class="bi bi-pencil"></i>
+                Edit Booking
+            </a>
+
+            <button type="button" class="booking-dossier-action booking-dossier-action--print">
+                <i class="bi bi-printer"></i>
+                Print Manifest
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<!-- Page header -->
+<div class="booking-heading-card d-flex flex-md-row flex-column justify-content-between mt-3">
+    <div class="booking-heading-content">
+        <div class="booking-heading-icon">
+            <i class="bi bi-bookmark-check"></i>
+        </div>
+        <div class="booking-heading-text d-flex flex-column gap-2">
+            <div class="booking-heading-title d-flex flex-column gap-2 align-items-start">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="manifest-type">
+                        Reference
+                    </span>
+                    <span class="manifest-meta-separator">•</span>
+
+                    <span class="manifest-type">
+                        Individual
+                    </span>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <h4 class="fw-bold">BK-50015</h4>
+                    <button type="button" class="manifest-copy-btn d-flex align-items-center gap-2 py-1 px-2 border rounded-1 fw-semibold">
+                        <i class="bi bi-copy"></i>
+                        Copy Ref
+                    </button>
+                </div>
+                <p class="manifest-passenger-info mb-0">
+               Booked on: <strong>16 Oct 2026</strong>
+                <span>•</span>
+                Lead <strong>Hayes Powell</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex align-items-center gap-2 mt-3">
+        <span class="manifest-approval-status bg-warning border-warning text-dark d-flex align-items-center gap-2 px-3 py-2">
+            <i class="bi bi-exclamation-triangle text-dark"></i>
+            PENDING
+        </span>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Core Dossier Specifications
+            </h5>
+        </div>
+
+        <span class="manifest-reference-badge">SYS #15</span>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Booking Reference</span>
+                    <strong class="manifest-info-value text-primary">BK-50015</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Booking Date</span>
+                    <strong class="manifest-info-value">22 Oct 2026</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Booking Type</span>
+                    <strong class="manifest-info-value">Individual</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Customer Profile</span>
+                    <strong class="manifest-info-value">Hayes Powell <span class="manifest-info-value ms-2 text-body-secondary fw-medium">#3 • +1 (464) 777-6414</span></strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Lead Passenger</span>
+                    <strong class="manifest-info-value">Cleo Dotson</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Emergency Phone</span>
+                    <strong class="manifest-info-value">-</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Booking Owner / Staff</span>
+                    <strong class="manifest-info-value">EIS Admin</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Assigned Agent</span>
+                    <strong class="manifest-info-value">Direct Booking</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Opportunity ID</span>
+                    <strong class="manifest-info-value">#5</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Quotation ID</span>
+                    <strong class="manifest-info-value">#5</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Group Booking ID</span>
+                    <strong class="manifest-info-value">-</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Operating Branch</span>
+                    <strong class="manifest-info-value">Headquarters</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Passenger Manifest Count
+            </h5>
+        </div>
+
+        <span class="manifest-reference-badge">Group capacity breakdown</span>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Adults (12+ Yrs)</span>
+                    <strong class="fs-4">1</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Children (2-11 Yrs)</span>
+                    <strong class="fs-4">0</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Infants (<2 Yrs)</span>
+                    <strong class="fs-4">0</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Total Passengers</span>
+                    <strong class="fs-4">1</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-geo"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Itinerary & Travel Preferences
+            </h5>
+        </div>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Primary Destination</span>
+                    <strong>isb</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Departure Date</span>
+                    <strong>17 Oct 2026</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Return Date</span>
+                    <strong>One Way / TBD</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Travel Class</span>
+                    <strong>Economy</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Hotel Category</span>
+                    <strong>Standard</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Meal Plan</span>
+                    <strong>Room Only</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center align-items-start gap-2 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Transport Included</span>
+                    <strong class="badge border border-primary text-primary d-inline-block">Included/Yes</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center align-items-start gap-2 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Insurance Included</span>
+                    <strong class="badge border border-warning text-warning d-inline-block">No</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Umrah Travel Mode</span>
+                    <strong>-</strong>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="manifest-info-item d-flex flex-column justify-content-center gap-1 h-full py-2 px-3 border rounded-2">
+                    <span class="manifest-info-label text-uppercase fw-medium">Service Types Configured</span>
+                    <strong class="font-12">No explicit service types tag</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--green d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Financial Summary & Costing
+            </h5>
+        </div>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="row g-3">
+
+            <!-- Financial Breakdown -->
+            <div class="col-12 col-xl-7">
+                <div class="financial-breakdown-card p-3 p-md-4 h-100">
+
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="financial-card-title mb-0">Financial Breakdown</h6>
+                        <span class="financial-card-caption">Booking Summary</span>
+                    </div>
+
+                    <div class="financial-breakdown-list">
+
+                        <div class="financial-breakdown-item d-flex justify-content-between align-items-center gap-3">
+                            <span>Gross Value</span>
+                            <strong>PKR 40,000.00</strong>
+                        </div>
+
+                        <div class="financial-breakdown-item d-flex justify-content-between align-items-center gap-3">
+                            <span>Discount Applied</span>
+                            <strong>PKR 0.00</strong>
+                        </div>
+
+                        <div class="financial-breakdown-item d-flex justify-content-between align-items-center gap-3">
+                            <span>Applicable Tax</span>
+                            <strong>PKR 0.00</strong>
+                        </div>
+
+                        <div class="financial-breakdown-item d-flex justify-content-between align-items-center gap-3">
+                            <span>Supplier Cost (Net)</span>
+                            <strong>PKR 0.00</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Profit & Payables -->
+            <div class="col-12 col-xl-5">
+                <div class="financial-profit-card p-3 p-md-4 h-100">
+
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h6 class="financial-card-title mb-0">Profit &amp; Payables</h6>
+                    </div>
+
+                    <!-- Gross Profit -->
+                    <div class="financial-highlight-item financial-highlight-profit d-flex justify-content-between align-items-center gap-3 p-3 mb-3">
+                        <div>
+                            <span>Estimated Gross Profit</span>
+                            <strong>PKR 0.00</strong>
+                        </div>
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <!-- Outstanding Payable -->
+                    <div class="financial-highlight-item financial-highlight-outstanding d-flex justify-content-between align-items-center gap-3 p-3 mb-3">
+                        <div>
+                            <span>Outstanding Payable</span>
+                            <strong>PKR 40,000.00</strong>
+                        </div>
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+
+                    <!-- Agent Commission -->
+                    <div class="financial-highlight-item financial-highlight-commission d-flex justify-content-between align-items-center gap-3 p-3">
+                        <div>
+                            <span>Agent Commission</span>
+                            <strong>PKR 0.00</strong>
+                        </div>
+                        <i class="bi bi-percent"></i>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--red d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Passenger Manifest
+            </h5>
+        </div>
+    </div>
+    <div class="manifest-section-body">
+        <div class="booking-table-card">
+            <div class="table-responsive service-table-wrapper">
+                <table class="table service-table booking-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Passenger Name & Documents</th>
+                            <th>Type</th>
+                            <th>Email</th>
+                            <th>Phone / WhatsApp</th>
+                            <th>CNIC / ID</th>
+                            <th>Passport</th>
+                            <th>Nationality</th>
+                            <th class="text-end">Status</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+                        <tr>
+                            <td>#15</td>
+                            <td>
+                                <div class="traveler-info">
+                                    <div class="traveler-avatar"><img src="/src/assets/images/icons/avatar.png" alt="Avatar"></div>
+                                    <div class="traveler-details">
+                                        <strong class="traveler-name">BAHADUR KHAN</strong>
+                                        <span class="passport-number">Passenger ID #11</span>
+                                        <div class="traveler-tags">
+                                            <span class="travel-type"><i class="bi bi-image text-primary"></i> Photo</span>
+                                            <span class="travel-type"><i class="bi bi-passport text-success"></i> Passport</span>
+                                            <span class="travel-type"><i class="bi bi-file-arrow-up text-warning"></i> CNIC Front</span>
+                                            <span class="travel-type"><i class="bi bi-file-arrow-down text-danger"></i> CNIC Back</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge border font-12 text-secondary rounded-1">Adult</span></td>
+                            <td>saleman111@gmail.com</td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                <span>7983713459</span><span class="text-success"><i class="bi bi-whatsapp"></i> 0454545454</span>
+                                </div>
+                            </td>
+                            <td>42401-9132574-9</td>
+                            <td>PZ4167222</td>
+                            <td><span class="badge border rounded-1 text-secondary">PAK</span></td>
+                            <td>
+                                <div class="traveler-tags">
+                                    <span class="manifest-status">Active</span>
+                                </div>
+                            </td>      
+                        </tr>
+                        
+                        
+                        
+                        
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-list-ol"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                Attached Services Breakdown
+            </h5>
+        </div>
+    </div>
+    <div class="manifest-section-body">
+        <div class="booking-table-card">
+            <div class="table-responsive service-table-wrapper">
+                <table class="table service-table booking-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Service Category</th>
+                            <th>Operational Status</th>
+                            <th>Service Cost</th>
+                            <th class="text-end">Timestamp</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+                        <tr>
+                            <td>#17</td>
+                            <td>
+                                <div class="traveler-tags">
+                                    <span class="manifest-status menifest-status-confirmed">Transport</span>
+                                </div>
+                            </td>   
+                            <td>
+                                <div class="traveler-tags">
+                                    <span class="manifest-status menifest-status-draft">Pending</span>
+                                </div>
+                            </td>   
+                            <td>PKR 40,000.00</td>   
+                            <td class="text-end">16 Oct 2026, 10:37 AM</td>   
+                        </tr>
+                        
+                        
+                        
+                        
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-clock"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+               Record Timeline & Audit Trail
+            </h5>
+        </div>
+    </div>
+    <div class="manifest-section-body">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex flex-column gap-1">
+                <p class="font-12 text-secondary m-0">Created At</p>
+                <b class="font-12 text-secondary m-0">16 Oct 2026, 10:37 AM</b>
+            </div>
+            <div class="d-flex flex-column gap-1">
+                <p class="font-12 text-secondary m-0">Last Updated</p>
+                <b class="font-12 text-secondary m-0">16 Oct 2026, 10:37 AM</b>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex align-items-center gap-2 justify-content-end mt-3">
+    <button onclick="history.back()" type="button" class="booking-pricing-btn px-2 px-lg-3">
+        <i class="bi bi-arrow-left d-none d-md-block"></i>
+        Back to listing
+    </button>
+    <button type="button" class="booking-pricing-btn px-2 px-lg-3">
+        <i class="bi bi-pencil d-none d-md-block"></i>
+        Edit Menifest
+    </button>
+    <button type="button" class="booking-pricing-btn px-2 px-lg-3">
+        <i class="bi bi-printer d-none d-md-block"></i>
+        Print Manifest
+    </button>
+</div>
+{{/layout}}

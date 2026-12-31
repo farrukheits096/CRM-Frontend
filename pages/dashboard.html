@@ -9,7 +9,7 @@
   <div class="d-flex flex-wrap align-items-center gap-2">
     <button
     type="button"
-    class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle">
+    class="btn btn-lg btn-outline-secondary text-black d-flex align-items-center gap-2 border-secondary-subtle  dashboard-filter-button">
       <img src="/src/assets/images/icons/calendar.svg" alt="Calendar" class="img-fluid">
       <div class="topbar-date-picker">
           <input
@@ -22,8 +22,8 @@
       </div>
       <i class="bi bi-chevron-down small"></i>
     </button>
-    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2 ">
-      <img src="/src/assets/images/icons/export-report-icon.svg" alt="Export Icon" class="img-fluid"> Export Report
+    <button type="button" class="btn btn-lg btn-info text-white d-flex align-items-center gap-2">
+      <img src="/src/assets/images/icons/filters-icon.svg" alt="Filter Icon" class="img-fluid"> Filter
     </button>
   </div>
 </div>
@@ -32,11 +32,98 @@
 
 <!-- Stat cards -->
 <section class="stat-cards-wrap row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+  {{> stat-card color="blue" icon="/src/assets/images/icons/total-inquiries-icon.svg" label="Total Agents" value="10" trend="3.05" vsprev="+43" }}
+  {{> stat-card color="blue" icon="/src/assets/images/icons/trophy.svg" label="Total Wons" value="50" trend="3.05" vsprev="+43" }}
+  {{> stat-card color="blue" icon="/src/assets/images/icons/lost-leads.svg" label="Total Losts" value="40" trend="3.05" vsprev="+43" }}
   {{> stat-card color="blue" icon="/src/assets/images/icons/total-revenue-icon.svg" label="Total Revenue" value="PKR 12M" trend="3.05" vsprev="+2,550" }}
   {{> stat-card color="red" icon="/src/assets/images/icons/total-opportunities-icon.svg" label="Total Opportunities" value="428" trend="1.05" vsprev="-50" }}
   {{> stat-card color="blue" icon="/src/assets/images/icons/total-leads-icon.svg" label="Total Leads" value="843" trend="2.05" vsprev="+61" }}
   {{> stat-card color="blue" icon="/src/assets/images/icons/total-inquiries-icon.svg" label="Total Inquiries" value="1,200" trend="3.05" vsprev="+43" }}
 </section>
+
+<!-- Performance Target -->
+ <div class="performance-target-card mb-3">
+
+    <!-- Header -->
+    <div class="performance-target-header d-flex align-items-start justify-content-between flex-wrap gap-3">
+
+        <div>
+            <span class="performance-target-eyebrow mb-2">Current Performance Target</span>
+
+            <h5 class="performance-target-month mb-1 fs-3 fw-bold">November 2026</h5>
+
+            <span class="performance-target-date d-inline-flex gap-2 align-items-center">
+                <i class="bi bi-calendar3"></i>
+                01 Nov 2026 - 30 Nov 2026
+            </span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <span class="performance-target-status">
+                <span></span>
+                Active
+            </span>
+
+            <button type="button" class="performance-target-view-btn">
+                <i class="bi bi-eye"></i>
+                View Target
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="row g-3 performance-target-metrics">
+
+        <div class="col-6 col-lg-3">
+            <div class="performance-metric">
+                <span class="performance-metric-label">Deals Target</span>
+                <strong class="performance-metric-value">15</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="performance-metric">
+                <span class="performance-metric-label">Revenue Target</span>
+                <strong class="performance-metric-value">PKR 300,000</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="performance-metric">
+                <span class="performance-metric-label">Daily Calls Target</span>
+                <strong class="performance-metric-value">40 Calls</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="performance-metric">
+                <span class="performance-metric-label">Working Days</span>
+
+                <strong class="performance-working-days">
+                    Monday, Tuesday, Wednesday, Thursday, Friday, Saturday
+                </strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Broadcast Requirements -->
+    <div class="performance-broadcasts d-flex align-items-center flex-wrap gap-3">
+
+        <div class="broadcast-requirement d-flex align-items-center gap-2">
+            <span>Monday Broadcast:</span>
+            <span class="broadcast-required">Required</span>
+        </div>
+
+        <div class="broadcast-requirement d-flex align-items-center gap-2">
+            <span>Saturday Broadcast:</span>
+            <span class="broadcast-required">Required</span>
+        </div>
+
+    </div>
+
+</div>
 
 <!-- Row 1: Revenue and Booking summary -->
 <section class="row g-3 mb-3">

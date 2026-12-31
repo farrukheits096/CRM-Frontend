@@ -1,0 +1,340 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Quotation Follow-up</h3>
+    <p class="mb-0 text-orange">Pending Approval (Waiting)</p>
+  </div>
+  <div class="quotation-actions">
+    <!-- Change Phase Dropdown -->
+    <div class="action-dropdown">
+        <button type="button" class="action-btn change-phase-btn" id="changePhaseBtn">
+            <i class="bi bi-gear"></i>
+            <span>Change Phase</span>
+            <i class="bi bi-chevron-down dropdown-arrow"></i>
+        </button>
+
+        <div class="action-dropdown-menu" id="phaseMenu">
+            <button type="button">New</button>
+            <button type="button">In Progress</button>
+            <button type="button">Approved</button>
+            <button type="button">Rejected</button>
+        </div>
+    </div>
+    <!-- Edit Quotation -->
+    <button type="button" class="action-btn edit-quotation-btn">
+        <img src="/src/assets/images/icons/edit-icon-white.svg" alt="Edit">
+        <span>Edit Quotation</span>
+    </button>
+    <!-- More Actions -->
+    <div class="action-dropdown">
+        <button type="button" class="action-btn more-actions-btn" id="moreActionsBtn"
+            aria-label="More actions">
+        <img src="/src/assets/images/icons/three-dots.svg" alt="Three dots">
+        </button>
+
+        <div class="action-dropdown-menu more-actions-menu" id="moreActionsMenu">
+            <button type="button">View Quotation</button>
+            <button type="button">Download PDF</button>
+            <button type="button">Delete Quotation</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<div class="quotation-info row g-3">
+    <!-- Quotation Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="info-card">
+            <div class="info-icon info-icon--blue">
+                <img src="/src/assets/images/icons/quotation-icon-followup.svg" alt="Quotation Icon">
+            </div>
+            <div class="info-label">Quotation</div>
+            <div class="info-value-row">
+                <h5 class="info-value">QT-4001</h5>
+                <span class="info-tag info-tag--blue">
+                    Version <i class="bi bi-arrow-up"></i>
+                </span>
+            </div>
+            <p class="info-description fw-semibold">Creater: 02 Sep 2026</p>
+        </div>
+    </div>
+    <!-- Customer Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="info-card">
+            <div class="info-icon info-icon--red">
+                <img src="/src/assets/images/icons/customer-icon-followup.svg" alt="Customer Icon">
+            </div>
+            <div class="info-label">Customer</div>
+            <div class="info-value-row">
+                <h5 class="info-value">Fazal Manan</h5>
+            </div>
+            <a href="#" class="info-tag info-tag--red">
+                View Profile <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    <!-- Opportunity Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="info-card">
+            <div class="info-icon info-icon--green">
+                <img src="/src/assets/images/icons/opportunity-followup.svg" alt="Opportunity Icon">
+            </div>
+            <div class="info-label">Opportunity</div>
+
+            <div class="info-value-row">
+                <h5 class="info-value">OOP-30001</h5>
+                <a href="#" class="info-tag info-tag--blue">
+                    View <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <p class="info-description">Umrah Package for 2...</p>
+        </div>
+    </div>
+    <!-- Amount Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="info-card">
+            <div class="info-icon info-icon--red">
+                <img src="/src/assets/images/icons/amount-followup.svg" alt="Amount Icon">
+            </div>
+            <div class="info-label">Amount</div>
+            <div class="info-value-row">
+                <h5 class="info-value">PKR 40,600.00</h5>
+            </div>
+            <p class="info-description">Valid Until: 2026-09-09 00:00:0</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="followup-schedule-card">
+    <div class="followup-schedule-header">
+        Schedule Next Follow-Up
+    </div>
+    <div class="followup-schedule-body">
+        <form>
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="followupDate" class="form-label">
+                        Next Follow-up Date
+                    </label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        id="followupDate"
+                        value="2026-09-05"
+                    >
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="followupType" class="form-label">
+                        Follow-up Type
+                    </label>
+
+                    <select class="form-select" id="followupType">
+                        <option value="phone" selected>Phone Call</option>
+                        <option value="email">Email</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="whatsapp">WhatsApp</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="assignedCustomer" class="form-label">
+                        Assigned to Customer
+                    </label>
+
+                    <select class="form-select" id="assignedCustomer">
+                        <option value="fazal" selected>Fazal Manna</option>
+                        <option value="customer2">Customer Two</option>
+                        <option value="customer3">Customer Three</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="reminderTime" class="form-label">
+                        Reminder Time
+                    </label>
+
+                    <select class="form-select" id="reminderTime">
+                        <option value="11:00" selected>11:00AM</option>
+                        <option value="12:00">12:00PM</option>
+                        <option value="13:00">01:00PM</option>
+                        <option value="14:00">02:00PM</option>
+                        <option value="15:00">03:00PM</option>
+                    </select>
+                </div>
+            </div>
+            <div class="followup-schedule-action">
+                <button type="button" class="btn btn-info text-white">
+                    <img src="/src/assets/images/icons/schedule-calendar.svg" alt="Schedule calendar">
+                    Schedule
+                </button>
+            </div>
+            <div class="followup-schedule-alert">
+                <i class="bi bi-exclamation-circle"></i>
+                <span>
+                    You will be reminded on the next selected date at the structured time
+                </span>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="customer-response-card">
+    <div class="customer-response-header">
+        <h5>Customer Response</h5>
+        <p>Update the customer response status and take appropriate action.</p>
+    </div>
+    <div class="customer-response-body">
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="response-option response-option--accepted">
+                    <div class="response-icon">
+                        <img src="/src/assets/images/icons/check-green.svg" alt="Check Green">
+                    </div>
+                    <h6>Quotation Accepted</h6>
+                    <p>
+                        Customer is happy with the quotation and ready to proceed
+                    </p>
+                    <button type="button" class="response-btn">
+                        Convert to Booking
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="response-option response-option--revision">
+                    <div class="response-icon">
+                        <img src="/src/assets/images/icons/pencil-orange.svg" alt="Close Icon">
+                    </div>
+                    <h6>Revision Requested</h6>
+                    <p>
+                        Customer has requested changes in the quotation details.
+                    </p>
+                    <button type="button" class="response-btn">
+                        Create New Version
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="response-option response-option--rejected">
+                    <div class="response-icon">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                    <h6>Quotation Rejected</h6>
+                    <p>
+                        Customer is not interested in the quotation details.
+                    </p>
+                    <button type="button" class="response-btn">
+                        Close as lost
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="response-option response-option--no-response">
+                    <div class="response-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <h6>No Response</h6>
+                    <p>
+                        Customer is not responded yet. set another follow-up schedule.
+                    </p>
+                    <button type="button" class="response-btn">
+                        Schedule Follow-up
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="customer-activity-card">
+
+    <!-- Header -->
+    <div class="customer-activity-header">
+        <div>
+            <h5>Customer Response</h5>
+            <p>Update the customer response status and take appropriate action.</p>
+        </div>
+
+        <a href="#" class="view-all-link">View All</a>
+    </div>
+
+    <!-- Timeline Body -->
+    <div class="customer-activity-body">
+
+        <div class="activity-timeline">
+
+            <!-- Email Opened -->
+            <div class="activity-item activity-item--email">
+                <div class="activity-timeline-icon">
+                    <img src="/src/assets/images/icons/email-opened.svg" alt="Email Opened">
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-date">March 12, 2023</span>
+                    <h6>Email Opened</h6>
+                    <p>Customer Opened the quotation email.</p>
+                </div>
+            </div>
+
+            <!-- WhatsApp Delivered -->
+            <div class="activity-item activity-item--whatsapp">
+                <div class="activity-timeline-icon">
+                    <img src="/src/assets/images/icons/whatsapp-delivered.svg" alt="Whatsapp Delivered">
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-date">March 12, 2023</span>
+                    <h6>WhatsApp Delivered</h6>
+                    <p>Quotation sent via WhatsApp to +92300 1234567</p>
+                </div>
+            </div>
+
+            <!-- Email Sent -->
+            <div class="activity-item activity-item--sent">
+                <div class="activity-timeline-icon">
+                    <img src="/src/assets/images/icons/email-sent.svg" alt="Email Sent">
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-date">March 12, 2023</span>
+                    <h6>Email Sent</h6>
+                    <p>Quotation QT-40001 Created</p>
+                </div>
+            </div>
+
+            <!-- Note Added -->
+            <div class="activity-item activity-item--note">
+                <div class="activity-timeline-icon">
+                    <img src="/src/assets/images/icons/note-added.svg" alt="Note Added">
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-date">March 12, 2023</span>
+                    <h6>Note Added</h6>
+                    <p>Customer is interested in 5 star hotels.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- View More -->
+        <div class="activity-view-more">
+            <a href="#">
+                View More Activities
+                <i class="bi bi-chevron-down"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{{/layout}}

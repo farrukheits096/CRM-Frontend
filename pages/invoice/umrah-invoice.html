@@ -1,0 +1,426 @@
+
+{{#> layout title="Umrah" }}
+
+<!-- Page Header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+    <div>
+        <h3 class="page-title mb-1">UMRAH Invoice</h3>
+    </div>
+
+    <div class="d-inline-flex gap-2">
+        <a href="umrah-create.html" class="btn btn-lg btn-info text-white">
+            <i class="bi bi-plus"></i> Add New
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="tab-content customer-type-content mb-3 p-4 bg-white rounded-3 border">
+    <form action="#" method="GET">
+        <div class="row g-3">
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="partyName" class="form-label text-body-secondary">Party Name</label>
+                <input type="text" class="form-control" id="partyName" name="party_name">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="phone" class="form-label text-body-secondary">Phone</label>
+                <input type="text" class="form-control" id="phone" name="phone">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="fromDate" class="form-label text-body-secondary">From:</label>
+                <input type="date" class="form-control" id="fromDate" name="from_date">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="toDate" class="form-label text-body-secondary">To:</label>
+                <input type="date" class="form-control" id="toDate" name="to_date">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="departureFrom" class="form-label text-body-secondary">Departure From:</label>
+                <input type="date" class="form-control" id="departureFrom" name="departure_from">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="departureTo" class="form-label text-body-secondary">Departure To:</label>
+                <input type="date" class="form-control" id="departureTo" name="departure_to">
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="item" class="form-label text-body-secondary">Item:</label>
+                <select class="form-select" id="item" name="item">
+                    <option value="" selected>Select</option>
+                    <option>UMRAH BY BUS</option>
+                    <option>UMRAH BY AIR</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+                <label for="salesman" class="form-label text-body-secondary">Salesman:</label>
+                <select class="form-select" id="salesman" name="salesman">
+                    <option value="" selected>Select</option>
+                    <option>Asim</option>
+                    <option>Anas</option>
+                    <option>Haris</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-lg btn-primary text-white flex-fill">
+                    Filter
+                </button>
+
+                <a href="#" class="btn btn-lg btn-outline-danger flex-fill">
+                    Reset
+                </a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<!-- Umrah Table -->
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border bg-white">
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="all-umrah" role="tabpanel">
+
+            <!-- Table Controls -->
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 justify-content-between">
+
+                <div class="d-flex gap-2 align-items-center">
+                    <label for="entries" class="form-label text-body-secondary m-0">Show</label>
+
+                    <select class="form-select text-body-secondary" id="entries">
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                    </select>
+
+                    <label class="form-label text-body-secondary m-0">entries</label>
+                </div>
+
+                <div class="position-relative">
+                    <input type="search" class="form-control bg-white"
+                        placeholder="Search..." aria-label="Search">
+                </div>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive service-table-wrapper mt-3">
+
+                <table class="table service-table invoices-table align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Invoice#</th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Item
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Customer
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Phone
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Date
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    PaxName
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Ref #
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    PNR
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Sector
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Departure Date
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Total
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Paid
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Voucher
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Mode
+                                </button>
+                            </th>
+                            <th>
+                                <button type="button" class="btn btn-default p-0">
+                                    <img src="/src/assets/images/icons/sort-vertical.svg" width="15" alt="Sort Icon">
+                                    Posting Status
+                                </button>
+                            </th>
+                            <th>Action</th>
+                        </tr>
+
+                        <!-- Filter Inputs -->
+                        <tr class="table-filter-row">
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search Item"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search Customer"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search Phone"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search Date"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search Pax"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Ref #"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="PNR"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Sector"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td><input type="text" class="form-control form-control-sm" placeholder="Search"></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Row 1 -->
+                        <tr>
+                            <td>20</td>
+                            <td>UMRAH BY BUS</td>
+                            <td>jan zaib</td>
+                            <td>03124455213</td>
+                            <td>30/11/2026</td>
+                            <td>test</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>05/12/2026</td>
+                            <td>1205.00</td>
+                            <td>1310.00</td>
+                            <td>BR26110005</td>
+                            <td>BANK</td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2 -->
+                        <tr>
+                            <td>14</td>
+                            <td>UMRAH BY BUS</td>
+                            <td>ANS</td>
+                            <td>03024426095</td>
+                            <td>16/10/2026</td>
+                            <td>AXZ</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>31/10/2026</td>
+                            <td>1111122222.00</td>
+                            <td>1111122222.00</td>
+                            <td>CR26100008</td>
+                            <td>CASH</td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3 -->
+                        <tr>
+                            <td>11</td>
+                            <td>UMRAH BY BUS</td>
+                            <td>gohar</td>
+                            <td>03165599595</td>
+                            <td>18/09/2026</td>
+                            <td>testing</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>19/09/2026</td>
+                            <td>1000.00</td>
+                            <td>0.00</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4 -->
+                        <tr>
+                            <td>7</td>
+                            <td>UMRAH BY BUS</td>
+                            <td>gohar</td>
+                            <td>03165599595</td>
+                            <td>18/09/2026</td>
+                            <td>testing</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>19/09/2026</td>
+                            <td>1000.00</td>
+                            <td>1000.00</td>
+                            <td>CR26090003</td>
+                            <td>CASH</td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5 -->
+                        <tr>
+                            <td>5</td>
+                            <td>UMRAH BY AIR</td>
+                            <td>somiiii</td>
+                            <td>898766555</td>
+                            <td>18/09/2026</td>
+                            <td>IIII</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>30/09/2026</td>
+                            <td>1000.00</td>
+                            <td>0.00</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 6 -->
+                        <tr>
+                            <td>4</td>
+                            <td>UMRAH BY BUS</td>
+                            <td>gohar</td>
+                            <td>03165599595</td>
+                            <td>18/09/2026</td>
+                            <td>test</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>16/09/2026</td>
+                            <td>700.00</td>
+                            <td>700.00</td>
+                            <td>BR26090001</td>
+                            <td>BANK</td>
+                            <td><span class="badge bg-primary font-12">Approved</span></td>
+                            <td>
+                                <div class="lead-action-dropdown">
+                                    <button type="button" class="dropdown-toggle-btn" aria-label="More actions">
+                                        <img src="/src/assets/images/icons/more-button.svg" alt="More actions">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer / Pagination -->
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 py-3">
+
+                <div class="text-body-secondary small">
+                    Showing 1 to 6 of 6 entries
+                </div>
+
+                <nav class="table-pagination pt-3 pb-4 mt-2" aria-label="Umrah pagination">
+                    <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">
+                                <span class="d-none d-sm-inline">Previous</span>
+                            </a>
+                        </li>
+
+                        <li class="page-item active" aria-current="page">
+                            <a class="page-link" href="#">1</a>
+                        </li>
+
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">
+                                <span class="d-none d-sm-inline">Next</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{{/layout}}

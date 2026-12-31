@@ -1,0 +1,554 @@
+.leads-top-filters{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    align-items: flex-end;
+
+    @media (max-width: 1300px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 991.98px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.lead-source-tabs {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    border: 1px solid #D5DFEB;
+    border-radius: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+
+    .nav-item {
+        flex: 0 0 auto;
+
+        &:not(:last-child) {
+            border-right: 1px solid #D5DFEB;
+        }
+    }
+
+    .nav-link {
+        padding: 12px 17px;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+
+        &.active {
+            background: #F5F8FC;
+            color: #334155;
+        }
+
+        &:hover:not(.active) {
+            background: #F8FAFC;
+        }
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        width: 100%;
+
+        .nav-link {
+            padding: 10px 13px;
+            font-size: 13px;
+        }
+    }
+}
+
+.leads-filters{
+    .form-select{
+        height: 44px;
+        min-height: 44px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        box-shadow: none;
+        background-color: transparent;
+        min-width: 200px;
+        width: 100%;
+        option{
+            color: #64748B;
+        }
+    }
+}
+.lead-action-dropdown {
+    position: relative;
+
+    .dropdown-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    // Main dropdown
+    .lead-action-menu {
+        position: fixed;
+        z-index: 9999;
+        width: 226px;
+        padding: 12px 0;
+        background: #fff;
+        border: 1px solid #DDE5EF;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+        display: none;
+
+        &.show {
+            display: block;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            margin: 12px 0;
+            background: #DDE5EF;
+        }
+    }
+
+    // Shared menu items
+    .lead-action-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 45px;
+        padding: 8px 20px;
+        border: 0;
+        background: transparent;
+        color: #647894;
+        font-size: 14px !important;
+        font-weight: 400;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        text-decoration: none;
+
+        img {
+            width: 17px;
+            flex-shrink: 0;
+            color: #172238;
+            font-size: 15px;
+        }
+
+        &:hover {
+            background: #F5F8FC;
+        }
+    }
+
+    // Nested submenu wrapper
+    .nested-dropdown {
+        position: relative;
+    }
+
+    // Nested submenu
+    .nested-dropdown-menu {
+    position: fixed;
+    z-index: 10000;
+    width: 240px;
+    padding: 12px 0;
+    background: #fff;
+    border: 1px solid #DDE5EF;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    display: none;
+
+    &.show {
+        display: block;
+    }
+
+        .dropdown-divider {
+            height: 1px;
+            margin: 12px 0;
+            background: #DDE5EF;
+        }
+    }
+
+    // Quick Actions toggle
+    .nested-dropdown-toggle {
+        .bi-chevron-right {
+            width: auto;
+            margin-left: auto;
+            font-size: 13px;
+        }
+    }
+}
+
+
+.form-section-card {
+    background: #fff;
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .form-section-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #E8EDF3;
+        color: #0F172A;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .form-section-body {
+        padding: 24px 23px 22px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .form-control,
+    .form-select {
+        height: 44px;
+        border: 1px solid #94A3B8;
+        border-radius: 8px;
+        color: #172033;
+        font-size: 14px;
+        box-shadow: none;
+        background-color: #fff;
+
+        &:focus {
+            border-color: #13A9E8;
+            box-shadow: 0 0 0 2px rgba(19, 169, 232, 0.1);
+        }
+    }
+
+    .form-control[type="file"] {
+        padding: 0;
+        overflow: hidden;
+        line-height: 42px;
+
+        &::file-selector-button {
+            height: 42px;
+            margin: 0 14px 0 0;
+            padding: 0 13px;
+            border: 0;
+            border-right: 1px solid #A8B9D0;
+            background: #F8FAFC;
+            color: #0F172A;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    }
+
+    .form-select {
+        padding-left: 13px;
+        cursor: pointer;
+    }
+
+    .upload-help-text {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 9px;
+        color: #91A4C0;
+        font-size: 14px;
+        line-height: 1.5;
+
+        i {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: #647894;
+            font-size: 16px;
+        }
+    }
+
+    .passport-scan-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 44px;
+        margin-top: 19px;
+        padding: 0 13px;
+        border: 1px solid #13A9E8;
+        border-radius: 7px;
+        background: #13A9E8;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 2px 4px rgba(19, 169, 232, 0.2);
+
+        &:hover {
+            background: #0798D5;
+            border-color: #0798D5;
+        }
+    }
+
+    // Mobile
+    @media (max-width: 575.98px) {
+        .form-section-header {
+            padding: 16px;
+            font-size: 15px;
+        }
+
+        .form-section-body {
+            padding: 18px 16px;
+        }
+
+        .form-label {
+            font-size: 13px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 42px;
+            font-size: 13px;
+        }
+
+        .form-control[type="file"] {
+            line-height: 40px;
+
+            &::file-selector-button {
+                height: 40px;
+                font-size: 12px;
+            }
+        }
+
+        .upload-help-text {
+            font-size: 12px;
+        }
+
+        .passport-scan-btn {
+            height: 39px;
+            font-size: 13px;
+        }
+    }
+}
+
+.form-section-card {
+    background: #fff;
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .form-section-header {
+        padding: 20px 23px;
+        border-bottom: 1px solid #E8EDF3;
+        color: #172033;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .form-section-body {
+        padding: 24px 20px 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .form-control,
+    .form-select {
+        height: 44px;
+        border: 1px solid #A8B9D0;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #172033;
+        font-size: 13px;
+        box-shadow: none;
+
+        &::placeholder {
+            color: #7186A4;
+            opacity: 1;
+        }
+
+        &:focus {
+            border-color: #13A9E8;
+            box-shadow: 0 0 0 2px rgba(19, 169, 232, 0.1);
+        }
+    }
+
+    input[type="date"].form-control {
+        color: #7186A4;
+    }
+
+    input[type="number"].form-control {
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            margin: 0;
+            appearance: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .form-section-header {
+            padding: 16px;
+            font-size: 15px;
+        }
+
+        .form-section-body {
+            padding: 18px 16px;
+        }
+
+        .form-label {
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 42px;
+            font-size: 13px;
+        }
+    }
+}
+// Sidebar Form Cards
+.sidebar-form-card {
+    .form-section-header {
+        padding: 24px 25px;
+        font-size: 17px;
+    }
+
+    .form-section-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        margin-bottom: 9px;
+        font-size: 15px;
+    }
+
+    .form-control {
+        height: 44px;
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    input[type="file"].form-control {
+        padding: 0;
+
+        &::file-selector-button {
+            height: 46px;
+            margin-right: 14px;
+            padding: 0 14px;
+            border: 0;
+            border-right: 1px solid #A8B9D0;
+            background: #fff;
+            color: #172033;
+            font-size: 14px;
+            cursor: pointer;
+            &:hover{
+                background-color: #fff !important;
+            }
+        }
+    }
+
+    input.fw-semibold {
+        color: #172033;
+        font-size: 15px;
+        font-weight: 600;
+    }
+}
+
+// Workspace Action Buttons
+.workspace-action-card {
+    .form-section-body {
+        padding: 42px 25px;
+    }
+
+    .workspace-save-btn,
+    .workspace-discard-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        height: 47px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .workspace-save-btn {
+        background: #13A9E8;
+        border: 1px solid #13A9E8;
+        color: #fff;
+        box-shadow: 0 2px 4px rgba(19, 169, 232, 0.15);
+
+        i {
+            font-size: 20px;
+        }
+
+        &:hover {
+            background: #0798D5;
+            border-color: #0798D5;
+            box-shadow: 0 3px 8px rgba(19, 169, 232, 0.25);
+        }
+    }
+
+    .workspace-discard-btn {
+        background: #fff;
+        border: 1px solid #FF454F;
+        color: #FF454F;
+
+        &:hover {
+            background: #FF454F;
+            color: #fff;
+        }
+    }
+}
+
+// Mobile
+@media (max-width: 575.98px) {
+    .sidebar-form-card {
+        .form-section-header {
+            padding: 17px;
+            font-size: 15px;
+        }
+
+        .form-section-body {
+            padding: 18px;
+        }
+
+        .form-label {
+            font-size: 13px;
+        }
+
+        .form-control {
+            height: 42px;
+            font-size: 13px;
+        }
+    }
+
+    .workspace-action-card {
+        .form-section-body {
+            padding: 22px 18px;
+            gap: 14px !important;
+        }
+
+        .workspace-save-btn,
+        .workspace-discard-btn {
+            height: 43px;
+            font-size: 13px;
+        }
+    }
+}

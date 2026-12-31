@@ -1,0 +1,355 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Page header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+  <div>
+    <h3 class="page-title mb-1">Review and Send Quotation</h3>
+    <p class="text-body-secondary mb-0">Review the quotation details below before sending to the customer.</p>
+  </div>
+</div>
+
+<hr class="opacity-25 bg-secondary" />
+
+<div class="row g-3">
+    <!-- Customer Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="quotation-info-card d-flex align-items-start gap-3 p-3 rounded-3 bg-white h-full border">
+            <div class="quotation-info-icon d-flex align-items-center justify-content-center quotation-info-icon--purple">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <div class="quotation-info-content">
+                <span class="quotation-info-label">Customer</span>
+                <h6>Ahmed Khan</h6>
+                <p>Individual Customer</p>
+                <a href="#" class="quotation-info-link">View Details</a>
+            </div>
+        </div>
+    </div>
+    <!-- Quotation Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="quotation-info-card d-flex align-items-start gap-3 p-3 rounded-3 bg-white h-full border">
+            <div class="quotation-info-icon d-flex align-items-center justify-content-center quotation-info-icon--blue">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <div class="quotation-info-content">
+                <span class="quotation-info-label">Quotation</span>
+                <h6>QT-2024-00056</h6>
+                <p>Created on: 12 May 2024</p>
+                <p>Valid until: 26 May 2024 (15 Days)</p>
+            </div>
+        </div>
+    </div>
+    <!-- Package Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="quotation-info-card d-flex align-items-start gap-3 p-3 rounded-3 bg-white h-full border">
+            <div class="quotation-info-icon d-flex align-items-center justify-content-center quotation-info-icon--green">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+
+            <div class="quotation-info-content">
+                <span class="quotation-info-label">Package</span>
+                <h6>Umrah Package</h6>
+                <p>Travel Date: 10 Jun 2024</p>
+                <p>Passengers: 2 Adults</p>
+            </div>
+        </div>
+    </div>
+    <!-- Currency Card -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="quotation-info-card d-flex align-items-start gap-3 p-3 rounded-3 bg-white h-full border">
+            <div class="quotation-info-icon d-flex align-items-center justify-content-center quotation-info-icon--orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <div class="quotation-info-content">
+                <span class="quotation-info-label">Currency</span>
+                <h6>PKR - Pakistani Rupee</h6>
+                <p>Exchange Rate</p>
+                <p>1 PKR = 1 PKR</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="inquiry-tabs-wrapper p-4 rounded-2 border mt-3">
+    <!-- Tab Contents -->
+    <div class="tab-content inquiry-tab-content" id="inquiryTabContent">   
+        <div class="d-flex align-items-center justify-content-between">
+            <h6 class="inquiry-form__title p-0">Items &amp; Services</h6>
+            <div class="d-flex align-items-center gap-2 inquiry-form__actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus"></i>
+                    Add item
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive service-table-wrapper mt-3">
+            <table class="table service-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Item / Service</th>
+                        <th>Qty</th>
+                        <th>Unit Price (PKR)</th>
+                        <th>Discount (%)</th>
+                        <th>Discounted Amount (PKR)</th>
+                        <th>Tax (PKR)</th>
+                        <th>Total (PKR)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            5%
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            8,208.00
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            5%
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            8,208.00
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            5%
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            8,208.00
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            5%
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            8,208.00
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="fw-medium">1</span>
+                        </td>
+                        <td>
+                            <div class="service-name d-flex flex-column gap-1">
+                                <span class="fw-medium">Return Air Ticket(LHE-JED-LHE)</span>
+                                <div class="d-flex align-items-center gap-1"><small>Saudi Airlines</small> - <small>Economy</small></div>
+                            </div>
+                        </td>
+                        <td>
+                            2
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            5%
+                        </td>
+                        <td>
+                            120,000.00
+                        </td>
+                        <td>
+                            8,208.00
+                        </td>
+                        <td>
+                            240,000.00
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="row mt-3">
+    <div class="col-md-4">
+        <div class="pricing-summary-card p-3 p-md-4">
+            <h6 class="summary-card-title mb-3">Pricing &amp; Discounts</h6>
+            <!-- Sub Total Before Discount -->
+            <div class="summary-row d-flex align-items-center justify-content-between gap-3 mb-1">
+                <span>Sub Total (Before Discount)</span>
+                <strong>PKR 500,000.00</strong>
+            </div>
+            <!-- Total Discount -->
+            <div class="summary-row summary-discount d-flex align-items-center justify-content-between gap-3 pb-3 mb-3">
+                <span>Total Discount (5%)</span>
+                <strong>- PKR 22,500.00</strong>
+            </div>
+            <!-- Sub Total After Discount -->
+            <div class="summary-row d-flex align-items-center justify-content-between gap-3 mb-4">
+                <strong>Sub Total (After Discount)</strong>
+                <strong>PKR 477,500.00</strong>
+            </div>
+            <!-- Discount Information -->
+            <div class="summary-info d-flex align-items-center gap-3 p-3">
+                <i class="bi bi-info-circle"></i>
+                <span>5% discount has been applied on eligible items.</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="pricing-summary-card p-3 p-md-4">
+            <h6 class="summary-card-title mb-3">Taxes</h6>
+            <div class="table-responsive service-table-wrapper mt-3">
+                    <table class="table service-table total-tax-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tax Name</th>
+                                <th>Rate(%)</th>
+                                <th>Taxable Amount (PKR)</th>
+                                <th>Tax Amount (PKR)</th>
+                            </tr>
+                        </thead>
+        
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="fw-medium">Sales Tax <br>(Standard Rate)</span>
+                                </td>
+                                <td>
+                                    17%
+                                </td>
+                                <td>
+                                    90,500.00
+                                </td>
+                                <td>
+                                    16,290.00
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
+            <!-- Sub Total After Discount -->
+            <div class="summary-row d-flex align-items-center justify-content-between gap-3 mt-4">
+                <strong class="fw-bold">Total Tax</strong>
+                <strong class="fw-bold">15,390.00</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="pricing-summary-card p-3 p-md-4">
+            <h6 class="summary-card-title mb-3">Grand Total</h6>
+            <!-- Sub Total -->
+            <div class="summary-row d-flex align-items-center justify-content-between gap-3 mb-1">
+                <span>Sub Total (After Discount)</span>
+                <strong>PKR 477,500.00</strong>
+            </div>
+            <!-- Total Tax -->
+            <div class="summary-row d-flex align-items-center justify-content-between gap-3 pb-3">
+                <span>Total Tax</span>
+                <strong>15,390.00</strong>
+            </div>
+            <!-- Grand Total Amount -->
+            <div class="summary-row summary-grand-total d-flex align-items-center justify-content-between gap-3">
+                <strong>Total Amount</strong>
+                <strong>PKR 492,890.00</strong>
+            </div>
+            <!-- Amount in Words -->
+            <div class="summary-amount-words">
+                <label class="form-label mb-2">Amount in Words</label>
+                <div class="py-2 px-3">
+                    Four Hundred Ninety Two Thousand<br>
+                    Eight Hundred Ninety Rupees Only
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex align-items-center gap-2 mt-4 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary">
+            <i class="bi bi-save2"></i> Save as Draft
+        </button>
+        <a href="send-quotation.html" type="submit" class="btn btn-primary text-white btn-lg">
+            <i class="bi bi-send"></i> Send Quotation
+        </a>
+    </div>
+</div>
+{{/layout}}

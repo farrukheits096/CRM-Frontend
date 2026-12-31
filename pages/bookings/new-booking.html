@@ -1,0 +1,967 @@
+{{#> layout title="Add Inquiry" }}
+
+
+<div class="manual-booking-page py-4">
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div class="manual-booking-heading d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h5 class="fw-bold mb-1">Step 1: Create Manual Booking</h5>
+                <p class="text-secondary mb-0">
+                    Setup Customer, Passengers, Financial Baseline, and Select Travel Services with Live Commissions.
+                </p>
+            </div>
+            <span class="badge text-bg-primary px-3 py-2 text-white">Step 1 of 2</span>
+        </div>
+
+        <div class="row g-4 align-items-start">
+
+            <!-- Main Content -->
+            <div class="col-12 col-xl-8">
+                <div class="form-section-card mb-4">
+
+                    <!-- Header -->
+                    <div class="form-section-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="manual-booking-icon d-flex align-items-center justify-content-center rounded-2 text-primary">
+                                <i class="bi bi-person-plus"></i>
+                            </div>
+
+                            <div>
+                                <h6 class="mb-1 fw-semibold">Customer Billing Profile</h6>
+                                <p class="text-secondary small mb-0">
+                                    Select an existing verified client or register a new contact.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Clickable Tabs -->
+                        <ul class="nav nav-pills manual-customer-toggle" id="customerTabs" role="tablist">
+
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link active"
+                                    id="new-customer-tab"
+                                    data-bs-toggle="pill"
+                                    data-bs-target="#newCustomer"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="newCustomer"
+                                    aria-selected="true">
+
+                                    <i class="bi bi-person-plus me-1"></i>
+                                    New Customer
+                                </button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link"
+                                    id="existing-client-tab"
+                                    data-bs-toggle="pill"
+                                    data-bs-target="#existingClient"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="existingClient"
+                                    aria-selected="false">
+
+                                    <i class="bi bi-person-check me-1"></i>
+                                    Existing Client
+                                </button>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="form-section-body">
+
+                        <div class="tab-content" id="customerTabsContent">
+
+                            <!-- New Customer Tab -->
+                            <div
+                                class="tab-pane fade show active"
+                                id="newCustomer"
+                                role="tabpanel"
+                                aria-labelledby="new-customer-tab"
+                                tabindex="0">
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label for="customerFirstName" class="form-label">
+                                            Customer Name <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                            <input type="text" class="form-control" id="customerFirstName" placeholder="e.g. John">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="customerPhone" class="form-label">
+                                            Phone Number <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                            <input type="tel" class="form-control" id="customerPhone" placeholder="+92 300 1234567">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="customerWhatsapp" class="form-label">WhatsApp Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-whatsapp"></i></span>
+                                            <input type="tel" class="form-control" id="customerWhatsapp" placeholder="+92 300 1234567">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="customerEmail" class="form-label">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                            <input type="email" class="form-control" id="customerEmail" placeholder="client@example.com">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Existing Client Tab -->
+                            <div
+                                class="tab-pane fade"
+                                id="existingClient"
+                                role="tabpanel"
+                                aria-labelledby="existing-client-tab"
+                                tabindex="0">
+
+                                <div class="existing-client-selector">
+
+                                    <!-- Customer Directory -->
+                                    <div id="clientDirectory">
+
+                                        <label for="clientSearch" class="form-label">
+                                            Search Client Directory <span class="text-danger">*</span>
+                                        </label>
+
+                                        <div class="input-group existing-client-search">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-search"></i>
+                                            </span>
+                                            <input type="search" class="form-control" id="clientSearch"
+                                                placeholder="Search by name, phone, or email...">
+                                        </div>
+
+                                        <div class="existing-client-list d-none" id="clientList">
+
+                                            <button type="button" class="existing-client-option"
+                                                data-id="1"
+                                                data-name="Cleo Dotson"
+                                                data-phone="+1 (159) 868-8874"
+                                                data-email="ryqyv@mailinator.com"
+                                                data-company="Mcintosh and Hoffman Trading"
+                                                data-type="B2C">
+
+                                                <span class="existing-client-avatar">C</span>
+
+                                                <span class="existing-client-details">
+                                                    <strong>Cleo Dotson</strong>
+                                                    <span>
+                                                        <span><i class="bi bi-telephone"></i> +1 (159) 868-8874</span>
+                                                        <span><i class="bi bi-envelope"></i> ryqyv@mailinator.com</span>
+                                                    </span>
+                                                </span>
+
+                                                <span class="existing-client-type">B2C</span>
+                                                <i class="bi bi-chevron-right existing-client-arrow"></i>
+                                            </button>
+
+                                            <button type="button" class="existing-client-option"
+                                                data-id="2"
+                                                data-name="Ciara Wilkinson"
+                                                data-phone="+1 (583) 975-7602"
+                                                data-email="jycson@mailinator.com"
+                                                data-company="Individual Customer"
+                                                data-type="B2C">
+
+                                                <span class="existing-client-avatar">C</span>
+
+                                                <span class="existing-client-details">
+                                                    <strong>Ciara Wilkinson</strong>
+                                                    <span>
+                                                        <span><i class="bi bi-telephone"></i> +1 (583) 975-7602</span>
+                                                        <span><i class="bi bi-envelope"></i> jycson@mailinator.com</span>
+                                                    </span>
+                                                </span>
+
+                                                <span class="existing-client-type">B2C</span>
+                                                <i class="bi bi-chevron-right existing-client-arrow"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Selected Customer Profile -->
+                                    <div id="selectedClientView" class="d-none">
+
+                                        <div class="selected-client-profile">
+
+                                            <div class="selected-client-avatar" id="selectedClientAvatar">C</div>
+
+                                            <div class="selected-client-info">
+                                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                                    <h6 id="selectedClientName" class="mb-0">Cleo Dotson</h6>
+
+                                                    <span class="selected-client-verified">
+                                                        <i class="bi bi-check-circle-fill"></i>
+                                                        Verified Account
+                                                    </span>
+
+                                                    <span class="selected-client-type" id="selectedClientType">B2C</span>
+                                                </div>
+
+                                                <div class="selected-client-meta">
+                                                    <span>
+                                                        <i class="bi bi-telephone-fill"></i>
+                                                        <span id="selectedClientPhone"></span>
+                                                    </span>
+
+                                                    <span>
+                                                        <i class="bi bi-envelope-fill"></i>
+                                                        <span id="selectedClientEmail"></span>
+                                                    </span>
+
+                                                    <span>
+                                                        <i class="bi bi-building-fill"></i>
+                                                        <span id="selectedClientCompany"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <button type="button" class="selected-client-change"
+                                                    id="changeClient">
+                                                <i class="bi bi-person-plus"></i>
+                                                Change Client
+                                            </button>
+
+                                        </div>
+
+                                        <!-- Customer Contact Information -->
+                                        <div class="row g-3 mt-3">
+
+                                            <div class="col-md-6">
+                                                <label for="existingClientFirstname" class="form-label">
+                                                    Customer name <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="bi bi-person"></i>
+                                                    </span>
+                                                    <input type="text" class="form-control" placeholder="John Doe"
+                                                        id="existingClientFirstname">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="existingClientPhone" class="form-label">
+                                                    Phone Number <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="bi bi-telephone"></i>
+                                                    </span>
+                                                    <input type="tel" class="form-control"
+                                                        id="existingClientPhone">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="existingClientWhatsapp" class="form-label">
+                                                    WhatsApp Number
+                                                </label>
+
+                                                <div class="input-group">
+                                                    <span class="input-group-text text-success">
+                                                        <i class="bi bi-whatsapp"></i>
+                                                    </span>
+                                                    <input type="tel" class="form-control"
+                                                        id="existingClientWhatsapp">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="existingClientEmail" class="form-label">
+                                                    Email Address
+                                                </label>
+
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="bi bi-envelope"></i>
+                                                    </span>
+                                                    <input type="email" class="form-control"
+                                                        id="existingClientEmail">
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <input type="hidden" name="customer_id" id="selectedCustomerId">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Details -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar-check text-primary"></i>
+                        <h6 class="mb-0 fw-semibold">Booking Details</h6>
+                    </div>
+
+                    <div class="form-section-body">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="manualBookingDate" class="form-label">Booking Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="manualBookingDate" value="2026-11-26">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="bookingOwner" class="form-label">Booking Owner (User) <span class="text-danger">*</span></label>
+                                <select class="form-select" id="bookingOwner">
+                                    <option value="" selected>Select User</option>
+                                    <option value="1">EIS Admin</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="officeBranch" class="form-label">Office Branch</label>
+                                <select class="form-select" id="officeBranch">
+                                    <option value="" selected>e.g. Head Office</option>
+                                    <option value="head-office">Head Office</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="travelAgent" class="form-label">External Travel Agent / Sub-Agent</label>
+                                <select class="form-select" id="travelAgent">
+                                    <option value="" selected>Direct Customer (No Agent/Broker)</option>
+                                    <option value="agent-1">Travel Agent 1</option>
+                                    <option value="agent-2">Travel Agent 2</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passenger Information -->
+                <div class="manual-passenger-section mb-4">
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Passenger Information</h5>
+                            <p class="text-secondary small mb-0">Add passenger details and upload the required travel documents.</p>
+                        </div>
+                        <span class="badge rounded-pill text-bg-primary text-white">1 Passenger</span>
+                    </div>
+
+                    <div class="manual-passenger-card">
+
+                        <!-- Passenger Card Header -->
+                        <div class="manual-passenger-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="manual-passenger-number">1</span>
+                                <strong>New passenger</strong>
+                                <span class="badge rounded-pill text-bg-light text-secondary">Adult</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 p-md-4">
+                            <div class="row g-4">
+
+                                <!-- Passenger Personal Details -->
+                                <div class="col-lg-6">
+
+                                    <div class="manual-subsection-title">
+                                        <i class="bi bi-person text-primary"></i>
+                                        Personal details
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label for="passengerFullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="passengerFullName">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerDob" class="form-label">DOB</label>
+                                            <input type="date" class="form-control" id="passengerDob">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerGender" class="form-label">Gender</label>
+                                            <select class="form-select" id="passengerGender">
+                                                <option value="" selected>Select</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerNationality" class="form-label">Nationality</label>
+                                            <input type="text" class="form-control" id="passengerNationality">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerCategory" class="form-label">Passenger Type</label>
+                                            <select class="form-select" id="passengerCategory">
+                                                <option value="adult" selected>Adult</option>
+                                                <option value="child">Child</option>
+                                                <option value="infant">Infant</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Travel Document -->
+                                    <div class="manual-subsection-title mt-4">
+                                        <i class="bi bi-passport text-primary"></i>
+                                        Travel document
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <label for="passportNumber" class="form-label">Passport No.</label>
+                                            <input type="text" class="form-control" id="passportNumber">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="issuingCountry" class="form-label">Issuing Country</label>
+                                            <input type="text" class="form-control" id="issuingCountry">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passportExpiry" class="form-label">Expiry Date</label>
+                                            <input type="date" class="form-control" id="passportExpiry">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passportStatus" class="form-label">Status</label>
+                                            <select class="form-select" id="passportStatus">
+                                                <option value="active" selected>Active</option>
+                                                <option value="expired">Expired</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contact & Identity -->
+                                    <div class="manual-subsection-title mt-4">
+                                        <i class="bi bi-person-vcard text-primary"></i>
+                                        Contact &amp; identity
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <label for="passengerEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="passengerEmail">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerPhone" class="form-label">Phone</label>
+                                            <input type="tel" class="form-control" id="passengerPhone">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerWhatsapp" class="form-label">WhatsApp</label>
+                                            <input type="tel" class="form-control" id="passengerWhatsapp">
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <label for="passengerCnic" class="form-label">CNIC</label>
+                                            <input type="text" class="form-control" id="passengerCnic">
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Passenger Documents -->
+                                <div class="col-12 col-lg-6">
+                                    <div class="passenger-form-section">
+        
+                                        <div class="passenger-form-section-title">
+                                            <i class="bi bi-file-earmark-text"></i>
+                                            Documents
+                                        </div>
+        
+                                        <!-- Passport Scan -->
+                                        <div class="mb-3">
+        
+                                            <label class="form-label">
+                                                Passport Scan <span class="text-danger">*</span>
+                                                <span class="text-secondary fw-normal">(Auto-Scan OCR)</span>
+                                            </label>
+        
+                                            <label for="passportScan" class="document-upload-box document-upload-large">
+        
+                                                <input type="file" id="passportScan" accept=".jpg,.jpeg,.png,.webp" hidden="">
+        
+                                                <span class="document-upload-icon">
+                                                    <i class="bi bi-cloud-arrow-up"></i>
+                                                </span>
+        
+                                                <strong>Click or drop the passport image</strong>
+                                                <small>JPG, PNG or WEBP · up to 8 MB</small>
+        
+                                            </label>
+        
+                                        </div>
+        
+                                        <!-- Scan Button -->
+                                        <div class="d-flex flex-column gap-2">
+                                            <button type="button" class="btn passenger-scan-btn bg-primary w-100">
+                                                <i class="bi bi-arrow-repeat me-1"></i>
+                                                Scan Passport &amp; Auto-fill
+                                            </button>
+                                            <button type="button" class="btn passenger-scan-btn text-primary btn-outline-primary w-100">
+                                                <i class="bi bi-plus-circle me-1"></i>
+                                                Add More documents
+                                            </button>
+                                        </div>
+        
+                                        <!-- Profile and CNIC Uploads -->
+                                        <div class="row g-3 mt-3">
+        
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <label class="form-label">Profile Image <span class="text-danger">*</span></label>
+        
+                                                <label for="profileImage" class="document-upload-box document-upload-small">
+                                                    <input type="file" id="profileImage" accept="image/*" hidden="">
+                                                    <i class="bi bi-person-plus"></i>
+                                                    <small>Upload</small>
+                                                </label>
+                                            </div>
+        
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <label class="form-label">CNIC Front <span class="text-danger">*</span></label>
+        
+                                                <label for="cnicFront" class="document-upload-box document-upload-small">
+                                                    <input type="file" id="cnicFront" accept="image/*" hidden="">
+                                                    <i class="bi bi-card-heading"></i>
+                                                    <small>Upload</small>
+                                                </label>
+                                            </div>
+        
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <label class="form-label">CNIC Back <span class="text-danger">*</span></label>
+        
+                                                <label for="cnicBack" class="document-upload-box document-upload-small">
+                                                    <input type="file" id="cnicBack" accept="image/*" hidden="">
+                                                    <i class="bi bi-card-heading"></i>
+                                                    <small>Upload</small>
+                                                </label>
+                                            </div>
+        
+                                            <!-- Other Documents -->
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <label class="form-label">Other Documents</label>
+        
+                                                <label for="otherDocuments" class="document-upload-box document-upload-small">
+                                                    <input type="file" id="otherDocuments" multiple="" hidden="">
+                                                    <i class="bi bi-person-plus"></i>
+                                                    <small>Upload Documents</small>
+                                                </label>
+                                            </div>
+        
+                                        </div>
+        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Passenger Actions -->
+                    <div class="manual-passenger-actions d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3">
+                        <button type="button" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i> Add another passenger
+                        </button>
+
+                        <button type="button" class="btn btn-primary text-white btn-sm px-4">
+                            <i class="bi bi-floppy me-1"></i> Save Passengers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attached Travel Services -->
+                <div class="form-section-card">
+
+                    <div class="form-section-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="manual-booking-icon d-flex align-items-center justify-content-center rounded-2 text-primary">
+                                <i class="bi bi-heart-pulse "></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Attached Travel Services</h6>
+                                <p class="text-secondary small mb-0">Select services with automated commission markup &amp; final selling rates.</p>
+                            </div>
+                        </div>
+
+                        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                            <i class="bi bi-check-circle me-1"></i> 1 Service selected
+                        </span>
+                    </div>
+
+                    <div class="form-section-body">
+
+                        <!-- Add Service -->
+                            <!-- <div class="col-md-9">
+                                <select class="form-select" id="addTravelService">
+                                    <option value="" selected>-- Choose a Service to Add --</option>
+                                    <option value="hotel">Hotel Accommodation</option>
+                                    <option value="flight">Flight</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="visa">Visa</option>
+                                    <option value="tour">Tour &amp; Ziyarat</option>
+                                </select>
+                            </div> -->
+
+                            <div class="d-flex align-items-center justify-content-end">
+                                <button type="button" class="btn btn-primary mb-3 btn-lg text-white">
+                                    <i class="bi bi-plus-circle me-1"></i> Add Service
+                                </button>
+                            </div>
+
+                        <!-- Services Table -->
+                        <div class="table-responsive manual-services-table">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="font-12">Service Details</th>
+                                        <th class="font-12">Unit Rate (Price + Comm)</th>
+                                        <th class="font-12">Quantity</th>
+                                        <th class="font-12">Subtotal</th>
+                                        <th class="font-12">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <span class="manual-service-icon">
+                                                    <i class="bi bi-building"></i>
+                                                </span>
+                                                <div>
+                                                    <strong class="d-block">Hotel</strong>
+                                                    <span class="badge bg-light text-secondary">General Service</span>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <strong>PKR 30,000.00</strong>
+                                            <small class="d-block text-secondary font-12">Base: PKR 30,000.00</small>
+                                        </td>
+
+                                        <td>
+                                            <div class="manual-quantity-control d-flex justify-content-start m-0 p-0 gap-3">
+                                                <button type="button" aria-label="Decrease quantity">−</button>
+                                                <span>1</span>
+                                                <button type="button" aria-label="Increase quantity">+</button>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <strong class="text-primary">PKR 30,000.00</strong>
+                                        </td>
+
+                                        <td>
+                                            <button type="button" class="btn btn-sm text-danger" aria-label="Remove service">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="manual-services-footer d-flex justify-content-between flex-wrap gap-2">
+                                <small class="text-secondary">All prices include base supplier costs and added commission charges.</small>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-secondary small">Services Total:</span>
+                                    <strong class="text-primary">PKR 30,000.00</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Attached Travel Services -->
+                <div class="form-section-card mt-3">
+
+                    <div class="form-section-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="manual-booking-icon d-flex align-items-center justify-content-center rounded-2 text-primary">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Flight Details</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-body">
+
+                            <div class="d-flex align-items-end justify-content-start gap-2">
+                                <div class="d-flex flex-column">
+                                    <label for="pnr">PNR</label>
+                                    <input type="text" class="form-control" id="pnr" style="height: 38px;">
+                                </div>
+                                <a href="create-pnr.html" type="button" class="btn btn-primary btn-lg text-white">
+                                    <i class="bi bi-plus-circle me-1"></i> Create PNR
+                                </a>
+                            </div>
+
+                            <div class="flight-sector-table-wrapper mt-3">
+                                <div class="table-responsive">
+                                    <table class="table flight-sector-table align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Flight #</th>
+                                                <th>Sector</th>
+                                                <th>Dept. Date</th>
+                                                <th>Dept. Time</th>
+                                                <th>Arrival Date</th>
+                                                <th>Arrival Time</th>
+                                                <th class="text-center">Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <!-- Departure -->
+                                            <tr>
+                                                <td>
+                                                    <select class="form-select">
+                                                        <option selected>Departure</option>
+                                                        <option>Return</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="flight-row-delete"
+                                                            aria-label="Delete departure row">
+                                                        <i class="bi bi-trash3"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                            <!-- Return -->
+                                            <tr>
+                                                <td>
+                                                    <select class="form-select">
+                                                        <option>Departure</option>
+                                                        <option selected>Return</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="NILL">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td>
+                                                    <input type="date" class="form-control" value="2026-11-27">
+                                                </td>
+                                                <td>
+                                                    <input type="time" class="form-control" value="00:00">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="flight-row-delete"
+                                                            aria-label="Delete return row">
+                                                        <i class="bi bi-trash3"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="flight-sector-table mt-3">
+                                <div class="row g-2"> 
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-rate">Sale Rate</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-currency">Sale Currency</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency</option>
+                                                <option>SAR</option>
+                                                <option>PKR</option>
+                                                <option>AED</option>
+                                                <option>BHD</option>
+                                                <option>GBP</option>
+                                                <option>OMR</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="currency-ticket">Currency Ticket</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency Ticket</option>
+                                                <option>Local</option>
+                                                <option>Foreign</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-rate">Purchase Rate</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="sale-currency">Purchase Currency</label>
+                                            <select class="form-select">
+                                                <option selected>Select Currency</option>
+                                                <option>SAR</option>
+                                                <option>PKR</option>
+                                                <option>AED</option>
+                                                <option>BHD</option>
+                                                <option>GBP</option>
+                                                <option>OMR</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="d-flex flex-column gap-1">
+                                            <label for="flight-nights">Flight Nights</label>
+                                            <input type="text" class="form-control" value="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex mt-3 gap-2">
+                                    <button class="btn btn-primary rounded-5 btn-xl px-3 text-white">Submit</button>
+                                    <button class="btn btn-outline-danger rounded-5 btn-xl px-3">Reset</button>
+                                </div>
+                            </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar: Cost Sheet -->
+            <div class="col-12 col-xl-4">
+                <div class="manual-cost-card">
+
+                    <div class="manual-cost-header d-flex align-items-center gap-2">
+                        <i class="bi bi-circle-fill text-primary"></i>
+                        <h6 class="fw-semibold mb-0">Cost Sheet &amp; Margin</h6>
+                    </div>
+
+                    <div class="manual-cost-body">
+
+                        <div class="mb-3">
+                            <label for="grandTotal" class="form-label">Grand Total (PKR) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">PKR</span>
+                                <input type="number" class="form-control fw-semibold" id="grandTotal" value="30000">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="netSupplierCost" class="form-label">Net Supplier Cost (PKR)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">PKR</span>
+                                <input type="number" class="form-control" id="netSupplierCost" value="30000">
+                            </div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label for="clientDiscount" class="form-label">Client Discount</label>
+                                <input type="number" class="form-control" id="clientDiscount" value="0">
+                            </div>
+
+                            <div class="col-6">
+                                <label for="appliedTax" class="form-label">Applied Tax</label>
+                                <input type="number" class="form-control" id="appliedTax" value="0">
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-secondary small">Estimated Gross Margin:</span>
+                            <strong class="text-primary">PKR 0.00</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="text-secondary small">Outstanding Bill:</span>
+                            <strong>PKR 30,000.00</strong>
+                        </div>
+
+                        <button type="button" class="btn btn-primary text-white w-100 mb-2">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Confirm &amp; Initialize Operational Manifest
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger w-100">
+                            Discard Draft
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+{{/layout}}

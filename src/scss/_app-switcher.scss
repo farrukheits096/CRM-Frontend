@@ -1,0 +1,241 @@
+.app-switcher {
+    position: relative;
+    padding: 0 12px 12px 12px;
+    margin-bottom: 12px;
+    z-index: 100;
+
+    // Switcher Trigger
+    .app-switcher-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.045);
+        color: #fff;
+        text-align: left;
+        transition: all 0.2s ease;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            background: rgba(19, 169, 232, 0.10);
+            border-color: rgba(19, 169, 232, 0.45);
+        }
+
+        .app-switcher-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: rgba(19, 169, 232, 0.15);
+            color: #13A9E8;
+            font-size: 19px;
+        }
+
+        .app-switcher-content {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .app-switcher-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .app-switcher-subtitle {
+            font-size: 13px;
+            color: #94A9C5;
+        }
+
+        .app-switcher-arrow {
+            color: #8FA5C1;
+            font-size: 13px;
+            transition: transform 0.2s ease;
+        }
+
+        &[aria-expanded="true"] {
+            .app-switcher-arrow {
+                transform: rotate(180deg);
+            }
+        }
+    }
+
+    // Dropdown Menu
+    .app-switcher-menu {
+        position: absolute;
+        top: calc(100% - 4px);
+        left: 12px;
+        right: 12px;
+        padding: 8px;
+        background: #102849;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.30);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-7px);
+        transition: all 0.2s ease;
+        pointer-events: none;
+
+        &.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    }
+
+    // Dropdown Header
+    .app-switcher-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 10px 11px;
+        color: #8FA5C1;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+
+        .workspace-count {
+            color: #13A9E8;
+            font-size: 9px;
+        }
+    }
+
+    // App List
+    .app-switcher-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    // Individual App
+    .app-switcher-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        color: #fff;
+        text-decoration: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+        }
+
+        &.active {
+            background: rgba(19, 169, 232, 0.13);
+
+            .app-item-title {
+                color: #fff;
+            }
+
+            .app-item-check {
+                display: block;
+            }
+        }
+
+        .app-item-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            font-size: 17px;
+        }
+
+        // Module Icon Colors
+        .crm-icon {
+            color: #55BDF0;
+            background: rgba(85, 189, 240, 0.12);
+        }
+
+        .hr-icon {
+            color: #45C99A;
+            background: rgba(69, 201, 154, 0.12);
+        }
+
+        .accounting-icon {
+            color: #F0A94B;
+            background: rgba(240, 169, 75, 0.12);
+        }
+
+        .inventory-icon {
+            color: #8B9FFF;
+            background: rgba(139, 159, 255, 0.12);
+        }
+
+        .app-item-content {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .app-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #E6EDF7;
+        }
+
+        .app-item-description {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #91A5C0;
+        }
+
+        .app-item-check {
+            display: none;
+            color: #13A9E8;
+            font-size: 17px;
+        }
+    }
+
+    // Footer
+    .app-switcher-footer {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            color: #B5C4D8;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.07);
+                color: #fff;
+            }
+
+            i {
+                font-size: 16px;
+            }
+
+            .ms-auto {
+                color: #7189A8;
+                font-size: 12px;
+            }
+        }
+    }
+}

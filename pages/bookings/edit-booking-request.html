@@ -1,0 +1,509 @@
+{{#> layout title="Add Inquiry" }}
+
+<!-- Back to desk -->
+<div class="booking-dossier-header p-4 bg-white">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+
+        <!-- Back to Desk -->
+        <a href="bookings.html" class="booking-dossier-back d-inline-flex align-items-center justify-content-center gap-2 text-dark rounded-5 p-2 px-3">
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </a>
+
+        <!-- Booking Information -->
+        <div class="booking-dossier-info flex-grow-1">
+            <h4 class="booking-dossier-title m-0 fw-semibold fs-6">
+                Edit Booking
+            </h4>
+            <div class="booking-dossier-meta d-flex align-items-center flex-wrap gap-2">
+                <span class="reservation-type">BK-50005</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="booking-dossier-actions d-flex align-items-center flex-wrap gap-2">
+
+            <a href="booking-details.html" type="button" class="booking-dossier-action booking-dossier-action--primary text-decoration-none">
+                <i class="bi bi-eye"></i>
+                Preview
+            </a>
+
+            <button type="button" class="booking-dossier-action booking-dossier-action--print">
+                <i class="bi bi-save"></i>
+                Update Booking
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-info-circle"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                 Booking Information
+            </h5>
+        </div>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="inquiry-tabs-wrapper">
+            <div class="inquiry-tab-content">
+                <div class="inquiry-form">
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+
+                            <!-- Booking Date -->
+                            <div class="col-md-3">
+                                <label for="bookingDate" class="form-label">Booking Date</label>
+                                <input type="date" class="form-control" id="bookingDate" value="2026-10-16">
+                            </div>
+
+                            <!-- Booking Type -->
+                            <div class="col-md-3">
+                                <label for="bookingType" class="form-label">Booking Type</label>
+                                <input type="text" class="form-control" id="bookingType" value="individual">
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-md-3">
+                                <label for="bookingStatus" class="form-label">Status</label>
+                                <select class="form-select" id="bookingStatus">
+                                    <option value="draft" selected>Draft</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <!-- Customer ID -->
+                            <div class="col-md-3">
+                                <label for="customerId" class="form-label">Customer ID</label>
+                                <input type="number" class="form-control" id="customerId" value="3">
+                            </div>
+
+                            <!-- Opportunity ID -->
+                            <div class="col-md-3">
+                                <label for="opportunityId" class="form-label">Opportunity ID</label>
+                                <input type="number" class="form-control" id="opportunityId" value="5">
+                            </div>
+
+                            <!-- Quotation ID -->
+                            <div class="col-md-3">
+                                <label for="quotationId" class="form-label">Quotation ID</label>
+                                <input type="number" class="form-control" id="quotationId" value="5">
+                            </div>
+
+                            <!-- Group Booking ID -->
+                            <div class="col-md-3">
+                                <label for="groupBookingId" class="form-label">Group Booking ID</label>
+                                <input type="text" class="form-control" id="groupBookingId">
+                            </div>
+
+                            <!-- Booking Owner ID -->
+                            <div class="col-md-3">
+                                <label for="bookingOwnerId" class="form-label">Booking Owner ID</label>
+                                <input type="number" class="form-control" id="bookingOwnerId" value="9">
+                            </div>
+
+                            <!-- Agent ID -->
+                            <div class="col-md-3">
+                                <label for="agentId" class="form-label">Agent ID</label>
+                                <input type="number" class="form-control" id="agentId">
+                            </div>
+
+                            <!-- Branch -->
+                            <div class="col-md-3">
+                                <label for="branch" class="form-label">Branch</label>
+                                <input type="text" class="form-control" id="branch">
+                            </div>
+
+                            <!-- Lead Passenger -->
+                            <div class="col-md-3">
+                                <label for="leadPassenger" class="form-label">Lead Passenger</label>
+                                <input type="text" class="form-control" id="leadPassenger" value="Hayes Powell">
+                            </div>
+
+                            <!-- Emergency Contact -->
+                            <div class="col-md-3">
+                                <label for="emergencyContact" class="form-label">Emergency Contact</label>
+                                <input type="tel" class="form-control" id="emergencyContact">
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-map"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                  Itinerary & Travel Preferences
+            </h5>
+        </div>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="inquiry-tabs-wrapper">
+            <div class="inquiry-tab-content">
+                <div class="inquiry-form">
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="adults" class="form-label">Adults</label>
+                                <input type="number" class="form-control" id="adults" value="1" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="children" class="form-label">Children</label>
+                                <input type="number" class="form-control" id="children" value="0" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="infants" class="form-label">Infants</label>
+                                <input type="number" class="form-control" id="infants" value="0" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="destination" class="form-label">Destination</label>
+                                <input type="text" class="form-control" id="destination" value="isb" placeholder="Enter destination">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="departureDate" class="form-label">Departure Date</label>
+                                <input type="date" class="form-control" id="departureDate" value="2026-10-17">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="returnDate" class="form-label">Return Date</label>
+                                <input type="date" class="form-control" id="returnDate">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="durationDays" class="form-label">Duration Days</label>
+                                <input type="number" class="form-control" id="durationDays" value="0" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="travelClass" class="form-label">Travel Class</label>
+                                <select class="form-select" id="travelClass">
+                                    <option value="" selected>Select Travel Class</option>
+                                    <option value="economy">Economy</option>
+                                    <option value="premium-economy">Premium Economy</option>
+                                    <option value="business">Business Class</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="hotelCategory" class="form-label">Hotel Category</label>
+                                <select class="form-select" id="hotelCategory">
+                                    <option value="" selected>Select Hotel Category</option>
+                                    <option value="3-star">3 Star</option>
+                                    <option value="4-star">4 Star</option>
+                                    <option value="5-star">5 Star</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="mealPlan" class="form-label">Meal Plan</label>
+                                <select class="form-select" id="mealPlan">
+                                    <option value="" selected>Select Meal Plan</option>
+                                    <option value="room-only">Room Only</option>
+                                    <option value="breakfast">Bed &amp; Breakfast</option>
+                                    <option value="half-board">Half Board</option>
+                                    <option value="full-board">Full Board</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="umrahTravelMode" class="form-label">Umrah Travel Mode</label>
+                                <select class="form-select" id="umrahTravelMode">
+                                    <option value="" selected>Select Travel Mode</option>
+                                    <option value="air">Air</option>
+                                    <option value="road">Road</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="transportRequired" class="form-label">Transport Required</label>
+                                <select class="form-select" id="transportRequired">
+                                    <option value="yes" selected>Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="insuranceRequired" class="form-label">Insurance Required</label>
+                                <select class="form-select" id="insuranceRequired">
+                                    <option value="no" selected>No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                  Financial Information
+            </h5>
+        </div>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="inquiry-tabs-wrapper">
+            <div class="inquiry-tab-content">
+                <div class="inquiry-form">
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="bookingValue" class="form-label">Booking Value</label>
+                                <input type="number" class="form-control" id="bookingValue" value="40000.00" step="0.01">
+                                <small class="text-body-secondary">Calculated automatically from services total cost.</small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="discount" class="form-label">Discount</label>
+                                <input type="number" class="form-control" id="discount" value="0.00" step="0.01" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="tax" class="form-label">Tax</label>
+                                <input type="number" class="form-control" id="tax" value="0.00" step="0.01" min="0">
+                                <small class="text-body-secondary">Stored for record purposes.</small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="supplierCost" class="form-label">Supplier Cost</label>
+                                <input type="number" class="form-control" id="supplierCost" value="0.00" step="0.01" min="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="grossProfit" class="form-label">Gross Profit</label>
+                                <input type="number" class="form-control" id="grossProfit" value="0.00" step="0.01">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="agentCommission" class="form-label">Agent Commission</label>
+                                <input type="number" class="form-control" id="agentCommission" value="0.00" step="0.01" min="0">
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                 Passengers
+            </h5>
+        </div>
+        <button class="btn btn-primary btn-lg text-white gap-1 d-flex align-items-center"><i class="bi bi-plus"></i>Add Passenger</button>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="inquiry-tabs-wrapper">
+            <div class="inquiry-tab-content">
+                <div class="inquiry-form">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary fw-semibold">Passenger #1</span>
+                        <button class="btn btn-outline-danger btn-md"><i class="bi bi-trash"></i></button>
+                    </div>
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        <div class="row g-3">
+
+                            <div class="col-md-3">
+                                <label for="passengerFirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="passengerFirstName" value="Carla Sloan" placeholder="Enter first name">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerLastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="passengerLastName" placeholder="Enter last name">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerType" class="form-label">Passenger Type</label>
+                                <select class="form-select" id="passengerType">
+                                    <option value="adult" selected>Adult</option>
+                                    <option value="child">Child</option>
+                                    <option value="infant">Infant</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="nationality" class="form-label">Nationality</label>
+                                <input type="text" class="form-control" id="nationality" value="PAK" placeholder="Enter nationality">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="passengerEmail" value="saleman111@gmail.com" placeholder="Enter email">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerPhone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="passengerPhone" value="7983713459" placeholder="Enter phone number">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerWhatsapp" class="form-label">WhatsApp</label>
+                                <input type="tel" class="form-control" id="passengerWhatsapp" value="0454545454" placeholder="Enter WhatsApp number">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="passengerCnic" class="form-label">CNIC</label>
+                                <input type="text" class="form-control" id="passengerCnic" value="42401-9132574-9" placeholder="Enter CNIC">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="passengerPassport" class="form-label">Passport</label>
+                                <input type="text" class="form-control" id="passengerPassport" value="PZ4167222" placeholder="Enter passport number">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="profileImage" class="form-label">Profile Image</label>
+                                <input type="file" class="form-control" id="profileImage" accept="image/*">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="passportImage" class="form-label">Passport Image</label>
+                                <input type="file" class="form-control" id="passportImage" accept="image/*,.pdf">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="cnicFront" class="form-label">CNIC Front</label>
+                                <input type="file" class="form-control" id="cnicFront" accept="image/*,.pdf">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="cnicBack" class="form-label">CNIC Back</label>
+                                <input type="file" class="form-control" id="cnicBack" accept="image/*,.pdf">
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="manifest-section-card bg-white rounded-2 border overflow-hidden mt-3">
+    <!-- Section Header -->
+    <div class="manifest-section-header py-3 px-4 border-b d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="manifest-section-icon manifest-section-icon--blue d-flex align-items-center justify-content-center rounded-2 text-white">
+                <i class="bi bi-sliders"></i>
+            </div>
+
+            <h5 class="manifest-section-title mb-0">
+                 Booking Services & Items
+            </h5>
+        </div>
+        <button class="btn btn-primary btn-lg text-white gap-1 d-flex align-items-center"><i class="bi bi-plus"></i>Add Service</button>
+    </div>
+    <!-- Section Body -->
+    <div class="manifest-section-body">
+        <div class="inquiry-tabs-wrapper">
+            <div class="inquiry-tab-content">
+                <div class="inquiry-form">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary fw-semibold">Service #1</span>
+                        <button class="btn btn-outline-danger btn-md"><i class="bi bi-trash"></i></button>
+                    </div>
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="databaseService" class="form-label">Select Database Service</label>
+                                <select class="form-select" id="databaseService">
+                                    <option value="" selected>-- Manual Custom Service --</option>
+                                    <option value="hotel">Hotel Accommodation</option>
+                                    <option value="flight">Flight</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="visa">Visa</option>
+                                    <option value="tour">Tour &amp; Ziyarat</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="serviceType" class="form-label">Service Type</label>
+                                <input type="text" class="form-control" id="serviceType" value="transport" placeholder="Enter service type">
+                            </div>
+
+                            <div class="col-md-2">
+                                <label for="serviceStatus" class="form-label">Status</label>
+                                <select class="form-select" id="serviceStatus">
+                                    <option value="pending" selected>Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="serviceCost" class="form-label">Service Cost</label>
+                                <input type="number" class="form-control" id="serviceCost" value="40000.00" step="0.01" min="0">
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex align-items-start flex-column flex-md-row gap-2 justify-content-end mt-4">
+    <button onclick="history.back()" type="button" class="booking-pricing-btn px-3">
+        <i class="bi bi-times"></i>
+        cancel
+    </button>
+    <button type="button" class="booking-pricing-btn px-3">
+        <i class="bi bi-save"></i>
+        Update Booking
+    </button>
+</div>
+{{/layout}}

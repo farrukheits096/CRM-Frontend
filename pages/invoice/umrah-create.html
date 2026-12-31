@@ -1,0 +1,405 @@
+
+{{#> layout title="Create Umrah Invoice" }}
+
+<!-- Page Header -->
+<div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 my-4">
+    <div>
+        <h3 class="page-title mb-1">Create Umrah Invoice</h3>
+    </div>
+</div>
+
+<form action="#" method="POST" enctype="multipart/form-data">
+
+    <div class="row g-4">
+
+        <!-- Invoice Details -->
+        <div class="col-12">
+            <div class="form-section-card">
+                <div class="form-section-header d-flex align-items-center gap-2">
+                    <i class="bi bi-receipt text-primary"></i>
+                    Invoice Details
+                </div>
+
+                <div class="form-section-body">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="invoiceType" class="form-label">Invoice Type</label>
+                            <select class="form-select" id="invoiceType" name="invoice_type">
+                                <option value="umrah" selected>UI - Umrah Invoice</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="party" class="form-label">Party</label>
+                            <select class="form-select" id="party" name="party">
+                                <option value="" selected>Search customer by name, phone or ID...</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="referenceNo" class="form-label">Reference No</label>
+                            <input type="text" class="form-control bg-light" id="referenceNo"
+                                name="referenceNo" placeholder="Reference No">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="invoiceNumber" class="form-label">Invoice #</label>
+                            <input type="text" class="form-control bg-light" id="invoiceNumber"
+                                name="invoice_number" value="26" readonly>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="leadNumber" class="form-label">Lead #</label>
+                            <input type="text" class="form-control" id="leadNumber" name="lead_number">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="invoiceDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="invoiceDate"
+                                name="invoice_date" value="2026-12-03">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="dueDate" class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="dueDate"
+                                name="due_date" value="2026-12-03">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="postingStatus" class="form-label">Posting Status</label>
+                            <select class="form-select" id="postingStatus" name="posting_status">
+                                <option selected>Approved</option>
+                                <option>Draft</option>
+                                <option>Pending</option>
+                                <option>Posted</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="salesman" class="form-label">Salesman</label>
+                            <select class="form-select" id="salesman" name="salesman" required>
+                                <option value="" selected>Select</option>
+                                <option value="asim">Asim</option>
+                                <option value="anas">Anas</option>
+                            </select>
+                            <!-- <small class="text-danger">Please select a Salesman</small> -->
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label for="source" class="form-label">Source</label>
+                            <input type="text" class="form-control" id="source" name="source">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Umrah Passenger Details -->
+        <div class="col-12">
+            <div class="form-section-card">
+
+                <div class="form-section-header d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-people text-primary"></i>
+                        Umrah Passenger Details
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary">1 Passenger</span>
+                </div>
+
+                <div class="form-section-body">
+
+                    <div class="table-responsive service-table-wrapper">
+                        <table class="table service-table align-middle mb-0 invoice-items-table">
+                            <thead>
+                                <tr>
+                                    <th width="40"></th>
+                                    <th>Item</th>
+                                    <th>PAX Name</th>
+                                    <th>Pick Point</th>
+                                    <th>Package</th>
+                                    <th>Cost</th>
+                                    <th>Selling Price</th>
+                                    <th>Amount Paid</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" class="form-check-input">
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <select class="form-select" name="item[]">
+                                                <option selected>UB-UMRAH BY BUS-5</option>
+                                                <option>UMRAH BY AIR</option>
+                                            </select>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <input type="text" class="form-control" name="pax_name[]"
+                                            placeholder="PAXNAME">
+                                    </td>
+
+                                    <td>
+                                        <select class="form-select" name="pick_point[]">
+                                            <option selected>Sharjah Saudi Masjid</option>
+                                            <option>Dubai</option>
+                                            <option>Abu Dhabi</option>
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <select class="form-select" name="package[]">
+                                            <option selected>Select</option>
+                                            <option>5 Days</option>
+                                            <option>10 Days</option>
+                                            <option>15 Days</option>
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control" name="cost[]" value="0">
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control" name="selling_price[]" value="0">
+                                    </td>
+
+                                    <td>
+                                        <input type="number" class="form-control bg-light"
+                                            name="amount_paid[]" value="0">
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td></td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Supplier</label>
+                                        <select class="form-select" name="supplier[]">
+                                            <option selected>Select Supplier</option>
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Pax Contact</label>
+                                        <input type="text" class="form-control" name="pax_contact[]"
+                                            placeholder="Contact">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Pax Passport</label>
+                                        <input type="text" class="form-control" name="pax_passport[]"
+                                            placeholder="Passport">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Room Type</label>
+                                        <select class="form-select" name="room_type[]">
+                                            <option selected>Select</option>
+                                            <option>Sharing</option>
+                                            <option>Double</option>
+                                            <option>Triple</option>
+                                            <option>Quad</option>
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">VAT</label>
+                                        <input type="number" class="form-control bg-light" name="vat[]" value="0">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Net Profit</label>
+                                        <input type="number" class="form-control bg-light"
+                                            name="net_profit[]" value="0">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Payment in Bus</label>
+                                        <input type="number" class="form-control bg-light"
+                                            name="payment_in_bus[]" value="0">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Departure Date</label>
+                                        <input type="date" class="form-control" name="departure_date[]">
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td></td>
+
+                                    <td colspan="2">
+                                        <label class="form-label fw-semibold">Passport</label>
+                                        <input type="file" class="form-control" name="passport[]">
+                                    </td>
+
+                                    <td colspan="2">
+                                        <label class="form-label fw-semibold">Emirate ID Front</label>
+                                        <input type="file" class="form-control" name="emirate_id_front[]">
+                                    </td>
+
+                                    <td colspan="2">
+                                        <label class="form-label fw-semibold">Emirate ID Back</label>
+                                        <input type="file" class="form-control" name="emirate_id_back[]">
+                                    </td>
+
+                                    <td colspan="2">
+                                        <label class="form-label fw-semibold">Picture</label>
+                                        <input type="file" class="form-control" name="picture[]">
+                                    </td>
+
+                                    <td>
+                                        <label class="form-label fw-semibold">Nationality</label>
+                                        <select class="form-select" name="nationality[]">
+                                            <option selected>Choose</option>
+                                            <option>Pakistan</option>
+                                            <option>India</option>
+                                            <option>Bangladesh</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Passenger Actions -->
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <button type="button" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash me-1"></i> Delete
+                        </button>
+
+                        <button type="button" class="btn btn-primary btn-sm text-white">
+                            <i class="bi bi-plus-lg me-1"></i> Add More
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes and Payment Summary -->
+        <div class="col-12">
+            <div class="row g-4">
+
+                <!-- Notes and Attachment -->
+                <div class="col-12 col-lg-8">
+                    <div class="form-section-card h-100">
+
+                        <div class="form-section-header d-flex align-items-center gap-2">
+                            <i class="bi bi-journal-text text-primary"></i>
+                            Additional Notes
+                        </div>
+
+                        <div class="form-section-body">
+
+                            <label for="invoiceNotes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="invoiceNotes" name="notes"
+                                rows="4" placeholder="Your Notes"></textarea>
+
+                            <div class="mt-3">
+                                <label for="attachment" class="form-label">Attachment</label>
+                                <input type="file" class="form-control" id="attachment" name="attachment">
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <button type="submit" class="btn btn-primary px-4 text-white">
+                                    <i class="bi bi-check-circle me-1"></i> Save Invoice
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary px-4">
+                                    Cancel
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="col-12 col-lg-4">
+                    <div class="form-section-card h-100">
+
+                        <div class="form-section-header d-flex align-items-center gap-2">
+                            <i class="bi bi-calculator text-primary"></i>
+                            Payment Summary
+                        </div>
+
+                        <div class="form-section-body">
+
+                            <div class="mb-3">
+                                <label for="total" class="form-label">Total</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₨</span>
+                                    <input type="number" class="form-control" id="total"
+                                        name="total" value="0" readonly>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Bank Charges</label>
+
+                                <div class="row g-2">
+                                    <div class="col-5">
+                                        <select class="form-select" name="bank_charge_type">
+                                            <option selected>Select</option>
+                                            <option>Percentage</option>
+                                            <option>Fixed</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-4">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control"
+                                                name="bank_charge_percentage" placeholder="0.00">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <div class="input-group">
+                                            <span class="input-group-text">₨</span>
+                                            <input type="number" class="form-control"
+                                                name="bank_charges" value="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="grandTotal" class="form-label">Grand Total</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₨</span>
+                                    <input type="number" class="form-control" id="grandTotal"
+                                        name="grand_total" value="0.00" readonly>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="amountDue" class="form-label">Amount Due</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₨</span>
+                                    <input type="number" class="form-control" id="amountDue"
+                                        name="amount_due" value="0.00" readonly>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</form>
+
+{{/layout}}

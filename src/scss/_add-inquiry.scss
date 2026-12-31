@@ -136,6 +136,7 @@
                 font-size: .875rem;
                 line-height: 1.25rem;
                 box-shadow: none;
+                background-color: #fff;
 
                 &:focus {
                     border-color: #14AFF1;
@@ -200,7 +201,7 @@
                         }
                     }
                     .form-check-label {
-                        font-size: .75rem;
+                        font-size: .875rem;
                         cursor: pointer;
                     }
                 }
@@ -780,7 +781,7 @@
         padding: 12px 0;
         background: #fff;
         border: 1px solid #DDE5EF;
-        border-radius: 17px;
+        border-radius: 12px;
         box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
         display: none;
         &.show {
@@ -810,8 +811,9 @@
     }
 
     .edit-detail {
-        min-height: 51px;
         color: #172238;
+        display: block;
+        text-decoration: none;
     }
 
     .pipeline-section {

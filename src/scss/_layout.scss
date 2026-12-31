@@ -5,7 +5,9 @@
   flex-direction: column;
   transition: margin-left .25s ease;
 }
-
+input{
+  text-indent: 0px !important;
+}
 .app-content {
   flex: 1;
   padding: 2rem;
@@ -68,7 +70,13 @@
     }
   }
 }
-
+.form-control,
+  .form-select {
+    background-color: #fff;
+  }
+.cursor-pointer {
+    cursor: pointer !important;
+}
 .notif-indicator {
     border: 2px solid var(--bs-body-bg);
     background: #ef4444;
@@ -148,6 +156,17 @@ body.sidebar-collapsed {
 
 .btn{
   font-size: small;
+}
+.dashboard-filter-button{
+  padding-right: 25px;
+  height: 38px;
+  &:hover{
+    background-color: transparent !important;
+  }
+}
+.Inquiry_Agent{
+  width: 200px;
+  min-height: 40px;
 }
 .date-range-input .btn:hover{
   background-color: inherit;
